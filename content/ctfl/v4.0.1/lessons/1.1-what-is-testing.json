@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.1-what-is-testing",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.1",
+  "title": "What is Testing?",
+  "questName": "The Lantern of Purpose",
+  "minutes": 10,
+  "learningObjectives": ["FL-1.1.1", "FL-1.1.2"],
+  "glossaryTerms": ["testing", "test object", "test objective", "verification", "validation", "debugging", "defect", "failure", "confirmation testing", "regression testing"],
+  "units": [
+    {
+      "id": "u1-testing-defined",
+      "title": "Testing is more than running tests",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Software that does not work correctly can cost money, time and reputation, and in extreme cases cause injury or death. Testing assesses software quality and helps reduce the risk of software failing in operation.",
+        "The syllabus describes **testing** as a set of activities to discover defects and evaluate the quality of software work products. A work product that is being tested is called a **test object**.",
+        "Testing is wider than executing tests. It includes other activities, such as planning, analysis, design and completion, and it must fit the software development lifecycle (chapter 2).",
+        "Testing can be **dynamic** (the software is executed) or **static** (it is not). Static testing covers reviews and static analysis (chapter 3).",
+        "Testing is also a managed activity: it is planned, estimated, monitored and controlled (chapter 5). Tools help (chapter 6), but testing is largely an intellectual activity that relies on specialized knowledge, analytical skills, critical thinking and systems thinking."
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1" }]
+    },
+    {
+      "id": "u2-verification-validation",
+      "title": "Verification and validation",
+      "role": "distinction",
+      "kind": "syllabus-concept",
+      "body": [
+        "A second misconception is that testing only checks the test object against its specification. Testing involves both:",
+        { "list": [
+          "**Verification**: checking whether the system meets its specified requirements.",
+          "**Validation**: checking whether the system meets the needs of users and other stakeholders in its operational environment."
+        ] },
+        "A system can pass verification and still fail validation. It can do exactly what the specification says while the specification missed what users actually need."
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1" }]
+    },
+    {
+      "id": "u3-test-objectives",
+      "title": "Typical test objectives",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "A **test objective** is a reason for testing. The syllabus lists these typical test objectives:",
+        { "list": [
+          "Evaluating work products such as requirements, user stories, designs and code",
+          "Causing failures and finding defects",
+          "Ensuring required coverage of a test object",
+          "Reducing the risk level of inadequate software quality",
+          "Verifying whether specified requirements have been fulfilled",
+          "Verifying that a test object complies with contractual, legal and regulatory requirements",
+          "Providing information to stakeholders to allow them to make informed decisions",
+          "Building confidence in the quality of the test object",
+          "Validating whether the test object is complete and works as expected by the stakeholders"
+        ] },
+        "Objectives are not fixed. They depend on the context: the work product being tested, the test level, the risks, the lifecycle being followed, and business factors such as corporate structure, competition or time to market."
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.1" }]
+    },
+    {
+      "id": "u4-testing-vs-debugging",
+      "title": "Testing and debugging are separate activities",
+      "role": "distinction",
+      "kind": "syllabus-concept",
+      "body": [
+        "Testing finds the evidence of problems. **Debugging** finds and removes their causes.",
+        "When **dynamic testing** triggers a failure, debugging finds the defect that causes it, analyzes it and eliminates it. The typical debugging process is:",
+        { "list": ["Reproduction of the failure", "Diagnosis: finding the defect", "Fixing the defect"] },
+        "After the fix, **confirmation testing** checks whether the fix resolved the problem. It is preferably done by the same person who performed the initial test. **Regression testing** may follow, to check whether the fix caused failures in other parts of the test object (section 2.2.3).",
+        "When **static testing** finds a defect, debugging is simply removing it. No reproduction or diagnosis is needed: static testing finds defects directly and cannot cause failures."
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2" }]
+    },
+    {
+      "id": "u5-worked-example",
+      "title": "Worked example: the miscounted treasury",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "A guild's web shop applies a 10% member discount at checkout.",
+        { "list": [
+          "**Testing (dynamic):** a tester runs a test with a 50.00 cart for a member. The expected total is 45.00 (50.00 minus 10%), but the shop shows 50.00. That observed deviation is a **failure**.",
+          "**Debugging:** a developer reproduces the failure, diagnoses the cause (the discount rule reads the customer's account type instead of their membership status), and fixes the code.",
+          "**Confirmation testing:** the tester reruns the same test and now sees 45.00.",
+          "**Regression testing:** the team reruns tests for other checkout paths, such as non-members and gift cards, to check that the fix broke nothing else.",
+          "**Static testing:** earlier, a reviewer had noticed that the user story never said whether the discount also applies to items already on sale. That ambiguity was a defect found without running anything. Debugging it meant the author clarified the story; nothing had to be reproduced or diagnosed."
+        ] }
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2", "note": "Illustrates the process described in the section; the scenario is invented." }]
+    },
+    {
+      "id": "u6-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        { "list": [
+          "\"Testing means executing tests.\" Execution is one activity among several, and static testing executes nothing.",
+          "\"Testing only checks the specification.\" That is verification. Testing also validates against stakeholder needs.",
+          "\"Testers debug.\" Testing and debugging are separate activities. In practice developers usually debug, though the syllabus defines the activities, not who must do them.",
+          "\"A clean test run proves there are no defects.\" Testing can show that defects are present but cannot prove their absence (the first testing principle, section 1.3)."
+        ] }
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1" }, { "doc": "ctfl-syllabus", "section": "1.3" }]
+    },
+    {
+      "id": "u7-takeaways",
+      "title": "Key takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        { "list": [
+          "Testing discovers defects and evaluates the quality of work products (test objects), and helps reduce the risk of failure in operation.",
+          "Testing covers verification (specified requirements) and validation (stakeholder needs in the operational environment).",
+          "Test objectives vary with context: work product, test level, risks, lifecycle and business factors.",
+          "Dynamic testing triggers failures; debugging reproduces, diagnoses and fixes the defect; confirmation testing checks the fix; regression testing checks for side effects.",
+          "Defects found by static testing are simply removed: there is no failure to reproduce."
+        ] }
+      ],
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1" }]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.1-q01",
+    "ctfl-1.1-q02",
+    "ctfl-1.1-q03",
+    "ctfl-1.1-q04",
+    "ctfl-1.1-q05",
+    "ctfl-1.1-q06",
+    "ctfl-1.1-q07",
+    "ctfl-1.1-q08"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 sections 1.1, 1.1.1, 1.1.2 and 1.3. Awaiting human review."
+  }
+}

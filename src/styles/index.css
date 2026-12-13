@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-950: #0d0a12;
+  --color-night-900: #141019;
+  --color-night-800: #1d1726;
+  --color-night-700: #2a2236;
+  --color-night-600: #3a3049;
+  --color-mist-300: #d8d2e3;
+  --color-mist-200: #e9e5f0;
+  --color-mist-400: #b3aac4;
+  --color-gold-300: #f3d38e;
+  --color-gold-400: #e8b654;
+  --color-gold-600: #b07c2e;
+  --color-emerald-glow: #5fd3a0;
+  --color-ember: #f08a6c;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night-950);
+  }
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    color: var(--color-mist-200);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, rgb(108 76 150 / 0.35), transparent 60%),
+      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(232 182 84 / 0.08), transparent 70%),
+      var(--color-night-950);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-300);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Reduced motion: follows the OS unless the player overrides it in Settings. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(232 182 84 / 0); }
+  50% { box-shadow: 0 0 28px 4px rgb(232 182 84 / 0.35); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.animate-rise { animation: rise-in 0.35s ease-out both; }
+.animate-glow { animation: glow-pulse 2.4s ease-in-out 2; }
+.animate-twinkle { animation: twinkle 3s ease-in-out infinite; }

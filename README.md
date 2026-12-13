@@ -1,30 +1,71 @@
 # QA Ascension
 
-A learning game for ISTQB software-testing certifications. Its educational content is grounded in the official ISTQB syllabi.
+A fantasy-themed learning game for the ISTQB® software-testing syllabi. It's a personal study aid: learn a topic in a few minutes, answer challenges with real explanations, earn experience and cosmetic rewards, and track mastery of each official learning objective.
+
+The app is client-side and offline-capable (PWA). Progress stays in your browser, with no accounts and no backend.
+
+> Not affiliated with or endorsed by ISTQB®. Progress in this game is not a certification and does not guarantee an exam result.
+
+## Status
+
+Phase 1 vertical slice:
+
+| Area | State |
+|---|---|
+| CTFL v4.0.1 | Structure complete (6 chapters, 22 sections, 64 learning objectives with K-levels, exam totals). **One quest** (§1.1 What is Testing?, objectives FL-1.1.1 and FL-1.1.2, 8 challenges), source-checked and **awaiting human review**. The other 62 objectives have no content yet. |
+| Other 7 syllabi | References acquired and validated. Campaigns shown as "not yet built". |
+| Gameplay | Profile, campaigns, campaign map, lessons, challenges in 6 formats (single, multiple, true/false, matching, ordering, numeric), feedback with distractor explanations, second chances, XP and levels, 2 achievements, titles, cosmetics, per-objective mastery, content problem reports |
+| Saving | Automatic (IndexedDB), save export and import with validation, reset with confirmation |
+| Not yet | Spaced repetition, diagnostics, boss battles, codex, exam simulator (Phase 2) |
+
+See `references/istqb/manifest.json` for source versions and `content/ctfl/v4.0.1/coverage.json` for exact coverage.
 
 ## Getting started
 
-Requires Node 18.17 or later.
+Requires Node 22.18 or later.
 
 ```sh
 git clone git@github.com:jan-joaquin-1108/qa-ascension.git
 cd qa-ascension
-npm run references:restore   # downloads the pinned ISTQB documents (about 17 MB)
+npm install
+npm run references:restore   # official ISTQB PDFs, needed only to write or check content
+npm run dev                  # http://localhost:5173
 ```
 
-## Reference documents
-
-Lessons, questions and exam simulations are built from official ISTQB documents, pinned in [`references/istqb/manifest.json`](references/istqb/manifest.json). The PDFs are copyrighted by ISTQB and not committed. The restore script downloads them from istqb.org and checks every file against its recorded SHA-256.
+## Commands
 
 | Command | Purpose |
 |---|---|
-| `npm run references:restore` | Download missing or corrupted documents and verify them all |
-| `npm run references:verify` | Offline check of every local document against the manifest |
-| `npm run references:check-updates` | Report new or changed documents on the official pages without replacing anything |
+| `npm run dev` | Development server |
+| `npm run build` | Validate content, type-check, and build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run check` | Content validation, type check, unit/integration/component tests, build |
+| `npm test` | Vitest suite |
+| `npm run test:e2e` | Build, serve and run the Cypress journeys (`-- --no-build` reuses `dist/`) |
+| `npm run content:validate` | Content schema, integrity, traceability and coverage freshness |
+| `npm run content:coverage` | Regenerate coverage matrices after editing content |
+| `npm run references:restore` / `:verify` / `:check-updates` | Manage the pinned ISTQB documents ([details](references/istqb/README.md)) |
 
-Versions, missing documents, copyright rules and the update procedure are covered in [`references/istqb/README.md`](references/istqb/README.md).
+For GitHub Pages, build with `BASE_PATH=/qa-ascension/ npm run build`. Nothing deploys automatically.
 
-Content rules:
-- Source-dependent content (learning objectives, K-levels, lessons, terms, questions, explanations, exam configurations) comes only from the pinned documents.
-- Sample exam questions are not reused verbatim. Questions are original and cite the syllabus section they test.
-- Certifications are built in roadmap order, starting with CTFL v4.0.1.
+## Using the app
+
+1. **Begin your journey:** choose a name and a crest.
+2. **Campaigns:** open the Realm of Foundations (CTFL).
+3. **Map:** each chapter is an area and each section a quest. Uncharted sections have no content yet.
+4. **Quest:** read the lesson units. Each one is labelled as a syllabus concept, explanation or original example, with its source section. You can skip straight to the challenge.
+5. **Challenge:** every answer gets an explanation. A question you miss comes back once at the end.
+6. **Profile:** level, titles, cosmetics, achievements, and mastery per learning objective.
+7. **Settings:** animations, save export and import, content reports, reset.
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): working rules for contributors and AI agents
+- [Architecture](docs/architecture/overview.md) and [decisions](docs/decisions/)
+- [Learning and progression model](docs/product/learning-and-progression.md): XP, mastery algorithm and its limits
+- [Content guidelines](docs/content-guidelines/README.md): writing, review statuses, corrections
+- [ISTQB references](references/istqb/README.md): versions, gaps, copyright
+
+## Reference documents and copyright
+
+Content is built from official ISTQB documents pinned in [`references/istqb/manifest.json`](references/istqb/manifest.json). The PDFs are © ISTQB and are not committed; `npm run references:restore` downloads them from istqb.org and checks each one's SHA-256. Lessons and questions are original and cite the syllabus sections they draw on. Official sample exam questions are never reused.

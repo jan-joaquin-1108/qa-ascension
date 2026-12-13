@@ -1,0 +1,121 @@
+// Critical journeys on the production build: new game, lesson, challenge (right and wrong answers),
+// rewards, persistence across reloads, and save export -> reset -> import.
+/// <reference types="cypress" />
+import questions from "../../content/ctfl/v4.0.1/questions/1.1-what-is-testing.json";
+
+type Item = Record<string, any>;
+const LESSON = "ctfl-1.1-what-is-testing";
+
+function answerItem(item: Item, wrong: boolean) {
+  switch (item.format) {
+    case "single-choice": {
+      const pick = item.options.find((o: Item) => (wrong ? o.id !== item.correct : o.id === item.correct));
+      cy.contains("label", pick.text).click();
+      break;
+    }
+    case "multiple-select":
+      for (const id of item.correct) cy.contains("label", item.options.find((o: Item) => o.id === id).text).click();
+      break;
+    case "true-false":
+      cy.contains("label", item.correct ? "True" : "False").click();
+      break;
+    case "matching":
+      for (const p of item.prompts) cy.contains("label", p.text).invoke("attr", "for").then((id) => cy.get(`[id="${id}"]`).select(item.correct[p.id]));
+      break;
+    case "ordering": {
+      // Move each item, in answer-key order, up to its position.
+      item.correct.forEach((id: string, target: number) => {
+        const text = item.items.find((x: Item) => x.id === id).text;
+        cy.get("ol > li").then(($lis) => {
+          const at = [...$lis].findIndex((li) => li.textContent?.includes(text));
+          for (let k = at; k > target; k--) cy.get(`button[aria-label='Move "${text}" up']`).click();
+        });
+      });
+      break;
+    }
+  }
+}
+
+describe("QA Ascension journey", () => {
+  // Runs first: Cypress does not clear IndexedDB between tests.
+  it("guards gameplay routes until a profile exists", () => {
+    cy.visit(`/#/challenge/${LESSON}`);
+    cy.contains("Every journey needs a traveller");
+  });
+
+  it("plays the first quest, earns rewards, and keeps progress across reloads and save restore", () => {
+    const items: Item[] = questions.items;
+    cy.visit("/");
+    cy.contains("Begin your journey").click();
+    cy.get("#player-name").type("Ada");
+    cy.contains("label", "Owl").click();
+    cy.contains("button", "Set out").click();
+
+    cy.contains("h1", "Choose a campaign");
+    cy.contains("a", "Realm of Foundations").click();
+    cy.contains("The Lantern of Purpose").click();
+
+    // Walk the lesson.
+    cy.contains("FL-1.1.1 (K1)");
+    cy.get("article h2").then(() => {
+      const walk = () =>
+        cy.get("body").then(($b) => {
+          if ($b.find("a:contains('Face the challenge')").length) return;
+          cy.contains("button", "Continue").click();
+          walk();
+        });
+      walk();
+    });
+    cy.contains("a", "Face the challenge").click();
+
+    // First question wrong on purpose, the rest right; the missed one returns as a second chance.
+    let first = true;
+    const step = () =>
+      cy.get("body").then(($b) => {
+        if ($b.find("h1:contains('Quest complete!')").length) return;
+        cy.get("article h2").invoke("text").then((stem) => {
+          const item = items.find((i) => stem.includes(i.stem))!;
+          answerItem(item, first);
+          cy.contains("button", "Check answer").click();
+          cy.contains(first ? "Not quite. Here is why." : "Correct!");
+          first = false;
+          cy.contains("button", /Next challenge|Finish quest/).click();
+          step();
+        });
+      });
+    step();
+
+    cy.contains("h1", "Quest complete!");
+    cy.contains("7 of 8 correct on the first try");
+    cy.contains("+125 XP");
+    cy.contains("The Journey Begins");
+    cy.contains("Level up! You reached level 2.");
+
+    // Persistence: reload and check the profile.
+    cy.reload();
+    cy.visit("/#/profile");
+    cy.contains("Level 2");
+    cy.contains("125 XP total");
+    cy.get("select").eq(1).select("Seeker of Purpose");
+    cy.contains("Seeker of Purpose");
+
+    // Export, reset, import.
+    cy.visit("/#/settings");
+    cy.contains("button", "Export save file").click();
+    cy.contains("Save file downloaded.");
+    cy.contains("label", "Type RESET to confirm").find("input").type("RESET");
+    cy.contains("button", "Delete all progress").click();
+    cy.contains("Begin your journey");
+
+    cy.visit("/#/settings");
+    cy.readFile(`cypress/downloads/qa-ascension-ada-${new Date().toISOString().slice(0, 10)}.json`).then((save) => {
+      cy.get("input[type=file]").selectFile({ contents: Cypress.Buffer.from(JSON.stringify(save)), fileName: "save.json" }, { force: true });
+    });
+    cy.contains("Replace current progress?");
+    cy.contains("button", "Replace and import").click();
+    cy.contains("Save restored. Welcome back, Ada.");
+    cy.visit(`/#/campaign/ctfl`);
+    cy.contains("Completed · best 7/8");
+  });
+
+});

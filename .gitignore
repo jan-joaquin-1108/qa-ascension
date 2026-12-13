@@ -11,3 +11,8 @@ coverage/
 references/istqb/**/*.pdf
 references/istqb/**/*.part
 references/istqb/.quarantine/
+
+# Cypress artifacts
+cypress/downloads/
+cypress/screenshots/
+cypress/videos/

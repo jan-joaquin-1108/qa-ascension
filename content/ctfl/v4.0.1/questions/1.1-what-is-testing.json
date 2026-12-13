@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.1-q01",
+      "format": "single-choice",
+      "stem": "Which of the following is a typical test objective?",
+      "options": [
+        { "id": "a", "text": "Building confidence in the quality of the test object" },
+        { "id": "b", "text": "Removing the defects that caused the failures found by tests" },
+        { "id": "c", "text": "Proving that the test object contains no defects" },
+        { "id": "d", "text": "Writing the requirements that the test object must fulfill" }
+      ],
+      "correct": "a",
+      "explanation": "Building confidence in the quality of the test object is one of the typical test objectives listed in the syllabus.",
+      "distractorExplanations": {
+        "b": "Removing defects is debugging, a separate activity from testing.",
+        "c": "Testing can show that defects are present but cannot prove that there are none (testing principle 1).",
+        "d": "Writing requirements is not a test objective. Evaluating requirements, as work products, is one."
+      },
+      "learningObjectives": ["FL-1.1.1"],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.1" }, { "doc": "ctfl-syllabus", "section": "1.3" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q02",
+      "format": "multiple-select",
+      "stem": "Which TWO of the following are typical test objectives?",
+      "options": [
+        { "id": "a", "text": "Verifying whether specified requirements have been fulfilled" },
+        { "id": "b", "text": "Diagnosing which line of code causes a failure" },
+        { "id": "c", "text": "Providing information to stakeholders so they can make informed decisions" },
+        { "id": "d", "text": "Guaranteeing that the release date is met" },
+        { "id": "e", "text": "Ensuring that developers never introduce defects" }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Both verifying fulfillment of specified requirements and providing information to stakeholders for informed decisions appear in the syllabus list of typical test objectives.",
+      "distractorExplanations": {
+        "b": "Diagnosis (finding the defect) is part of debugging, not testing.",
+        "d": "Testing informs release decisions; it cannot guarantee a schedule.",
+        "e": "Testing helps reduce the risk of inadequate quality. It cannot prevent all defects from being introduced."
+      },
+      "learningObjectives": ["FL-1.1.1"],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.1" }, { "doc": "ctfl-syllabus", "section": "1.1.2" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q03",
+      "format": "true-false",
+      "stem": "True or false: test objectives are the same for every project, so a team can reuse one fixed list everywhere.",
+      "correct": false,
+      "explanation": "False. Test objectives vary with the context: the work product being tested, the test level, the risks, the software development lifecycle, and business factors such as corporate structure, competition or time to market.",
+      "learningObjectives": ["FL-1.1.1"],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.1" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q04",
+      "format": "single-choice",
+      "scenario": "During system testing, Mira runs a test on the inventory screen and sees that a potion's stock count does not decrease after a sale. She reports it. Theo, a developer, reproduces the problem, finds that the sale handler never saves the updated count, and corrects the code.",
+      "stem": "Which statement best describes the activities in this scenario?",
+      "options": [
+        { "id": "a", "text": "Mira performed testing; Theo performed debugging." },
+        { "id": "b", "text": "Mira and Theo both performed debugging." },
+        { "id": "c", "text": "Mira performed debugging; Theo performed confirmation testing." },
+        { "id": "d", "text": "Mira performed static testing; Theo performed dynamic testing." }
+      ],
+      "correct": "a",
+      "explanation": "Mira's test triggered a failure, which is testing. Theo reproduced the failure, diagnosed its cause and fixed the defect: the typical steps of debugging.",
+      "distractorExplanations": {
+        "b": "Running a test that reveals a failure is testing, not debugging.",
+        "c": "Mira did not look for causes or fix anything, and Theo did not rerun her test to check the fix.",
+        "d": "Mira executed the software, which is dynamic testing. Theo's work was debugging, not testing."
+      },
+      "learningObjectives": ["FL-1.1.2"],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q05",
+      "format": "ordering",
+      "stem": "A dynamic test has triggered a failure. Put the follow-up activities in their typical order.",
+      "items": [
+        { "id": "reproduce", "text": "Reproduce the failure" },
+        { "id": "diagnose", "text": "Diagnose: find the defect" },
+        { "id": "fix", "text": "Fix the defect" },
+        { "id": "confirm", "text": "Run confirmation testing" }
+      ],
+      "correct": ["reproduce", "diagnose", "fix", "confirm"],
+      "explanation": "The typical debugging process is reproduction, diagnosis, then fixing. Confirmation testing comes afterwards, to check whether the fix resolved the problem.",
+      "learningObjectives": ["FL-1.1.2"],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q06",
+      "format": "single-choice",
+      "scenario": "In a review, a tester notices that two acceptance criteria in a user story contradict each other.",
+      "stem": "What does debugging involve for this defect?",
+      "options": [
+        { "id": "a", "text": "Removing the defect; no reproduction or diagnosis is needed" },
+        { "id": "b", "text": "Reproducing the resulting failure before changing anything" },
+        { "id": "c", "text": "Diagnosing the defect by executing the code that implements the story" },
+        { "id": "d", "text": "Nothing: defects found by static testing are not debugged" }
+      ],
+      "correct": "a",
+      "explanation": "Static testing finds defects directly and cannot cause failures. When static testing identifies a defect, debugging is concerned with removing it; there is no need for reproduction or diagnosis.",
+      "distractorExplanations": {
+        "b": "A review executes nothing, so there is no failure to reproduce.",
+        "c": "The defect was found directly in the user story; no diagnosis is needed to locate it.",
+        "d": "Defects found by static testing are still removed, and removing them is what debugging means here."
+      },
+      "learningObjectives": ["FL-1.1.2"],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q07",
+      "format": "matching",
+      "stem": "Match each activity to its description.",
+      "prompts": [
+        { "id": "p1", "text": "Triggering a failure by executing the software" },
+        { "id": "p2", "text": "Finding, analyzing and removing the cause of a failure" },
+        { "id": "p3", "text": "Checking whether a fix resolved the problem" },
+        { "id": "p4", "text": "Checking whether a fix caused failures elsewhere" }
+      ],
+      "choices": [
+        { "id": "dynamic", "text": "Dynamic testing" },
+        { "id": "debugging", "text": "Debugging" },
+        { "id": "confirmation", "text": "Confirmation testing" },
+        { "id": "regression", "text": "Regression testing" }
+      ],
+      "correct": { "p1": "dynamic", "p2": "debugging", "p3": "confirmation", "p4": "regression" },
+      "explanation": "Dynamic testing can trigger failures. Debugging finds the causes (defects), analyzes them and eliminates them. Confirmation testing checks that the fix resolved the problem, and regression testing checks that it did not cause failures in other parts of the test object.",
+      "learningObjectives": ["FL-1.1.2"],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1.2" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    },
+    {
+      "id": "ctfl-1.1-q08",
+      "format": "single-choice",
+      "scenario": "A shop meets every requirement in its specification. In operation, customers cannot finish a purchase on their phones, which the specification never mentioned.",
+      "stem": "Which part of testing would most likely have revealed this problem?",
+      "options": [
+        { "id": "a", "text": "Validation: checking whether the system meets stakeholders' needs in its operational environment" },
+        { "id": "b", "text": "Verification: checking whether the system meets its specified requirements" },
+        { "id": "c", "text": "Debugging: reproducing, diagnosing and fixing the defect" },
+        { "id": "d", "text": "Confirmation testing: checking whether a fix resolved the problem" }
+      ],
+      "correct": "a",
+      "explanation": "The system meets its specification, so verification passes. The problem is a mismatch with users' needs in their real environment, which is what validation checks.",
+      "distractorExplanations": {
+        "b": "Verification checks against the specified requirements, and the system meets them. The gap is in the specification itself.",
+        "c": "Debugging removes a defect once it is known. It does not reveal the mismatch with user needs.",
+        "d": "Confirmation testing only follows a fix. Nothing has been fixed yet."
+      },
+      "learningObjectives": ["FL-1.1.1"],
+      "kLevel": "K1",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [{ "doc": "ctfl-syllabus", "section": "1.1" }, { "doc": "ctfl-syllabus", "section": "1.1.1" }],
+      "verification": { "status": "source-checked", "revision": 1, "checkedBy": "Claude (AI)", "checkedOn": "2026-12-13" }
+    }
+  ]
+}

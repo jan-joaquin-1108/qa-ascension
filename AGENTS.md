@@ -1,0 +1,53 @@
+# AGENTS.md
+
+Instructions for AI agents and contributors working on QA Ascension. Read this first.
+
+## What this is
+
+A personal, offline-first learning game for ISTQB® syllabi: React + TypeScript + Vite, data in IndexedDB, content as JSON. Priorities, in order: educational accuracy, syllabus coverage, retention, enjoyment, ease of use, maintainability, visual polish, gameplay complexity. Never trade accuracy for fun.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run check` | Content validation, type check, unit tests, production build. Run before every commit. |
+| `npm test` | Vitest unit, integration and component tests |
+| `npm run test:e2e` | Builds, serves the build, and runs Cypress (`-- --no-build` to reuse `dist/`) |
+| `npm run content:validate` | Schema, integrity and traceability checks; fails if `coverage.json` is stale |
+| `npm run content:coverage` | Regenerate each package's `coverage.json` after content changes |
+| `npm run references:restore` | Download the pinned ISTQB PDFs (git-ignored) |
+
+Node 22.18 or later (scripts use Node's built-in TypeScript type stripping).
+
+## Layout
+
+- `content/<syllabus>/<version>/`: one versioned content package per syllabus (`syllabus.json`, `lessons/`, `questions/`, generated `coverage.json`).
+- `references/istqb/`: pinned official documents. `manifest.json` is tracked; the PDFs are not.
+- `src/schemas/`: Zod schemas for content and save files (the contracts).
+- `src/content/`: package validation, coverage matrix, loading.
+- `src/learning/`: answer evaluation, mastery, quest sessions. No React.
+- `src/game/`: XP, levels, achievements, cosmetics, campaign catalog. No React.
+- `src/persistence/`: Dexie database, save export/import, migrations.
+- `src/app/`, `src/features/`, `src/components/`: React UI (hash router, store, screens).
+- `docs/`: architecture, decisions (ADRs), content guidelines, learning and progression model.
+
+## Content rules (non-negotiable)
+
+1. **Source first.** Syllabus-dependent content comes only from documents pinned in `references/istqb/manifest.json`. Run `npm run references:restore` and read the section before writing about it. Never rely on memory alone.
+2. **Never invent** learning objectives, K-levels, section numbers, exam specifications or source references. If a source is missing, record the gap and stop that content.
+3. **Original wording.** Paraphrase and cite. Short official lists and definitions may be reproduced as extracts with the source section. Never copy sample-exam questions or explanations into the app.
+4. **Label every lesson unit** with its `kind` (syllabus concept, original explanation, original example, supplementary).
+5. **Every item** needs an explanation, an explanation for each wrong option, learning-objective ids, a K-level no higher than its objectives, a difficulty and source references.
+6. **Status honesty.** AI-written content is at most `source-checked`. Only a human reviewer sets `human-reviewed`. Coverage counts an objective as complete only when everything for it is human-reviewed.
+7. Schema validation proves structure, not truth. Details: `docs/content-guidelines/`.
+
+## Engineering rules
+
+- Keep learning and game logic pure and out of React. Test them with Vitest.
+- Game progression (XP) and knowledge mastery stay independent. XP must never raise mastery.
+- Persisted shapes are versioned. Changing one needs a new Dexie version and a save-file migration (`src/persistence/save.ts`). Never lose player progress.
+- Add dependencies only when native code is clearly worse (see `docs/decisions/0002-minimal-dependencies.md`).
+- Accessibility is required: keyboard use, visible focus, contrast, reduced motion, 44px touch targets, and a usable game without audio, animation or art.
+- Don't weaken or delete tests to get green. Don't claim a test result you didn't run.
+- Never commit secrets or the reference PDFs. Don't push or deploy without the owner's approval.
