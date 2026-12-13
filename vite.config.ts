@@ -30,7 +30,7 @@ export default defineConfig({
           { src: "icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png}", "**/rokkitt-latin-wght-normal-*.woff2", "**/rokkitt-latin-ext-wght-normal-*.woff2"] },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,wav}", "**/rokkitt-latin-wght-normal-*.woff2", "**/rokkitt-latin-ext-wght-normal-*.woff2"] },
     }),
   ],
   // One ~150 KB gzipped bundle (React, Zod, Dexie) is fine for an offline-first PWA; split when it grows.

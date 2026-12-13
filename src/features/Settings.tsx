@@ -4,6 +4,7 @@ import { useGame } from "../app/store.tsx";
 import { Button, Callout, Field, FileButton, PageTitle, Panel, Select, TextInput } from "../components/ui.tsx";
 import { parseSave, saveFileName } from "../persistence/save.ts";
 import type { SaveFile } from "../schemas/save.ts";
+import { setSoundOn, soundOn } from "../app/sound.ts";
 import { readThemePreference, setThemePreference, type ThemePreference } from "../app/theme.ts";
 
 function download(name: string, data: unknown) {
@@ -22,6 +23,7 @@ export function Settings() {
   const [pendingImport, setPendingImport] = useState<SaveFile | null>(null);
   const [confirmReset, setConfirmReset] = useState("");
   const [theme, setTheme] = useState(readThemePreference);
+  const [sound, setSound] = useState(soundOn);
 
   const onExport = async () => {
     try {
@@ -68,6 +70,19 @@ export function Settings() {
               <option value="dark">Dark</option>
             </Select>
           </Field>
+          <Field label="Sound effects">
+            <Select
+              value={sound ? "on" : "off"}
+              onChange={(e) => {
+                const on = e.target.value === "on";
+                setSound(on);
+                setSoundOn(on);
+              }}
+            >
+              <option value="on">On</option>
+              <option value="off">Off</option>
+            </Select>
+          </Field>
           {player && (
             <Field label="Animations">
               <Select value={player.settings.reducedMotion} onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}>
@@ -78,7 +93,7 @@ export function Settings() {
             </Field>
           )}
         </div>
-        <p className="mt-3 text-sm text-ink-muted">The colour theme is saved on this device only.</p>
+        <p className="mt-3 text-sm text-ink-muted">The colour theme and sound setting are saved on this device only.</p>
       </Panel>
 
       <Panel className="mb-5">

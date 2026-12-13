@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motionReduced } from "../app/motion.ts";
 import { body as newBody, isSettled, poke, step, type Bounds } from "../app/toy-physics.ts";
+import { play, vary } from "../app/sound.ts";
 import type { Avatar as AvatarData } from "../schemas/save.ts";
 import { Avatar, type Expression, type Pose } from "./Avatar.tsx";
 import { ToyContext, type ToyApi } from "./toy-context.ts";
@@ -58,8 +59,10 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
       s.leaving = false;
       setOut(false);
       setReturned(Date.now());
+      play("toy-in");
     };
     if (motionReduced()) return done();
+    play("toy-out");
     figure.current?.classList.add("toy-poof");
     window.setTimeout(done, 300);
   }, []);
@@ -82,6 +85,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
         if (r.hit > 400) {
           showExpression("bump", 350);
           buzz(12);
+          play("toy-bump", { rate: vary(), volume: Math.min(1, r.hit / 2000 + 0.4) });
         }
       } else {
         // Held: springs keep wobbling; the position follows the pointer.
@@ -116,6 +120,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
             s.mode = "squeeze";
             showExpression("squeeze");
             buzz(20);
+            play("toy-squeeze", { rate: vary(0.1) });
           }, HOLD_MS);
       const sample = (ev: PointerEvent) => {
         const t = performance.now();
@@ -155,6 +160,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
           const cap = (v: number) => Math.max(-4000, Math.min(4000, v));
           s.body.vx = dt > 0.01 && !motionReduced() ? cap((b!.x - a!.x) / dt) : 0;
           s.body.vy = dt > 0.01 && !motionReduced() ? cap((b!.y - a!.y) / dt) : 0;
+          if (Math.hypot(s.body.vx, s.body.vy) > 800) play("toy-throw", { rate: vary(0.1) });
         } else onTap();
         s.mode = "free";
         s.samples = [];
@@ -195,8 +201,10 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
           showExpression("fly", 400);
           setOut(true);
           buzz(10);
+          play("toy-grab", { rate: vary(0.1) });
         },
         () => {
+          play("toy-poke", { rate: vary() });
           from.classList.remove("toy-poke");
           void (from as HTMLElement).getBoundingClientRect();
           from.classList.add("toy-poke");
@@ -217,9 +225,11 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
       s.body = poke(s.body);
       s.taps = [...s.taps.filter((t) => now - t < 2000), now];
       buzz(8);
+      play("toy-poke", { rate: vary() + s.taps.length * 0.06 });
       if (s.taps.length >= DIZZY_TAPS) {
         s.taps = [];
         showExpression("dizzy", 2500);
+        play("toy-dizzy");
       } else if (s.expr !== "dizzy") showExpression("poke", 400);
     });
   };

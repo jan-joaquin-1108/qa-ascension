@@ -2,9 +2,11 @@
 // Copies the Kenney (CC0) art QA Ascension uses out of a local "Kenney Game Assets All-in-1" folder.
 //   node scripts/import-kenney-art.mjs "/path/to/Kenney Game Assets All-in-1 3.9.0"
 // Icons become path data in src/components/kenney-icons.ts (recoloured with CSS);
-// avatar parts are copied to public/art/avatar/. Only the files listed here are copied.
+// avatar parts are copied to public/art/avatar/, sounds converted to public/sound/ (needs ffmpeg).
+// Only the files listed here are copied.
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const root = process.argv[2];
 if (!root) {
@@ -69,4 +71,31 @@ for (const c of COLORS) {
 }
 for (const f of FACE_PARTS) copy(`facial_part_${f}.png`, `${f.replace(/_/g, "-")}.png`);
 
-console.log(`imported ${ICONS.length} icons and ${n} avatar parts`);
+// ---- Sound effects (Interface Sounds, Music Jingles, Retro Sounds, Foley, Impact; all CC0) -------
+// Converted to short mono WAV: plays in every browser (Safari included) with no codec delay.
+// To try a different sound, change its source here and run the script again (needs ffmpeg).
+const SOUNDS = {
+  select: "Interface Sounds/Audio/select_001.ogg", // choosing an answer option
+  correct: "Interface Sounds/Audio/confirmation_002.ogg",
+  wrong: "Interface Sounds/Audio/error_006.ogg",
+  complete: "Music Jingles/Audio (Pizzicato)/jingles-pizzicato_00.ogg", // quest complete
+  levelup: "Music Jingles/Audio (Pizzicato)/jingles-pizzicato_01.ogg", // level up or achievement
+  "toy-grab": "Interface Sounds/Audio/pluck_001.ogg",
+  "toy-poke": "Interface Sounds/Audio/drop_002.ogg",
+  "toy-squeeze": "Retro Sounds 2/Audio/hurt1.ogg",
+  "toy-throw": "Foley Sounds/Audio/Woosh/woosh1.ogg",
+  "toy-bump": "Impact Sounds/Audio/impactGeneric_light_000.ogg",
+  "toy-dizzy": "Digital Audio/Audio/phaserDown1.ogg",
+  "toy-out": "Interface Sounds/Audio/minimize_006.ogg", // poofs out before going back
+  "toy-in": "Interface Sounds/Audio/maximize_006.ogg", // pops back into its place
+};
+const soundDir = path.join(repo, "public/sound");
+rmSync(soundDir, { recursive: true, force: true });
+mkdirSync(soundDir, { recursive: true });
+for (const [name, from] of Object.entries(SOUNDS)) {
+  const src = path.join(root, "Audio", from);
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "22050", "-sample_fmt", "s16", path.join(soundDir, `${name}.wav`)]);
+  if (r.status !== 0) throw new Error(`ffmpeg failed on ${from}: ${r.stderr}`);
+}
+
+console.log(`imported ${ICONS.length} icons, ${n} avatar parts and ${Object.keys(SOUNDS).length} sounds`);

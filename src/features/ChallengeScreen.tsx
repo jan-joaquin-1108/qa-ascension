@@ -24,6 +24,7 @@ import {
 import { objectiveMastery } from "../learning/mastery.ts";
 import * as session from "../learning/session.ts";
 import { MasteryBadge } from "./mastery-ui.tsx";
+import { play } from "../app/sound.ts";
 
 const FORMAT_LABEL = {
   "single-choice": "Choose one",
@@ -93,6 +94,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
 
   const submit = async () => {
     const ev = evaluate(item, response);
+    play(ev.correct ? "correct" : "wrong");
     setEvaluation(ev);
     setSaving(true);
     try {
@@ -178,7 +180,10 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
         <ItemView
           item={item}
           response={response}
-          onChange={setResponse}
+          onChange={(r) => {
+            play("select");
+            setResponse(r);
+          }}
           evaluation={evaluation}
         />
         {evaluation && (
@@ -244,7 +249,10 @@ function QuestComplete({
   );
   const lv = levelFromXp(player?.xp ?? 0);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => headingRef.current?.focus(), []);
+  useEffect(() => {
+    headingRef.current?.focus();
+    play(result.levelAfter > result.levelBefore || result.achievements.length > 0 ? "levelup" : "complete");
+  }, [result]);
   const correct = session.firstTryCorrect(state);
 
   return (
