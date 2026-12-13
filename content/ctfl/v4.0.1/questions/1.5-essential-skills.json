@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.5-q01",
+      "format": "single-choice",
+      "stem": "Which skill matters most for avoiding this kind of reaction?",
+      "scenario": "A tester tells a developer in a team meeting that \"your module is full of bugs\". The developer becomes defensive and disputes every report from then on.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Communication skills, to report defects constructively"
+        },
+        {
+          "id": "b",
+          "text": "Technical knowledge, to use better test tools"
+        },
+        {
+          "id": "c",
+          "text": "Domain knowledge, to understand the business"
+        },
+        {
+          "id": "d",
+          "text": "Thoroughness, to find harder defects"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Testers are often bearers of bad news, and results can be taken as criticism of the author. Communicating defects constructively is the key skill here.",
+      "distractorExplanations": {
+        "b": "Technical knowledge makes testing more efficient but does not address how the news is received.",
+        "c": "Domain knowledge helps communicate with users and business representatives, not with this developer about a defect.",
+        "d": "Thoroughness helps find defects, not deliver the news well."
+      },
+      "learningObjectives": [
+        "FL-1.5.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q02",
+      "format": "matching",
+      "stem": "Match each skill to what it mainly helps with, according to the syllabus.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Curiosity and attention to detail"
+        },
+        {
+          "id": "p2",
+          "text": "Technical knowledge"
+        },
+        {
+          "id": "p3",
+          "text": "Domain knowledge"
+        },
+        {
+          "id": "p4",
+          "text": "Testing knowledge"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hard-defects",
+          "text": "Finding defects, especially hard-to-find ones"
+        },
+        {
+          "id": "efficiency",
+          "text": "Testing more efficiently, e.g., with test tools"
+        },
+        {
+          "id": "users",
+          "text": "Understanding and communicating with end users"
+        },
+        {
+          "id": "effectiveness",
+          "text": "Testing more effectively, e.g., with test techniques"
+        }
+      ],
+      "correct": {
+        "p1": "hard-defects",
+        "p2": "efficiency",
+        "p3": "users",
+        "p4": "effectiveness"
+      },
+      "explanation": "Thoroughness, curiosity and attention to detail help find hard defects; technical knowledge increases efficiency; domain knowledge helps with end users and business; testing knowledge increases effectiveness.",
+      "learningObjectives": [
+        "FL-1.5.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q03",
+      "format": "single-choice",
+      "stem": "Why can it be hard for others to accept the results of testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirmation bias makes it hard to accept information that contradicts current beliefs"
+        },
+        {
+          "id": "b",
+          "text": "Test results are usually inaccurate"
+        },
+        {
+          "id": "c",
+          "text": "Testers are not allowed to discuss defects with developers"
+        },
+        {
+          "id": "d",
+          "text": "Test results are only meant for the test manager"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Test results can feel like criticism of the product and its author, and confirmation bias makes contradicting information hard to accept.",
+      "distractorExplanations": {
+        "b": "Nothing in the syllabus suggests results are usually inaccurate.",
+        "c": "Testers are expected to report and discuss defects.",
+        "d": "Results are communicated to stakeholders, not kept with one person."
+      },
+      "learningObjectives": [
+        "FL-1.5.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q04",
+      "format": "multiple-select",
+      "stem": "Which TWO are advantages of the whole team approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It improves team dynamics"
+        },
+        {
+          "id": "b",
+          "text": "It enhances communication and collaboration within the team"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for testers"
+        },
+        {
+          "id": "d",
+          "text": "It guarantees a high level of test independence"
+        },
+        {
+          "id": "e",
+          "text": "It makes testers solely responsible for quality"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "The syllabus lists improved team dynamics, better communication and collaboration, and synergy from the team's varied skills.",
+      "distractorExplanations": {
+        "c": "Testers still bring testing knowledge and share it with the team.",
+        "d": "The whole team approach can conflict with high independence; it does not guarantee it.",
+        "e": "In the whole team approach, everyone is responsible for quality."
+      },
+      "learningObjectives": [
+        "FL-1.5.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q05",
+      "format": "true-false",
+      "stem": "True or false: in the whole team approach, quality is the responsibility of the testers alone.",
+      "correct": false,
+      "explanation": "False. In the whole team approach, any member with the right skills can do any task, and everyone is responsible for quality.",
+      "learningObjectives": [
+        "FL-1.5.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q06",
+      "format": "single-choice",
+      "stem": "In which situation might the whole team approach NOT be appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A safety-critical system that needs a high level of test independence"
+        },
+        {
+          "id": "b",
+          "text": "A small team sharing a virtual workspace"
+        },
+        {
+          "id": "c",
+          "text": "A team where developers and testers agree the automation approach together"
+        },
+        {
+          "id": "d",
+          "text": "A project where business representatives help write acceptance tests"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The syllabus notes that in some situations, such as safety-critical ones, a high level of test independence may be needed, so the whole team approach may not fit.",
+      "distractorExplanations": {
+        "b": "A shared workspace, physical or virtual, is part of the approach.",
+        "c": "Agreeing the automation approach with developers is part of the approach.",
+        "d": "Helping business representatives create acceptance tests is part of the approach."
+      },
+      "learningObjectives": [
+        "FL-1.5.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q07",
+      "format": "ordering",
+      "stem": "Order these from the lowest to the highest level of test independence.",
+      "items": [
+        {
+          "id": "author",
+          "text": "The author tests their own work"
+        },
+        {
+          "id": "peer",
+          "text": "A peer from the author's team tests it"
+        },
+        {
+          "id": "internal",
+          "text": "A tester from another team in the same organization tests it"
+        },
+        {
+          "id": "external",
+          "text": "A tester from outside the organization tests it"
+        }
+      ],
+      "correct": [
+        "author",
+        "peer",
+        "internal",
+        "external"
+      ],
+      "explanation": "No independence (author), some (peer in the same team), high (outside the team, inside the organization), very high (outside the organization).",
+      "learningObjectives": [
+        "FL-1.5.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q08",
+      "format": "multiple-select",
+      "stem": "Which TWO are drawbacks of independent testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Independent testers may be isolated from the development team"
+        },
+        {
+          "id": "b",
+          "text": "Developers may lose their sense of responsibility for quality"
+        },
+        {
+          "id": "c",
+          "text": "Independent testers recognize different kinds of failures than developers"
+        },
+        {
+          "id": "d",
+          "text": "Independent testers can challenge assumptions made during specification"
+        },
+        {
+          "id": "e",
+          "text": "Developers can no longer find defects in their own code"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Drawbacks include isolation (with poor collaboration or an adversarial relationship), developers losing responsibility for quality, and testers being seen as a bottleneck.",
+      "distractorExplanations": {
+        "c": "This is a benefit of independence.",
+        "d": "This is also a benefit of independence.",
+        "e": "Not true: the syllabus says developers can efficiently find many defects in their own code."
+      },
+      "learningObjectives": [
+        "FL-1.5.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q09",
+      "format": "single-choice",
+      "stem": "What does the syllabus say about this arrangement?",
+      "scenario": "Developers do component testing, a separate test team does system testing, and business representatives do acceptance testing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Using several levels of independence like this is usually best for most projects"
+        },
+        {
+          "id": "b",
+          "text": "It is a mistake: all testing should be done by testers outside the organization"
+        },
+        {
+          "id": "c",
+          "text": "It is a mistake: developers should never test their own code"
+        },
+        {
+          "id": "d",
+          "text": "It gives no independence at any level"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The syllabus says it is usually best to test with multiple levels of independence, and gives exactly this split as an example.",
+      "distractorExplanations": {
+        "b": "Very high independence everywhere is not recommended; independence has drawbacks too.",
+        "c": "Developers can efficiently find many defects in their own code.",
+        "d": "Each group gives a different level, from none (developers) to high (test team and business)."
+      },
+      "learningObjectives": [
+        "FL-1.5.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.5-q10",
+      "format": "single-choice",
+      "stem": "What is a main benefit of independent testers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are likely to recognize different kinds of failures and defects than developers"
+        },
+        {
+          "id": "b",
+          "text": "They make developers unnecessary for testing"
+        },
+        {
+          "id": "c",
+          "text": "They always speed up the release"
+        },
+        {
+          "id": "d",
+          "text": "They remove the need for collaboration with developers"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Because of their different backgrounds, technical perspectives and biases, independent testers tend to find different failures and defects.",
+      "distractorExplanations": {
+        "b": "Developers still test, for example at component level, and find many defects efficiently.",
+        "c": "Independent testers may even be seen as a bottleneck.",
+        "d": "Isolation from developers is a drawback, not a goal."
+      },
+      "learningObjectives": [
+        "FL-1.5.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    }
+  ]
+}

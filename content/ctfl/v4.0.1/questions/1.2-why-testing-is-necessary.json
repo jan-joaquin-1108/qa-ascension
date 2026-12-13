@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.2-q01",
+      "format": "single-choice",
+      "stem": "Which contribution of testing does this situation show most directly?",
+      "scenario": "A company builds a medical device. Before it can be sold, a regulator requires documented evidence that the device was tested against an industry standard.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing helps meet legal or regulatory requirements"
+        },
+        {
+          "id": "b",
+          "text": "Testing gives users indirect representation in the project"
+        },
+        {
+          "id": "c",
+          "text": "Testing removes the defects that cause failures"
+        },
+        {
+          "id": "d",
+          "text": "Testing proves the device contains no defects"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The device cannot be sold without evidence of testing for the regulator, so here testing is required to comply with regulatory standards.",
+      "distractorExplanations": {
+        "b": "User representation means testers bringing users' needs into development. That is not what the regulator asks for.",
+        "c": "Testing finds defects; debugging, a non-testing activity, removes them.",
+        "d": "Testing cannot prove the absence of defects (testing principle 1)."
+      },
+      "learningObjectives": [
+        "FL-1.2.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q02",
+      "format": "single-choice",
+      "stem": "Which contribution of testing is the steering board using?",
+      "scenario": "At the end of system testing, the test results show that all high-risk features work and only two minor defects are open. The steering board uses these results to approve the release.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Direct evaluation of the test object's quality, feeding a project decision"
+        },
+        {
+          "id": "b",
+          "text": "Indirect user representation"
+        },
+        {
+          "id": "c",
+          "text": "Cost-effective removal of defects"
+        },
+        {
+          "id": "d",
+          "text": "Compliance with contractual requirements"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The board uses quality measures from testing to make a release decision. The syllabus gives exactly this as an example of testing evaluating quality directly.",
+      "distractorExplanations": {
+        "b": "Nothing here involves bringing users' needs into the project.",
+        "c": "Testing detects defects; it does not remove them, and the board is deciding, not fixing.",
+        "d": "No contract is mentioned. The decision is driven by measured quality."
+      },
+      "learningObjectives": [
+        "FL-1.2.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q03",
+      "format": "multiple-select",
+      "stem": "Which TWO of the following are ways testing contributes to a project's success?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives users indirect representation in the development project"
+        },
+        {
+          "id": "b",
+          "text": "It directly removes defects from the code"
+        },
+        {
+          "id": "c",
+          "text": "It provides a cost-effective means of detecting defects"
+        },
+        {
+          "id": "d",
+          "text": "It guarantees the planned release date will be met"
+        },
+        {
+          "id": "e",
+          "text": "It makes quality assurance unnecessary"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "Testing detects defects cost-effectively, and testers represent users' needs when real users cannot be involved.",
+      "distractorExplanations": {
+        "b": "Removing defects is debugging, not testing. Testing improves quality indirectly.",
+        "d": "Test results inform release decisions, but testing cannot guarantee a date.",
+        "e": "Testing and QA are different and complementary; QA is process-oriented and preventive."
+      },
+      "learningObjectives": [
+        "FL-1.2.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q04",
+      "format": "single-choice",
+      "stem": "Which statement correctly describes the relationship between testing and quality assurance (QA)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing is product-oriented and corrective; QA is process-oriented and preventive"
+        },
+        {
+          "id": "b",
+          "text": "Testing is process-oriented and preventive; QA is product-oriented and corrective"
+        },
+        {
+          "id": "c",
+          "text": "Testing and QA are two names for the same activity"
+        },
+        {
+          "id": "d",
+          "text": "QA is a form of testing carried out by a separate QA team"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Testing focuses on the product and on correcting it, as a form of quality control. QA focuses on implementing and improving processes to prevent problems.",
+      "distractorExplanations": {
+        "b": "This swaps the two definitions.",
+        "c": "The syllabus states explicitly that testing and QA are not the same.",
+        "d": "QA is not a form of testing, and it is everyone's responsibility, not one team's."
+      },
+      "learningObjectives": [
+        "FL-1.2.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q05",
+      "format": "true-false",
+      "stem": "True or false: quality assurance is the responsibility of the QA or test team alone.",
+      "correct": false,
+      "explanation": "False. QA applies to both development and testing processes and is the responsibility of everyone on a project.",
+      "learningObjectives": [
+        "FL-1.2.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q06",
+      "format": "matching",
+      "stem": "Does each statement describe testing or quality assurance (QA)?",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Product-oriented and corrective"
+        },
+        {
+          "id": "p2",
+          "text": "Process-oriented and preventive"
+        },
+        {
+          "id": "p3",
+          "text": "Uses test results to get defects fixed"
+        },
+        {
+          "id": "p4",
+          "text": "Uses test results as feedback on how well the processes perform"
+        }
+      ],
+      "choices": [
+        {
+          "id": "testing",
+          "text": "Testing"
+        },
+        {
+          "id": "qa",
+          "text": "Quality assurance"
+        }
+      ],
+      "correct": {
+        "p1": "testing",
+        "p2": "qa",
+        "p3": "testing",
+        "p4": "qa"
+      },
+      "explanation": "Testing is product-oriented and corrective, and uses test results to fix defects. QA is process-oriented and preventive, and uses test results as feedback on the development and test processes.",
+      "learningObjectives": [
+        "FL-1.2.2"
+      ],
+      "kLevel": "K1",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q07",
+      "format": "single-choice",
+      "stem": "What is the wrong total shown on screen?",
+      "scenario": "During testing, an order of three items at 2.00 each shows a total of 8.00 on screen instead of 6.00.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A failure"
+        },
+        {
+          "id": "b",
+          "text": "An error"
+        },
+        {
+          "id": "c",
+          "text": "A defect"
+        },
+        {
+          "id": "d",
+          "text": "A root cause"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The system did something it should not do when the code was executed. An observable deviation like this is a failure.",
+      "distractorExplanations": {
+        "b": "An error is a human mistake, such as the developer's wrong assumption. It is not what the tester sees.",
+        "c": "The defect is the flaw in the code that produced the wrong total, not the wrong total itself.",
+        "d": "A root cause is the underlying reason the problem happened, found through root cause analysis."
+      },
+      "learningObjectives": [
+        "FL-1.2.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q08",
+      "format": "matching",
+      "stem": "A tired developer misread a rule and wrote a wrong calculation. Match each part of the story to its term.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "The team had been working overtime for weeks before the deadline"
+        },
+        {
+          "id": "p2",
+          "text": "The developer misread the discount rule"
+        },
+        {
+          "id": "p3",
+          "text": "The calculation in the code uses the wrong rate"
+        },
+        {
+          "id": "p4",
+          "text": "Customers are charged the wrong amount at checkout"
+        }
+      ],
+      "choices": [
+        {
+          "id": "root-cause",
+          "text": "Root cause"
+        },
+        {
+          "id": "error",
+          "text": "Error"
+        },
+        {
+          "id": "defect",
+          "text": "Defect"
+        },
+        {
+          "id": "failure",
+          "text": "Failure"
+        }
+      ],
+      "correct": {
+        "p1": "root-cause",
+        "p2": "error",
+        "p3": "defect",
+        "p4": "failure"
+      },
+      "explanation": "Time pressure is a situation that led to the mistake (a root cause). Misreading the rule is the human error. The wrong rate in the code is the defect. The wrong charge, seen when the code runs, is the failure.",
+      "learningObjectives": [
+        "FL-1.2.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q09",
+      "format": "single-choice",
+      "stem": "Which statement about defects and failures is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some defects never result in a failure"
+        },
+        {
+          "id": "b",
+          "text": "Every defect causes a failure whenever the code containing it is executed"
+        },
+        {
+          "id": "c",
+          "text": "Failures can only be caused by defects in the code"
+        },
+        {
+          "id": "d",
+          "text": "Defects can only exist in source code"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Some defects always cause a failure when executed, some only in specific circumstances, and some never do.",
+      "distractorExplanations": {
+        "b": "Some defects only fail in specific circumstances, and some never fail.",
+        "c": "Environmental conditions, such as radiation or electromagnetic fields, can also cause failures.",
+        "d": "Defects can also be in documentation, such as requirements or test scripts, and in supporting work products like build files."
+      },
+      "learningObjectives": [
+        "FL-1.2.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.2-q10",
+      "format": "ordering",
+      "stem": "Put the chain in its usual order, from the underlying reason to what is observed.",
+      "items": [
+        {
+          "id": "root",
+          "text": "Root cause"
+        },
+        {
+          "id": "error",
+          "text": "Error (mistake)"
+        },
+        {
+          "id": "defect",
+          "text": "Defect (fault, bug)"
+        },
+        {
+          "id": "failure",
+          "text": "Failure"
+        }
+      ],
+      "correct": [
+        "root",
+        "error",
+        "defect",
+        "failure"
+      ],
+      "explanation": "A root cause (for example, time pressure) leads a person to make an error, which produces a defect, which may result in a failure when executed.",
+      "learningObjectives": [
+        "FL-1.2.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    }
+  ]
+}

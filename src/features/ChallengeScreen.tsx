@@ -3,7 +3,7 @@ import { useGame, type QuestResult } from "../app/store.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { emptyResponse, Feedback, ItemView } from "../components/ItemView.tsx";
 import { Badge, Button, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
-import { findLesson } from "../content/load.ts";
+import { findLesson, nextLesson } from "../content/load.ts";
 import { levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
 import { evaluate, isAnswerComplete, type Evaluation, type Response } from "../learning/evaluate.ts";
 import { objectiveMastery } from "../learning/mastery.ts";
@@ -137,6 +137,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
 }
 
 function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonId: string; result: QuestResult; questXp: number; state: session.QuestSession; syllabus: string }) {
+  const next = nextLesson(lessonId);
   const { player, attempts } = useGame();
   const found = findLesson(lessonId)!;
   const los = found.pkg.syllabus.learningObjectives.filter((lo) => found.lesson.learningObjectives.includes(lo.id));
@@ -205,7 +206,10 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
       </Panel>
 
       <div className="flex flex-wrap gap-3">
-        <LinkButton to={`campaign/${syllabus}`}>Return to the map</LinkButton>
+        {next && <LinkButton to={`lesson/${next.id}`}>Next quest: {next.questName}</LinkButton>}
+        <LinkButton to={`campaign/${syllabus}`} variant={next ? "secondary" : "primary"}>
+          Return to the map
+        </LinkButton>
         <LinkButton to={`lesson/${lessonId}`} variant="secondary">
           Review the lesson
         </LinkButton>

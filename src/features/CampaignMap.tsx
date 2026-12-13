@@ -32,10 +32,10 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
               </p>
               <ul className="mt-4 space-y-2">
                 {ch.sections.map((sec) => {
-                  const lesson = pkg.lessons.find((l) => l.section === sec.id);
+                  // A long section can be split into several quests; show them in id order.
+                  const lessons = pkg.lessons.filter((l) => l.section === sec.id).sort((a, b) => a.id.localeCompare(b.id));
                   const los = s.learningObjectives.filter((lo) => lo.section === sec.id);
-                  const record = lesson ? player?.lessons[lesson.id] : undefined;
-                  if (!lesson)
+                  if (!lessons.length)
                     return (
                       <li key={sec.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-night-600 px-4 py-3 text-mist-400">
                         <span>
@@ -44,15 +44,18 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                         <span className="text-xs">Uncharted · {los.length} objective{los.length === 1 ? "" : "s"}</span>
                       </li>
                     );
-                  return (
-                    <li key={sec.id}>
+                  return lessons.map((lesson) => {
+                    const record = player?.lessons[lesson.id];
+                    const lessonLos = los.filter((lo) => lesson.learningObjectives.includes(lo.id));
+                    return (
+                    <li key={lesson.id}>
                       <a href={href(`lesson/${lesson.id}`)} className="block rounded-xl border border-gold-400/50 bg-night-900/60 px-4 py-3 no-underline transition-colors hover:border-gold-300 hover:bg-night-700/70">
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <span>
                             <span className="block text-xs font-semibold uppercase tracking-wide text-gold-400">Quest · {lesson.minutes} min</span>
                             <span className="block font-display text-lg text-mist-200">{lesson.questName}</span>
                             <span className="block text-sm text-mist-300">
-                              {sec.id} {sec.title}
+                              {sec.id} {lessons.length > 1 ? lesson.title : sec.title}
                             </span>
                           </span>
                           {record ? (
@@ -64,13 +67,14 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                           )}
                         </span>
                         <span className="mt-2 flex flex-wrap gap-2">
-                          {los.map((lo) => (
+                          {lessonLos.map((lo) => (
                             <MasteryBadge key={lo.id} id={lo.id} level={objectiveMastery(lo, attempts).level} />
                           ))}
                         </span>
                       </a>
                     </li>
-                  );
+                    );
+                  });
                 })}
               </ul>
             </Panel>

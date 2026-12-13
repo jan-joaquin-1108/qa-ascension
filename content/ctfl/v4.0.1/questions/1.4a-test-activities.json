@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.4a-q01",
+      "format": "matching",
+      "stem": "Match each task to the test activity it belongs to.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Identify testable features and define test conditions"
+        },
+        {
+          "id": "p2",
+          "text": "Elaborate test conditions into test cases"
+        },
+        {
+          "id": "p3",
+          "text": "Build the test environment and arrange the test execution schedule"
+        },
+        {
+          "id": "p4",
+          "text": "Compare actual results with expected results and log them"
+        }
+      ],
+      "choices": [
+        {
+          "id": "analysis",
+          "text": "Test analysis"
+        },
+        {
+          "id": "design",
+          "text": "Test design"
+        },
+        {
+          "id": "implementation",
+          "text": "Test implementation"
+        },
+        {
+          "id": "execution",
+          "text": "Test execution"
+        }
+      ],
+      "correct": {
+        "p1": "analysis",
+        "p2": "design",
+        "p3": "implementation",
+        "p4": "execution"
+      },
+      "explanation": "Analysis defines test conditions, design turns them into test cases, implementation prepares everything needed to run them, and execution runs them and logs results.",
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q02",
+      "format": "single-choice",
+      "stem": "Which test activity answers the question \"how to test?\"",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test design"
+        },
+        {
+          "id": "b",
+          "text": "Test analysis"
+        },
+        {
+          "id": "c",
+          "text": "Test planning"
+        },
+        {
+          "id": "d",
+          "text": "Test completion"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Test design elaborates test conditions into test cases and other testware, answering \"how to test?\".",
+      "distractorExplanations": {
+        "b": "Test analysis answers \"what to test?\".",
+        "c": "Test planning defines the objectives and the approach, not the individual tests.",
+        "d": "Test completion closes out testing at a milestone."
+      },
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q03",
+      "format": "single-choice",
+      "stem": "Which test activity is the test manager carrying out by reassigning the testers?",
+      "scenario": "Halfway through a test cycle, a progress report shows the payment tests are far behind schedule. The test manager moves two testers from low-risk areas onto payments.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test control"
+        },
+        {
+          "id": "b",
+          "text": "Test monitoring"
+        },
+        {
+          "id": "c",
+          "text": "Test planning"
+        },
+        {
+          "id": "d",
+          "text": "Test implementation"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Comparing progress with the plan was monitoring; taking action to meet the objectives is test control.",
+      "distractorExplanations": {
+        "b": "Monitoring found the delay, but the reassignment is an action, which is control.",
+        "c": "Planning sets the objectives and approach in the first place.",
+        "d": "Implementation prepares testware and the environment for execution."
+      },
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q04",
+      "format": "multiple-select",
+      "stem": "Which TWO tasks belong to test completion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Archiving testware that may be useful in the future"
+        },
+        {
+          "id": "b",
+          "text": "Creating change requests or backlog items for unresolved defects"
+        },
+        {
+          "id": "c",
+          "text": "Prioritizing test procedures in the test execution schedule"
+        },
+        {
+          "id": "d",
+          "text": "Defining test data requirements"
+        },
+        {
+          "id": "e",
+          "text": "Analyzing anomalies to identify their likely causes"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "At completion, unresolved defects become change requests or backlog items, and useful testware is archived or handed over.",
+      "distractorExplanations": {
+        "c": "Building the execution schedule is part of test implementation.",
+        "d": "Defining test data requirements is part of test design.",
+        "e": "Analyzing anomalies happens during test execution."
+      },
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q05",
+      "format": "true-false",
+      "stem": "True or false: the test activities must always be carried out strictly one after another, in a fixed order.",
+      "correct": false,
+      "explanation": "False. Although they may appear to follow a logical sequence, test activities are often carried out iteratively or in parallel, and are tailored to the system and project.",
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q06",
+      "format": "ordering",
+      "stem": "Put these test activities in their logical order for one set of tests.",
+      "items": [
+        {
+          "id": "analysis",
+          "text": "Test analysis"
+        },
+        {
+          "id": "design",
+          "text": "Test design"
+        },
+        {
+          "id": "implementation",
+          "text": "Test implementation"
+        },
+        {
+          "id": "execution",
+          "text": "Test execution"
+        },
+        {
+          "id": "completion",
+          "text": "Test completion"
+        }
+      ],
+      "correct": [
+        "analysis",
+        "design",
+        "implementation",
+        "execution",
+        "completion"
+      ],
+      "explanation": "Analysis (what to test), design (how to test), implementation (get ready to run), execution (run), completion (close out). In practice they often overlap or repeat.",
+      "learningObjectives": [
+        "FL-1.4.1"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q07",
+      "format": "single-choice",
+      "stem": "What is the most likely effect on the test process?",
+      "scenario": "A team that built a casual mobile game moves to building software for an infusion pump in a hospital, which is subject to strict regulation.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A higher required level of coverage and more detailed testware"
+        },
+        {
+          "id": "b",
+          "text": "No change, because the test process is the same in every context"
+        },
+        {
+          "id": "c",
+          "text": "Less need for test reporting, because regulators perform their own testing"
+        },
+        {
+          "id": "d",
+          "text": "A switch to purely exploratory testing to save time"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The business domain changed: the test object is now critical and regulated. Such factors affect the required coverage and the level of detail of testware, among other things.",
+      "distractorExplanations": {
+        "b": "The way testing is carried out depends on contextual factors; it is not fixed.",
+        "c": "Regulated, critical domains usually increase the need for documented reporting.",
+        "d": "Higher criticality and regulation point the other way: more rigor, not less."
+      },
+      "learningObjectives": [
+        "FL-1.4.2"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q08",
+      "format": "matching",
+      "stem": "Match each example to the contextual factor it belongs to.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Legal regulations in the market where the product is sold"
+        },
+        {
+          "id": "p2",
+          "text": "A fixed release date and a limited budget"
+        },
+        {
+          "id": "p3",
+          "text": "The testers' experience and availability"
+        },
+        {
+          "id": "p4",
+          "text": "The product's architecture and technology"
+        }
+      ],
+      "choices": [
+        {
+          "id": "domain",
+          "text": "Business domain"
+        },
+        {
+          "id": "constraints",
+          "text": "Project constraints"
+        },
+        {
+          "id": "team",
+          "text": "Team members"
+        },
+        {
+          "id": "technical",
+          "text": "Technical factors"
+        }
+      ],
+      "correct": {
+        "p1": "domain",
+        "p2": "constraints",
+        "p3": "team",
+        "p4": "technical"
+      },
+      "explanation": "Regulations belong to the business domain; dates and budgets are project constraints; skills and availability concern team members; architecture and technology are technical factors.",
+      "learningObjectives": [
+        "FL-1.4.2"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4a-q09",
+      "format": "single-choice",
+      "stem": "Which of the following do contextual factors influence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test strategy, test techniques, degree of automation, coverage, testware detail and reporting"
+        },
+        {
+          "id": "b",
+          "text": "Only the test schedule"
+        },
+        {
+          "id": "c",
+          "text": "Only the choice of test tools"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the test process is defined once by a standard"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The syllabus lists many test-related issues affected by context, including strategy, techniques, automation, coverage, testware detail and reporting.",
+      "distractorExplanations": {
+        "b": "The schedule is affected, but so are many other aspects.",
+        "c": "Tools are one of many aspects that context influences.",
+        "d": "The test process is tailored to its context, not fixed."
+      },
+      "learningObjectives": [
+        "FL-1.4.2"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    }
+  ]
+}

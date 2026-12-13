@@ -29,6 +29,16 @@ function load(): LoadedContent {
 
 export const content = load();
 
+/** The quest after this one in syllabus order (chapter, section, then id), or null at the end. */
+export function nextLesson(lessonId: string) {
+  const found = findLesson(lessonId);
+  if (!found) return null;
+  const { pkg } = found;
+  const order = pkg.syllabus.chapters.flatMap((c) => c.sections.map((s) => s.id));
+  const sorted = [...pkg.lessons].sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section) || a.id.localeCompare(b.id));
+  return sorted[sorted.findIndex((l) => l.id === lessonId) + 1] ?? null;
+}
+
 export function findLesson(lessonId: string) {
   for (const pkg of content.packages) {
     const lesson = pkg.lessons.find((l) => l.id === lessonId);

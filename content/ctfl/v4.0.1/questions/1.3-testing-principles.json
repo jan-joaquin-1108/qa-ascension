@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.3-q01",
+      "format": "matching",
+      "stem": "Match each observation to the testing principle it illustrates.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Rerunning the same test suite finds fewer new defects each cycle"
+        },
+        {
+          "id": "p2",
+          "text": "Two of twenty modules hold most of the defects found"
+        },
+        {
+          "id": "p3",
+          "text": "No defects were found, but that does not prove the software is correct"
+        },
+        {
+          "id": "p4",
+          "text": "Trying every input combination is not feasible"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wear-out",
+          "text": "Tests wear out"
+        },
+        {
+          "id": "cluster",
+          "text": "Defects cluster together"
+        },
+        {
+          "id": "presence",
+          "text": "Testing shows the presence, not the absence, of defects"
+        },
+        {
+          "id": "exhaustive",
+          "text": "Exhaustive testing is impossible"
+        }
+      ],
+      "correct": {
+        "p1": "wear-out",
+        "p2": "cluster",
+        "p3": "presence",
+        "p4": "exhaustive"
+      },
+      "explanation": "Repeated tests lose effectiveness (tests wear out). A few components hold most defects (defect clustering). Testing cannot prove absence. Testing everything is impossible except in trivial cases.",
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q02",
+      "format": "matching",
+      "stem": "Match each situation to the testing principle it illustrates.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A review finds a requirement defect before any code is written"
+        },
+        {
+          "id": "p2",
+          "text": "A pacemaker's software is tested far more rigorously than a game's"
+        },
+        {
+          "id": "p3",
+          "text": "Every specified requirement passes, yet users reject the product"
+        },
+        {
+          "id": "p4",
+          "text": "The team uses risk-based testing because covering everything is not possible"
+        }
+      ],
+      "choices": [
+        {
+          "id": "early",
+          "text": "Early testing saves time and money"
+        },
+        {
+          "id": "context",
+          "text": "Testing is context dependent"
+        },
+        {
+          "id": "fallacy",
+          "text": "Absence-of-defects fallacy"
+        },
+        {
+          "id": "exhaustive",
+          "text": "Exhaustive testing is impossible"
+        }
+      ],
+      "correct": {
+        "p1": "early",
+        "p2": "context",
+        "p3": "fallacy",
+        "p4": "exhaustive"
+      },
+      "explanation": "Finding defects in requirements stops them spreading (early testing). Different contexts need different testing. Meeting the specification does not guarantee success (absence-of-defects fallacy). Risk-based testing focuses effort because exhaustive testing is impossible.",
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q03",
+      "format": "single-choice",
+      "stem": "Which principle explains this, and what should the team do?",
+      "scenario": "A team's regression suite has passed unchanged for many months, but users keep reporting failures in areas the suite does not reach.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tests wear out: modify the existing tests and write new ones"
+        },
+        {
+          "id": "b",
+          "text": "Defects cluster together: stop testing the new features"
+        },
+        {
+          "id": "c",
+          "text": "Exhaustive testing is impossible: stop running regression tests"
+        },
+        {
+          "id": "d",
+          "text": "Testing shows the presence of defects: report that the product is defect-free"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Tests that are repeated many times become less effective at finding new defects. The remedy is to update existing tests and test data and to write new tests.",
+      "distractorExplanations": {
+        "b": "Clustering is about where defects concentrate. Dropping tests for new features would make things worse.",
+        "c": "Exhaustive testing being impossible does not mean regression tests should stop; repeated tests are still useful for regression.",
+        "d": "Testing can never show that a product is defect-free."
+      },
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q04",
+      "format": "single-choice",
+      "stem": "Which principle does this illustrate?",
+      "scenario": "A new ordering system passed every test of its specified requirements, and all defects found were fixed. After release, staff kept using the old system because the new one did not support how they actually work.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Absence-of-defects fallacy"
+        },
+        {
+          "id": "b",
+          "text": "Tests wear out"
+        },
+        {
+          "id": "c",
+          "text": "Defects cluster together"
+        },
+        {
+          "id": "d",
+          "text": "Early testing saves time and money"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Thorough verification against the specification did not make the system successful, because it did not meet users' needs. Validation was also needed.",
+      "distractorExplanations": {
+        "b": "Nothing suggests the tests became less effective through repetition.",
+        "c": "The problem is not a concentration of defects in some components.",
+        "d": "The issue is not when testing happened but that verification alone was not enough."
+      },
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q05",
+      "format": "single-choice",
+      "stem": "How should the team use this information, according to the defect clustering principle?",
+      "scenario": "In the last three releases, about 80% of reported failures came from two of twenty modules.",
+      "options": [
+        {
+          "id": "a",
+          "text": "As an input to risk-based testing, focusing more effort on those modules"
+        },
+        {
+          "id": "b",
+          "text": "To stop testing the other eighteen modules"
+        },
+        {
+          "id": "c",
+          "text": "To conclude that the two modules are now defect-free after fixing"
+        },
+        {
+          "id": "d",
+          "text": "To replace the existing tests with exhaustive tests of the two modules"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Predicted and observed defect clusters are an important input to risk-based testing, so testing effort can be focused where defects are likely.",
+      "distractorExplanations": {
+        "b": "Clustering shows where most defects are, not that other modules have none.",
+        "c": "Testing cannot show that something is defect-free (principle 1).",
+        "d": "Exhaustive testing is impossible except in trivial cases (principle 2)."
+      },
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q06",
+      "format": "true-false",
+      "stem": "True or false: if thorough testing finds no defects, the test object can be declared defect-free.",
+      "correct": false,
+      "explanation": "False. Testing shows the presence, not the absence, of defects. It reduces the chance that defects remain hidden but cannot prove correctness.",
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K1",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q07",
+      "format": "single-choice",
+      "stem": "Why does early testing save time and money?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Defects removed early do not cause further defects in derived work products"
+        },
+        {
+          "id": "b",
+          "text": "Testing early makes later test levels unnecessary"
+        },
+        {
+          "id": "c",
+          "text": "Early testing finds all defects before coding starts"
+        },
+        {
+          "id": "d",
+          "text": "Only dynamic testing should be started early, because it is cheaper"
+        }
+      ],
+      "correct": "a",
+      "explanation": "A defect removed early cannot propagate into work products derived from it, and fewer failures occur later in the lifecycle, which lowers the cost of quality.",
+      "distractorExplanations": {
+        "b": "Early testing complements later testing; it does not replace it.",
+        "c": "No testing finds all defects (principles 1 and 2).",
+        "d": "The syllabus says both static and dynamic testing should start as early as possible."
+      },
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.3-q08",
+      "format": "multiple-select",
+      "stem": "Which TWO statements are consistent with the seven testing principles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeating the same tests can still be beneficial, for example in automated regression testing"
+        },
+        {
+          "id": "b",
+          "text": "With enough automation, exhaustive testing becomes feasible for most systems"
+        },
+        {
+          "id": "c",
+          "text": "Test techniques, prioritization and risk-based testing help focus effort, because testing everything is not feasible"
+        },
+        {
+          "id": "d",
+          "text": "One well-designed testing approach works for every kind of system"
+        },
+        {
+          "id": "e",
+          "text": "Early testing means static testing only; dynamic testing should wait until the code is complete"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "Tests wear out, but repetition still has value in automated regression testing. Exhaustive testing is impossible, so techniques, prioritization and risk focus the effort.",
+      "distractorExplanations": {
+        "b": "Exhaustive testing is impossible except in trivial cases, regardless of automation.",
+        "d": "Testing is context dependent: no single approach suits every context.",
+        "e": "Both static and dynamic testing should start as early as possible."
+      },
+      "learningObjectives": [
+        "FL-1.3.1"
+      ],
+      "kLevel": "K2",
+      "difficulty": "hard",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    }
+  ]
+}

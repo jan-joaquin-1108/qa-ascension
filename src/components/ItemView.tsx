@@ -66,7 +66,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : o.id === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
                 <span>
                   {o.text}
                   <MarkLabel mark={mark} />
@@ -94,7 +94,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)} ${full && !locked ? "opacity-60" : ""}`}>
                 <input
                   type="checkbox"
-                  className="mt-1 size-5 accent-gold-400"
+                  className="mt-1 size-5 shrink-0 accent-gold-400"
                   checked={selected}
                   disabled={locked || full}
                   onChange={() =>
@@ -121,7 +121,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : v === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={String(v)} className={`${optionBase} justify-center ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
                 <span className="font-semibold">
                   {v ? "True" : "False"}
                   <MarkLabel mark={mark} />

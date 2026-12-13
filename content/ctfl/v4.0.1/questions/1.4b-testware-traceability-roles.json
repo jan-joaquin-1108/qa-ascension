@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ctfl-1.4b-q01",
+      "format": "matching",
+      "stem": "Match each work product to the test activity that produces it.",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Risk register"
+        },
+        {
+          "id": "p2",
+          "text": "Test charters"
+        },
+        {
+          "id": "p3",
+          "text": "Stubs and drivers"
+        },
+        {
+          "id": "p4",
+          "text": "Test logs"
+        }
+      ],
+      "choices": [
+        {
+          "id": "planning",
+          "text": "Test planning"
+        },
+        {
+          "id": "design",
+          "text": "Test design"
+        },
+        {
+          "id": "implementation",
+          "text": "Test implementation"
+        },
+        {
+          "id": "execution",
+          "text": "Test execution"
+        }
+      ],
+      "correct": {
+        "p1": "planning",
+        "p2": "design",
+        "p3": "implementation",
+        "p4": "execution"
+      },
+      "explanation": "A risk register is a planning work product; test charters come from design; stubs and drivers are test environment items from implementation; test logs come from execution.",
+      "learningObjectives": [
+        "FL-1.4.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q02",
+      "format": "single-choice",
+      "stem": "Which work product is produced by test analysis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prioritized test conditions, such as acceptance criteria"
+        },
+        {
+          "id": "b",
+          "text": "Prioritized test cases"
+        },
+        {
+          "id": "c",
+          "text": "Automated test scripts"
+        },
+        {
+          "id": "d",
+          "text": "A test completion report"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Test analysis produces (prioritized) test conditions, and defect reports about the test basis.",
+      "distractorExplanations": {
+        "b": "Test cases are produced by test design.",
+        "c": "Test scripts are produced by test implementation.",
+        "d": "The test completion report is produced at test completion."
+      },
+      "learningObjectives": [
+        "FL-1.4.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q03",
+      "format": "multiple-select",
+      "stem": "Which TWO are test completion work products?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Documented lessons learned"
+        },
+        {
+          "id": "b",
+          "text": "Change requests, for example as product backlog items"
+        },
+        {
+          "id": "c",
+          "text": "Test progress reports"
+        },
+        {
+          "id": "d",
+          "text": "Test data"
+        },
+        {
+          "id": "e",
+          "text": "Coverage items"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Test completion produces the completion report, improvement action items, documented lessons learned and change requests.",
+      "distractorExplanations": {
+        "c": "Test progress reports are monitoring and control work products.",
+        "d": "Test data is produced by test implementation.",
+        "e": "Coverage items are identified during test design."
+      },
+      "learningObjectives": [
+        "FL-1.4.3"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q04",
+      "format": "single-choice",
+      "stem": "Which benefit of traceability helps the team most here?",
+      "scenario": "Late in the project, a requirement about refund limits changes. The team needs to know which tests must be updated and rerun.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Determining the impact of the change on the tests"
+        },
+        {
+          "id": "b",
+          "text": "Making test execution faster"
+        },
+        {
+          "id": "c",
+          "text": "Proving the changed requirement is defect-free"
+        },
+        {
+          "id": "d",
+          "text": "Removing the need for a test completion report"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Good traceability makes it possible to determine the impact of changes: the links show which test conditions and test cases depend on the changed requirement.",
+      "distractorExplanations": {
+        "b": "Traceability does not speed up running tests.",
+        "c": "No testing activity can prove the absence of defects.",
+        "d": "Traceability makes reports easier to understand; it does not replace them."
+      },
+      "learningObjectives": [
+        "FL-1.4.4"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q05",
+      "format": "single-choice",
+      "stem": "What does tracing test results to risks make possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evaluating the level of residual risk in the test object"
+        },
+        {
+          "id": "b",
+          "text": "Checking that every requirement has a test case"
+        },
+        {
+          "id": "c",
+          "text": "Choosing which test technique to use"
+        },
+        {
+          "id": "d",
+          "text": "Estimating the test schedule"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The syllabus gives this example: traceability of test results to risks can be used to evaluate the level of residual risk.",
+      "distractorExplanations": {
+        "b": "That comes from tracing test cases to requirements.",
+        "c": "Technique choice is driven by context and the test basis, not by this trace.",
+        "d": "Estimation is a planning task and is not what this trace provides."
+      },
+      "learningObjectives": [
+        "FL-1.4.4"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q06",
+      "format": "multiple-select",
+      "stem": "Which TWO are benefits of good traceability named in the syllabus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It supports coverage evaluation"
+        },
+        {
+          "id": "b",
+          "text": "It facilitates audits and helps meet IT governance criteria"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for test reporting"
+        },
+        {
+          "id": "d",
+          "text": "It guarantees that no defects reach production"
+        },
+        {
+          "id": "e",
+          "text": "It makes each test run faster"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Traceability supports coverage evaluation, impact analysis, audits and IT governance, and makes reports easier to understand.",
+      "distractorExplanations": {
+        "c": "Traceability makes reports clearer; it does not replace them.",
+        "d": "No practice can guarantee that.",
+        "e": "Traceability concerns links between work products, not execution speed."
+      },
+      "learningObjectives": [
+        "FL-1.4.4"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q07",
+      "format": "matching",
+      "stem": "Which role mainly focuses on each activity?",
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Test planning"
+        },
+        {
+          "id": "p2",
+          "text": "Test design"
+        },
+        {
+          "id": "p3",
+          "text": "Test monitoring and test control"
+        },
+        {
+          "id": "p4",
+          "text": "Test execution"
+        }
+      ],
+      "choices": [
+        {
+          "id": "management",
+          "text": "Test management role"
+        },
+        {
+          "id": "testing",
+          "text": "Testing role"
+        }
+      ],
+      "correct": {
+        "p1": "management",
+        "p2": "testing",
+        "p3": "management",
+        "p4": "testing"
+      },
+      "explanation": "The test management role focuses on planning, monitoring and control, and completion. The testing role focuses on analysis, design, implementation and execution.",
+      "learningObjectives": [
+        "FL-1.4.5"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q08",
+      "format": "single-choice",
+      "stem": "In Agile software development, how may test management tasks be handled?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some may be handled by the Agile team, while tasks spanning several teams may be done by test managers outside it"
+        },
+        {
+          "id": "b",
+          "text": "They must always be done by a dedicated test manager inside each team"
+        },
+        {
+          "id": "c",
+          "text": "They disappear, because Agile teams do not plan or monitor testing"
+        },
+        {
+          "id": "d",
+          "text": "They are always handed to the product owner"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The syllabus says some test management tasks may be handled by the Agile team, and tasks spanning multiple teams or the whole organization may be done by test managers outside the development team.",
+      "distractorExplanations": {
+        "b": "The role is carried out differently depending on context; it need not be a dedicated person in each team.",
+        "c": "The tasks remain; who does them changes.",
+        "d": "The syllabus does not assign them to the product owner."
+      },
+      "learningObjectives": [
+        "FL-1.4.5"
+      ],
+      "kLevel": "K2",
+      "difficulty": "medium",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    },
+    {
+      "id": "ctfl-1.4b-q09",
+      "format": "true-false",
+      "stem": "True or false: one person cannot hold the testing role and the test management role at the same time.",
+      "correct": false,
+      "explanation": "False. Different people may take on the roles at different times, and one person can hold both roles at the same time.",
+      "learningObjectives": [
+        "FL-1.4.5"
+      ],
+      "kLevel": "K2",
+      "difficulty": "easy",
+      "pool": "practice",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13"
+      }
+    }
+  ]
+}

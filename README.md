@@ -14,7 +14,7 @@ Phase 1 vertical slice:
 
 | Area | State |
 |---|---|
-| CTFL v4.0.1 | Structure complete (6 chapters, 22 sections, 64 learning objectives with K-levels, exam totals). **One quest** (§1.1 What is Testing?, objectives FL-1.1.1 and FL-1.1.2, 8 challenges), source-checked and **awaiting human review**. The other 62 objectives have no content yet. |
+| CTFL v4.0.1 | Structure complete (6 chapters, 22 sections, 64 learning objectives with K-levels, exam totals). **Chapter 1 playable: 6 quests, 54 challenges, all 14 objectives.** §1.1 is human-reviewed; §1.2–1.5 are source-checked and awaiting human review. Chapters 2–6 (50 objectives) have no content yet. |
 | Other 7 syllabi | References acquired and validated. Campaigns shown as "not yet built". |
 | Gameplay | Profile, campaigns, campaign map, lessons, challenges in 6 formats (single, multiple, true/false, matching, ordering, numeric), feedback with distractor explanations, second chances, XP and levels, 2 achievements, titles, cosmetics, per-objective mastery, content problem reports |
 | Saving | Automatic (IndexedDB), save export and import with validation, reset with confirmation |

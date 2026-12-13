@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.5-essential-skills",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.5",
+  "title": "Essential Skills and Good Practices in Testing",
+  "questName": "The Fellowship of the Watch",
+  "minutes": 12,
+  "learningObjectives": [
+    "FL-1.5.1",
+    "FL-1.5.2",
+    "FL-1.5.3"
+  ],
+  "glossaryTerms": [
+    "confirmation bias",
+    "whole team approach",
+    "independence of testing",
+    "acceptance testing",
+    "component testing"
+  ],
+  "units": [
+    {
+      "id": "u1-skills",
+      "title": "Generic skills for testers",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "A **skill** is the ability to do something well, coming from knowledge, practice and aptitude. Skills particularly relevant to testers, with what each helps with:",
+        {
+          "list": [
+            "**Testing knowledge:** more effective testing, for example by using test techniques.",
+            "**Thoroughness, carefulness, curiosity, attention to detail, being methodical:** finding defects, especially hard-to-find ones.",
+            "**Communication, active listening, being a team player:** working with all stakeholders, being understood, and reporting and discussing defects.",
+            "**Analytical thinking, critical thinking, creativity:** more effective testing.",
+            "**Technical knowledge:** more efficient testing, for example with suitable test tools.",
+            "**Domain knowledge:** understanding and communicating with end users and business representatives."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ]
+    },
+    {
+      "id": "u2-bad-news",
+      "title": "The bearer of bad news",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Testers often bring bad news, and people tend to blame the messenger. That makes communication skills crucial.",
+        "Test results can feel like criticism of the product and its author. **Confirmation bias** can make it hard to accept information that contradicts what people already believe. Some see testing as destructive, even though it contributes greatly to success and quality. So information about defects and failures should be communicated **constructively**."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ]
+    },
+    {
+      "id": "u3-whole-team",
+      "title": "The whole team approach",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "The **whole team approach** comes from Extreme Programming. Any team member with the right knowledge and skills can do any task, and **everyone is responsible for quality**. The team shares a workspace, physical or virtual, because being together helps communication.",
+        "Its advantages: it improves team dynamics, enhances communication and collaboration, and creates synergy by letting the team's different skill sets benefit the project.",
+        "Testers work with business representatives to create suitable acceptance tests, and with developers to agree the test strategy and automation approach. This spreads testing knowledge through the team.",
+        "It is not always appropriate: in some situations, such as safety-critical systems, a high level of test independence may be needed."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        }
+      ]
+    },
+    {
+      "id": "u4-independence",
+      "title": "Levels of independence",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Some independence makes a tester more effective at finding defects, because the author's and the tester's cognitive biases differ. It does not replace familiarity: developers can efficiently find many defects in their own code.",
+        "Levels, from lowest to highest:",
+        {
+          "list": [
+            "Tested by the author: **no** independence",
+            "By the author's peers in the same team: **some** independence",
+            "By testers outside the author's team, within the organization: **high** independence",
+            "By testers from outside the organization: **very high** independence"
+          ]
+        },
+        "For most projects it is best to combine several levels, for example developers doing component and component integration testing, a test team doing system and system integration testing, and business representatives doing acceptance testing."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ]
+    },
+    {
+      "id": "u5-benefits-drawbacks",
+      "title": "Benefits and drawbacks of independence",
+      "role": "distinction",
+      "kind": "syllabus-concept",
+      "body": [
+        "**Benefits:** independent testers are likely to recognize different kinds of failures and defects than developers do, thanks to different backgrounds, technical perspectives and biases. They can also verify, challenge or disprove assumptions stakeholders made during specification and implementation.",
+        "**Drawbacks:** independent testers may be isolated from the development team, leading to poor collaboration, communication problems or an adversarial relationship. Developers may lose their sense of responsibility for quality. Independent testers may be seen as a bottleneck or blamed for release delays."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ]
+    },
+    {
+      "id": "u6-worked-example",
+      "title": "Worked example: reporting a defect well",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "A tester finds that the guild's tax report rounds every amount down.",
+        {
+          "list": [
+            "**Unhelpful:** \"Your tax code is broken again.\" This blames the author and invites defensiveness.",
+            "**Constructive:** \"In the March report, 10.55 is shown as 10.00. Steps and data are attached. This could under-report tax, so I've marked it high priority.\" This states facts, impact and how to reproduce, without blame."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1",
+          "note": "Invented scenario illustrating constructive communication."
+        }
+      ]
+    },
+    {
+      "id": "u7-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "**\"More independence is always better.\"** Independence has drawbacks, and most projects are best served by several levels.",
+            "**\"Developers can't test their own code.\"** They can find many defects efficiently; independence adds different perspectives, it does not replace familiarity.",
+            "**\"In a whole team, testers own quality.\"** Everyone is responsible for quality."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        }
+      ]
+    },
+    {
+      "id": "u8-takeaways",
+      "title": "Takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "Key skills: testing, technical and domain knowledge; thoroughness and curiosity; analytical and critical thinking; and above all, constructive communication.",
+            "Whole team: shared responsibility for quality, better dynamics, communication and synergy, but not always appropriate.",
+            "Independence: different views and challenged assumptions, at the risk of isolation, lost developer ownership, and being seen as a bottleneck."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.5-q01",
+    "ctfl-1.5-q02",
+    "ctfl-1.5-q03",
+    "ctfl-1.5-q04",
+    "ctfl-1.5-q05",
+    "ctfl-1.5-q06",
+    "ctfl-1.5-q07",
+    "ctfl-1.5-q08",
+    "ctfl-1.5-q09",
+    "ctfl-1.5-q10"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 sections 1.5, 1.5.1, 1.5.2 and 1.5.3. Awaiting human review."
+  }
+}

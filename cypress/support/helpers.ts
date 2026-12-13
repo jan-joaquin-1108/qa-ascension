@@ -99,8 +99,19 @@ export function checkTouchTargets(label: string) {
   });
 }
 
+/** Radio buttons and checkboxes in one question must all render at the same size (none squeezed by long text). */
+export function checkUniformAnswerControls(label: string) {
+  cy.window({ log: false }).then((win) => {
+    const widths = [...win.document.querySelectorAll<HTMLInputElement>("article input[type=radio], article input[type=checkbox]")]
+      .filter((el) => !el.closest(".sr-only") && el.getBoundingClientRect().width > 0)
+      .map((el) => Math.round(el.getBoundingClientRect().width));
+    expect(new Set(widths).size, `${label}: answer controls have different widths ${widths.join(",")}`).to.be.at.most(1);
+  });
+}
+
 export function auditPage(label: string) {
   checkA11y(label);
   checkNoHorizontalOverflow(label);
   checkTouchTargets(label);
+  checkUniformAnswerControls(label);
 }

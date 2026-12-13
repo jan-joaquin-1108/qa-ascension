@@ -4,10 +4,10 @@
   "rules": "An objective is complete when it has a lesson, at least 3 practice items, at least one item at its own K-level, and all of that content is human-reviewed.",
   "summary": {
     "objectives": 64,
-    "complete": 0,
-    "unverified": 2,
+    "complete": 2,
+    "unverified": 12,
     "incomplete": 0,
-    "missing": 62,
+    "missing": 50,
     "syllabusComplete": false
   },
   "objectives": [
@@ -21,8 +21,8 @@
       "practiceItems": 4,
       "examItems": 0,
       "itemsAtObjectiveLevel": 4,
-      "lowestStatus": "source-checked",
-      "status": "unverified",
+      "lowestStatus": "human-reviewed",
+      "status": "complete",
       "gaps": []
     },
     {
@@ -35,201 +35,177 @@
       "practiceItems": 4,
       "examItems": 0,
       "itemsAtObjectiveLevel": 4,
-      "lowestStatus": "source-checked",
-      "status": "unverified",
+      "lowestStatus": "human-reviewed",
+      "status": "complete",
       "gaps": []
     },
     {
       "id": "FL-1.2.1",
       "section": "1.2",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.2-why-testing-is-necessary"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.2.2",
       "section": "1.2",
       "kLevel": "K1",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.2-why-testing-is-necessary"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K1"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.2.3",
       "section": "1.2",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.2-why-testing-is-necessary"
+      ],
+      "practiceItems": 4,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 4,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.3.1",
       "section": "1.3",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.3-testing-principles"
+      ],
+      "practiceItems": 8,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 7,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.4.1",
       "section": "1.4",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.4a-test-activities"
+      ],
+      "practiceItems": 6,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 4,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.4.2",
       "section": "1.4",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.4a-test-activities"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.4.3",
       "section": "1.4",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.4b-testware-traceability-roles"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.4.4",
       "section": "1.4",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.4b-testware-traceability-roles"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.4.5",
       "section": "1.4",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.4b-testware-traceability-roles"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.5.1",
       "section": "1.5",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.5-essential-skills"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.5.2",
       "section": "1.5",
       "kLevel": "K1",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.5-essential-skills"
+      ],
+      "practiceItems": 3,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K1"
-      ]
+      "itemsAtObjectiveLevel": 3,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-1.5.3",
       "section": "1.5",
       "kLevel": "K2",
-      "lessons": [],
-      "practiceItems": 0,
+      "lessons": [
+        "ctfl-1.5-essential-skills"
+      ],
+      "practiceItems": 4,
       "examItems": 0,
-      "itemsAtObjectiveLevel": 0,
-      "lowestStatus": null,
-      "status": "missing",
-      "gaps": [
-        "no lesson",
-        "0/3 practice items",
-        "no item at K2"
-      ]
+      "itemsAtObjectiveLevel": 4,
+      "lowestStatus": "source-checked",
+      "status": "unverified",
+      "gaps": []
     },
     {
       "id": "FL-2.1.1",

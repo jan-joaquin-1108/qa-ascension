@@ -6,6 +6,15 @@ import { auditPage, createPlayer, resetStorage, useViewport, VIEWPORTS, type Vie
 
 type Item = Record<string, any>;
 const LESSON = "ctfl-1.1-what-is-testing";
+// Every lesson file in the CTFL package (bundled by webpack at test build time).
+const LESSON_IDS: string[] = (() => {
+  const ctx = (require as unknown as { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): { id: string } } }).context(
+    "../../content/ctfl/v4.0.1/lessons",
+    false,
+    /\.json$/,
+  );
+  return ctx.keys().map((k) => ctx(k).id).sort();
+})();
 
 function answerCorrectly(item: Item) {
   switch (item.format) {
@@ -74,6 +83,17 @@ for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
       cy.contains("Continue journey");
       auditPage(`${viewport} menu (returning player)`);
     });
+
+    // The first question of every quest, at phone sizes, where long answers squeeze the layout most.
+    if (viewport === "iphone-15" || viewport === "small-phone")
+      it("the first question of every quest", () => {
+        createPlayer();
+        for (const id of LESSON_IDS) {
+          cy.visit(`/#/challenge/${id}`);
+          cy.get("article h2");
+          auditPage(`${viewport} ${id} first question`);
+        }
+      });
 
     // Every question format, before and after checking the answer, then the results screen.
     if (viewport === "iphone-15" || viewport === "desktop")

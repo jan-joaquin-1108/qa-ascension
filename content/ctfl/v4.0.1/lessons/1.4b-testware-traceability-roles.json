@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.4b-testware-traceability-roles",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.4",
+  "title": "Testware, Traceability and Roles",
+  "questName": "The Quartermaster's Ledger",
+  "minutes": 12,
+  "learningObjectives": [
+    "FL-1.4.3",
+    "FL-1.4.4",
+    "FL-1.4.5"
+  ],
+  "glossaryTerms": [
+    "testware",
+    "test plan",
+    "risk register",
+    "test case",
+    "test procedure",
+    "test script",
+    "test log",
+    "traceability",
+    "coverage",
+    "test management",
+    "test completion report"
+  ],
+  "units": [
+    {
+      "id": "u1-testware",
+      "title": "Testware from each activity",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "**Testware** is the set of work products the test activities produce. Organizations shape and name it very differently, and configuration management keeps it consistent. Typical examples (not a complete list):",
+        {
+          "list": [
+            "**Planning:** test plan, test schedule, risk register, entry and exit criteria. A risk register lists risks with their likelihood, impact and mitigation.",
+            "**Monitoring and control:** test progress reports, documented control directives, risk information.",
+            "**Analysis:** prioritized test conditions (for example, acceptance criteria), and defect reports about the test basis.",
+            "**Design:** prioritized test cases, test charters, coverage items, test data requirements, test environment requirements.",
+            "**Implementation:** test procedures, manual and automated test scripts, test suites, test data, the test execution schedule, and test environment items such as stubs, drivers, simulators and service virtualizations.",
+            "**Execution:** test logs and defect reports.",
+            "**Completion:** test completion report, improvement action items, documented lessons learned, change requests (for example, backlog items)."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        }
+      ]
+    },
+    {
+      "id": "u2-traceability",
+      "title": "Traceability",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "For effective monitoring and control, keep **traceability** throughout the test process between test basis elements, the testware linked to them (test conditions, risks, test cases), test results, and defects.",
+        "Accurate traceability supports **coverage evaluation**, especially when the test basis defines measurable coverage criteria. For example:",
+        {
+          "list": [
+            "Tracing test cases to requirements shows whether the requirements are covered.",
+            "Tracing test results to risks helps evaluate the residual risk in a test object."
+          ]
+        },
+        "Good traceability also lets you **assess the impact of changes**, makes **audits** easier, helps meet **IT governance** criteria, and makes progress and completion reports easier to understand. It provides information on product quality, process capability and project progress against business goals."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        }
+      ]
+    },
+    {
+      "id": "u3-roles",
+      "title": "Two roles in testing",
+      "role": "distinction",
+      "kind": "syllabus-concept",
+      "body": [
+        {
+          "list": [
+            "The **test management role** is responsible for the test process, the test team and leading the test activities. It focuses mainly on test planning, test monitoring and control, and test completion.",
+            "The **testing role** is responsible for the engineering (technical) side of testing. It focuses mainly on test analysis, test design, test implementation and test execution."
+          ]
+        },
+        "How the roles are carried out depends on the context. In Agile development, some test management tasks may be handled by the Agile team, while tasks spanning several teams may be done by test managers outside the team. The test management role can be held by a team leader, test manager, development manager and others, and one person can hold both roles at the same time."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ]
+    },
+    {
+      "id": "u4-worked-example",
+      "title": "Worked example: one requirement, traced",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "Requirement R12: \"Guild members get free entry on festival days.\"",
+        {
+          "list": [
+            "Test analysis derives test condition TC-12a, \"festival day, member\", and TC-12b, \"festival day, non-member\".",
+            "Test design creates test cases T-40 and T-41 for TC-12a, and T-42 for TC-12b.",
+            "Execution: T-41 fails, and defect D-7 is linked to it."
+          ]
+        },
+        "With these links, the team can answer: Is R12 covered? (Yes: three test cases.) Which requirement is at risk? (R12, through D-7.) If R12 changes to include apprentices, which tests must change? (T-40 to T-42.)"
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4",
+          "note": "Invented scenario illustrating traceability."
+        }
+      ]
+    },
+    {
+      "id": "u5-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "**\"Testware means test cases.\"** It includes every work product of the test activities, from risk registers to stubs and lessons learned.",
+            "**\"Traceability is only for audits.\"** It also supports coverage evaluation, impact analysis and clearer reports.",
+            "**\"The two roles must be held by different people.\"** One person can hold both, and the roles can move between people."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ]
+    },
+    {
+      "id": "u6-takeaways",
+      "title": "Takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "Each test activity has its own testware; know which work product comes from which activity.",
+            "Traceability links test basis, testware, results and defects. It supports coverage, impact analysis, audits, governance and reporting.",
+            "Test management role: planning, monitoring and control, completion. Testing role: analysis, design, implementation, execution."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.4b-q01",
+    "ctfl-1.4b-q02",
+    "ctfl-1.4b-q03",
+    "ctfl-1.4b-q04",
+    "ctfl-1.4b-q05",
+    "ctfl-1.4b-q06",
+    "ctfl-1.4b-q07",
+    "ctfl-1.4b-q08",
+    "ctfl-1.4b-q09"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 sections 1.4.3, 1.4.4 and 1.4.5. Awaiting human review."
+  }
+}

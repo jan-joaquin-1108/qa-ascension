@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.4a-test-activities",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.4",
+  "title": "Test Activities and the Test Process in Context",
+  "questName": "The Road of Seven Stations",
+  "minutes": 12,
+  "learningObjectives": [
+    "FL-1.4.1",
+    "FL-1.4.2"
+  ],
+  "glossaryTerms": [
+    "test process",
+    "test planning",
+    "test monitoring",
+    "test control",
+    "test analysis",
+    "test design",
+    "test implementation",
+    "test execution",
+    "test completion",
+    "test condition",
+    "test basis"
+  ],
+  "units": [
+    {
+      "id": "u1-process",
+      "title": "A test process, tailored",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Testing depends on context, but there are common groups of test activities without which testing is less likely to meet its objectives. Together they form a **test process**, tailored to each situation. Which activities are included, how, and when, is normally decided during test planning.",
+        "The activities may look like a sequence, but they are often carried out **iteratively or in parallel**.",
+        {
+          "list": [
+            "**Test planning:** define the test objectives, then choose an approach that best meets them within the constraints of the context.",
+            "**Test monitoring:** continuously check all test activities and compare actual progress against the plan.",
+            "**Test control:** take the actions needed to meet the test objectives."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ]
+    },
+    {
+      "id": "u2-analysis-design-implementation",
+      "title": "From what to test to ready to run",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        {
+          "list": [
+            "**Test analysis** answers \"**what** to test?\". Analyze the test basis to find testable features, then define and prioritize test conditions, taking risks into account. The test basis and test object are also evaluated for defects and testability. Test techniques often help.",
+            "**Test design** answers \"**how** to test?\". Elaborate test conditions into test cases and other testware such as test charters, often by identifying coverage items. Also define test data requirements, design the test environment, and identify the infrastructure and tools needed.",
+            "**Test implementation** creates or acquires the testware needed for execution, such as test data. Test cases are organized into test procedures, often assembled into test suites. Manual and automated test scripts are created. Test procedures are prioritized in a test execution schedule. The test environment is built and checked."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ]
+    },
+    {
+      "id": "u3-execution-completion",
+      "title": "Running the tests and closing out",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        {
+          "list": [
+            "**Test execution:** run the tests according to the schedule, manually or automated, including forms such as continuous testing or pair testing. Compare actual results with expected results, log the results, and analyze anomalies to find their likely causes, so failures can be reported.",
+            "**Test completion** usually happens at milestones: a release, the end of an iteration, or completing a test level. Unresolved defects become change requests or product backlog items. Useful testware is archived or handed over. The test environment is shut down to an agreed state. Lessons learned are identified, and a test completion report is sent to stakeholders."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ]
+    },
+    {
+      "id": "u4-context",
+      "title": "The test process in context",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Testing is not done in isolation. It is part of the organization's development processes, it is funded by stakeholders, and its final goal is to help meet their business needs. So how testing is done depends on contextual factors, including:",
+        {
+          "list": [
+            "Stakeholders (needs, expectations, requirements, willingness to cooperate)",
+            "Team members (skills, knowledge, experience, availability, training needs)",
+            "Business domain (criticality of the test object, identified risks, market needs, legal regulations)",
+            "Technical factors (type of software, product architecture, technology)",
+            "Project constraints (scope, time, budget, resources)",
+            "Organizational factors (structure, existing policies, practices)",
+            "Software development lifecycle (engineering practices, development methods)",
+            "Tools (availability, usability, compliance)"
+          ]
+        },
+        "These factors affect the test strategy, the test techniques used, the degree of test automation, the required level of coverage, how detailed the testware is, test reporting, and more."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ]
+    },
+    {
+      "id": "u5-worked-example",
+      "title": "Worked example: the bridge-toll app",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "A team builds an app that charges tolls at a city's bridges.",
+        {
+          "list": [
+            "**Planning:** objective: confirm toll charges are correct before the festival season. Approach: risk-based, with automation for pricing rules.",
+            "**Analysis:** from the pricing rules, the team derives test conditions such as \"weekend discount applies\", and prioritizes the money-handling ones by risk.",
+            "**Design:** each condition becomes test cases with concrete inputs and expected results, plus a list of test data needed.",
+            "**Implementation:** test data is loaded, scripts are written, and tests are put in an execution schedule.",
+            "**Execution:** tests run; a weekend charge is wrong, and the anomaly is analyzed and reported.",
+            "**Monitoring and control:** progress is behind plan, so the test manager moves a tester onto pricing.",
+            "**Completion:** at release, an open low-risk defect goes on the backlog, and the scripts are handed to the maintenance team."
+          ]
+        },
+        "Because the app handles money and is regulated by the city (business domain), the team needs higher coverage and more detailed testware than it would for an internal prototype."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1",
+          "note": "Invented scenario illustrating the test activities and context."
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ]
+    },
+    {
+      "id": "u6-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "**\"The activities always run strictly in sequence.\"** They are often iterative or parallel.",
+            "**\"Analysis and design are the same.\"** Analysis decides what to test (test conditions); design decides how (test cases).",
+            "**\"Monitoring and control are the same.\"** Monitoring compares progress with the plan; control acts to meet the objectives.",
+            "**\"Completion only happens at the end of a project.\"** It happens at milestones such as a release, the end of an iteration, or the end of a test level."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        }
+      ]
+    },
+    {
+      "id": "u7-takeaways",
+      "title": "Takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "Planning, monitoring and control, analysis, design, implementation, execution and completion, tailored to the situation and often iterative.",
+            "Analysis: what to test. Design: how to test.",
+            "Context (stakeholders, team, domain, technology, constraints, organization, lifecycle, tools) shapes strategy, techniques, automation, coverage, testware detail and reporting."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.4a-q01",
+    "ctfl-1.4a-q02",
+    "ctfl-1.4a-q03",
+    "ctfl-1.4a-q04",
+    "ctfl-1.4a-q05",
+    "ctfl-1.4a-q06",
+    "ctfl-1.4a-q07",
+    "ctfl-1.4a-q08",
+    "ctfl-1.4a-q09"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 sections 1.4, 1.4.1 and 1.4.2. Awaiting human review."
+  }
+}

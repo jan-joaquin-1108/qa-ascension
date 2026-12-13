@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.2-why-testing-is-necessary",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.2",
+  "title": "Why is Testing Necessary?",
+  "questName": "The Watchtower's Worth",
+  "minutes": 12,
+  "learningObjectives": [
+    "FL-1.2.1",
+    "FL-1.2.2",
+    "FL-1.2.3"
+  ],
+  "glossaryTerms": [
+    "quality control",
+    "quality assurance",
+    "error",
+    "defect",
+    "failure",
+    "root cause",
+    "root cause analysis",
+    "quality"
+  ],
+  "units": [
+    {
+      "id": "u1-contributions",
+      "title": "What testing contributes",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "Testing is a form of **quality control**. It helps a project reach its agreed test objectives within its scope, time, quality and budget constraints. Its contribution is not limited to the test team: any stakeholder can use testing skills to move a project closer to success.",
+        "The syllabus names four contributions:",
+        {
+          "list": [
+            "**Cost-effective defect detection.** Testing finds defects, which debugging (a non-testing activity) then removes. So testing raises the quality of the test object *indirectly*.",
+            "**Direct quality evaluation.** Testing measures the quality of the test object at various points in the software development lifecycle. These measures feed project decisions, such as whether to move to the next phase or to release.",
+            "**Indirect user representation.** Testers make sure their understanding of users' needs is considered throughout development. The alternative, involving a representative group of real users, is usually too costly or not possible.",
+            "**Meeting obligations.** Testing may be required by contracts or laws, or to comply with regulatory standards."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ]
+    },
+    {
+      "id": "u2-testing-vs-qa",
+      "title": "Testing is not quality assurance",
+      "role": "distinction",
+      "kind": "syllabus-concept",
+      "body": [
+        "People often use \"testing\" and \"quality assurance\" (QA) as if they meant the same thing. They do not.",
+        {
+          "list": [
+            "**Testing** is *product-oriented* and *corrective*. It is a major form of quality control. Other forms include formal methods (model checking and proof of correctness), simulation and prototyping.",
+            "**QA** is *process-oriented* and *preventive*. It works on the idea that a good process, followed correctly, produces a good product. QA applies to both development and testing processes, and it is **everyone's** responsibility on a project."
+          ]
+        },
+        "Both use test results, in different ways: testing uses them to get defects fixed, while QA uses them as feedback on how well the development and test processes are working."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ]
+    },
+    {
+      "id": "u3-error-defect-failure",
+      "title": "Errors, defects, failures and root causes",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "A person makes an **error** (mistake). An error produces a **defect** (fault, bug). A defect may result in a **failure** when it is executed: the system does something it shouldn't, or fails to do what it should.",
+        "People make errors for many reasons: time pressure, complex work products, processes, infrastructure or interactions, tiredness, or lack of training.",
+        "Defects can be in documentation (a requirements specification, a test script), in source code, or in supporting work products such as a build file. An undetected defect in an early work product often leads to defective work products later in the lifecycle.",
+        "Not every defect leads to a failure. Some always fail when executed, some only in specific circumstances, and some never. And not every failure comes from a defect: environmental conditions can also cause failures, for example radiation or electromagnetic fields causing defects in firmware.",
+        "A **root cause** is the fundamental reason a problem occurred, such as the situation that led to an error. It is found through **root cause analysis**, usually when a failure occurs or a defect is identified. Addressing the root cause, for example by removing it, is expected to prevent similar failures or defects, or make them less frequent."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ]
+    },
+    {
+      "id": "u4-worked-example",
+      "title": "Worked example: the potion that cost a fortune",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "In a guild's shop, prices are stored in silver pieces, and 100 silver make 1 gold.",
+        {
+          "list": [
+            "**Root cause:** the shop's specification never said which coin prices are stored in, and the team was rushing to a deadline.",
+            "**Error:** a developer assumed the stored prices were in gold.",
+            "**Defect:** the code displays the stored number with \"gold\" after it, without converting.",
+            "**Failure:** a potion stored as 250 silver is shown as costing 250 gold instead of 2.5 gold."
+          ]
+        },
+        "Fixing the display code removes this defect. Fixing the root cause, by stating the currency in the specification and reviewing it, helps prevent the same kind of error elsewhere."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3",
+          "note": "Invented scenario illustrating the error-defect-failure chain and root cause."
+        }
+      ]
+    },
+    {
+      "id": "u5-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "**\"Testing and QA are the same.\"** Testing is product-oriented and corrective; QA is process-oriented and preventive.",
+            "**\"QA belongs to the QA team.\"** QA is the responsibility of everyone on the project.",
+            "**\"Testing removes defects.\"** Debugging removes them. Testing finds them, so it improves quality indirectly.",
+            "**\"Every defect causes a failure.\"** Some defects only fail in specific circumstances, and some never do.",
+            "**\"Every failure is caused by a defect.\"** Environmental conditions can cause failures too."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ]
+    },
+    {
+      "id": "u6-takeaways",
+      "title": "Takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "Testing contributes by detecting defects cost-effectively, evaluating quality directly, representing users indirectly, and meeting contractual, legal or regulatory obligations.",
+            "Testing is product-oriented, corrective quality control. QA is process-oriented, preventive, and everyone's job.",
+            "Root cause → error → defect → failure. Not every defect fails, and not every failure comes from a defect."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.2-q01",
+    "ctfl-1.2-q02",
+    "ctfl-1.2-q03",
+    "ctfl-1.2-q04",
+    "ctfl-1.2-q05",
+    "ctfl-1.2-q06",
+    "ctfl-1.2-q07",
+    "ctfl-1.2-q08",
+    "ctfl-1.2-q09",
+    "ctfl-1.2-q10"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 sections 1.2, 1.2.1, 1.2.2 and 1.2.3. Awaiting human review."
+  }
+}

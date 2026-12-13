@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "ctfl-1.3-testing-principles",
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "section": "1.3",
+  "title": "Testing Principles",
+  "questName": "The Seven Sigils",
+  "minutes": 12,
+  "learningObjectives": [
+    "FL-1.3.1"
+  ],
+  "glossaryTerms": [
+    "exhaustive testing",
+    "defect clustering",
+    "risk-based testing",
+    "regression testing",
+    "verification",
+    "validation"
+  ],
+  "units": [
+    {
+      "id": "u1-presence-exhaustive-early",
+      "title": "Principles 1 to 3",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        "The syllabus gives seven general principles that apply to all testing.",
+        {
+          "list": [
+            "**1. Testing shows the presence, not the absence, of defects.** Testing can show defects are there, but cannot prove there are none. It lowers the chance that defects stay hidden, but finding no defects does not prove the test object is correct.",
+            "**2. Exhaustive testing is impossible.** Testing everything is not feasible except in trivial cases. Instead, focus the effort with test techniques, test case prioritization and risk-based testing.",
+            "**3. Early testing saves time and money.** A defect removed early cannot cause more defects in work products derived from it. Fewer failures later in the lifecycle lowers the cost of quality. Start both static and dynamic testing as early as possible."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ]
+    },
+    {
+      "id": "u2-cluster-wearout",
+      "title": "Principles 4 and 5",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        {
+          "list": [
+            "**4. Defects cluster together.** A small number of components usually contain most of the defects found, or cause most of the failures in operation. This is an example of the Pareto principle. Predicted and observed clusters are an important input to risk-based testing.",
+            "**5. Tests wear out.** Repeating the same tests over and over makes them less and less effective at finding new defects. Tests and test data may need to be modified, and new tests written. But repetition can still be useful, for example in automated regression testing."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ]
+    },
+    {
+      "id": "u3-context-fallacy",
+      "title": "Principles 6 and 7",
+      "role": "explanation",
+      "kind": "syllabus-concept",
+      "body": [
+        {
+          "list": [
+            "**6. Testing is context dependent.** There is no single approach that suits every situation. Testing is done differently in different contexts.",
+            "**7. Absence-of-defects fallacy.** It is a misconception to expect that verifying software will make a system successful. A system can pass every test of its specified requirements, with all found defects fixed, and still not meet users' needs, not help the business, or be worse than competing systems. Validation is needed as well as verification."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ]
+    },
+    {
+      "id": "u4-worked-example",
+      "title": "Worked example: seven days at the Guild of Scribes",
+      "role": "example",
+      "kind": "original-example",
+      "body": [
+        "One week in a team building a booking app for a guild:",
+        {
+          "list": [
+            "Monday: a review of the requirements finds a missing cancellation rule before any code exists. **Early testing.**",
+            "Tuesday: the app accepts any date in the next 10 years for 40 rooms and 3 room types. Testing every combination is out of the question, so the team prioritizes by risk. **Exhaustive testing is impossible.**",
+            "Wednesday: 9 of the last 12 defects came from the payment module, so it gets extra tests. **Defects cluster together.**",
+            "Thursday: the old regression suite has passed for months, while users report bugs in new features. The team writes new tests. **Tests wear out.**",
+            "Friday: the release passes every test. The lead still says \"no defects found\" rather than \"defect-free\". **Testing shows the presence, not the absence, of defects.**"
+          ]
+        },
+        "A trading guild's app would need very different testing from a royal treasury's (context dependence). And a booking app that meets every specified requirement still fails if guild members find it too slow to use (absence-of-defects fallacy)."
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3",
+          "note": "Invented scenario illustrating the seven principles."
+        }
+      ]
+    },
+    {
+      "id": "u5-misconceptions",
+      "title": "Common misconceptions",
+      "role": "misconceptions",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "**\"No defects found means no defects.\"** Principle 1: testing cannot prove absence.",
+            "**\"With enough automation, we can test everything.\"** Principle 2 holds except in trivial cases.",
+            "**\"Repeating tests is pointless.\"** Repeated tests find fewer new defects, but repetition is still valuable for automated regression testing.",
+            "**\"Passing all tests means the product will succeed.\"** That is the absence-of-defects fallacy: validation is also needed."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ]
+    },
+    {
+      "id": "u6-takeaways",
+      "title": "Takeaways",
+      "role": "takeaways",
+      "kind": "original-explanation",
+      "body": [
+        {
+          "list": [
+            "Presence, not absence. Exhaustive testing is impossible. Test early. Defects cluster. Tests wear out. Context matters. Absence of defects is not success.",
+            "Several principles point to the same practice: focus effort through techniques, prioritization and risk."
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    "ctfl-1.3-q01",
+    "ctfl-1.3-q02",
+    "ctfl-1.3-q03",
+    "ctfl-1.3-q04",
+    "ctfl-1.3-q05",
+    "ctfl-1.3-q06",
+    "ctfl-1.3-q07",
+    "ctfl-1.3-q08"
+  ],
+  "verification": {
+    "status": "source-checked",
+    "revision": 1,
+    "checkedBy": "Claude (AI)",
+    "checkedOn": "2026-12-13",
+    "notes": "Each unit compared with CTFL v4.0.1 section 1.3. Awaiting human review."
+  }
+}

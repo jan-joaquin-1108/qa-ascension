@@ -51,8 +51,18 @@ describe("CTFL v4.0.1 package", () => {
     const m = coverageMatrix(validatePackage(loadRaw(), refs).pkg!);
     expect(m.summary.syllabusComplete).toBe(false);
     expect(m.summary.missing).toBeGreaterThan(0);
-    const lo = m.objectives.find((o) => o.id === "FL-1.1.1")!;
-    expect(lo.status).toBe("unverified"); // structure complete but not human-reviewed
+    // §1.1 was human-reviewed by the owner on 2026-12-13.
+    expect(m.objectives.find((o) => o.id === "FL-1.1.1")!.status).toBe("complete");
+    expect(m.objectives.find((o) => o.id === "FL-1.1.2")!.status).toBe("complete");
+  });
+
+  it("counts an objective unverified while any of its content is not human-reviewed", () => {
+    const unreviewedItem = mutate(({ items }) => (item(items, "ctfl-1.1-q01").verification.status = "source-checked"));
+    expect(coverageMatrix(unreviewedItem.pkg!).objectives.find((o) => o.id === "FL-1.1.1")!.status).toBe("unverified");
+    const unreviewedLesson = mutate(({ lesson }) => (lesson.verification.status = "draft"));
+    const m = coverageMatrix(unreviewedLesson.pkg!);
+    expect(m.objectives.find((o) => o.id === "FL-1.1.1")!.status).toBe("unverified");
+    expect(m.objectives.find((o) => o.id === "FL-1.1.2")!.status).toBe("unverified");
   });
 });
 
@@ -79,5 +89,29 @@ describe("validation catches broken content", () => {
     const r = mutate(fn);
     expect(r.pkg).toBeNull();
     expect(r.errors.join("\n")).toMatch(pattern);
+  });
+});
+
+describe("quest order", () => {
+  it("leads through chapter 1 in syllabus order, including split sections, and ends", async () => {
+    const { nextLesson } = await import("../src/content/load.ts");
+    const chain: string[] = [];
+    for (let id: string | undefined = "ctfl-1.1-what-is-testing"; id; id = nextLesson(id)?.id) chain.push(id);
+    expect(chain).toEqual([
+      "ctfl-1.1-what-is-testing",
+      "ctfl-1.2-why-testing-is-necessary",
+      "ctfl-1.3-testing-principles",
+      "ctfl-1.4a-test-activities",
+      "ctfl-1.4b-testware-traceability-roles",
+      "ctfl-1.5-essential-skills",
+    ]);
+    expect(nextLesson("no-such-lesson")).toBeNull();
+  });
+
+  it("gives every chapter 1 objective at least 3 practice items, one at its own K-level", async () => {
+    const m = coverageMatrix(validatePackage(loadRaw(), refs).pkg!);
+    const ch1 = m.objectives.filter((o) => o.id.startsWith("FL-1."));
+    expect(ch1).toHaveLength(14);
+    for (const o of ch1) expect(["complete", "unverified"], `${o.id} is ${o.status}`).toContain(o.status);
   });
 });
