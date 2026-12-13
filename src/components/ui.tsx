@@ -241,8 +241,28 @@ export function AppName({ className = "" }: { className?: string }) {
   return <span className={`uppercase tracking-[0.12em] ${className}`}>Pagsubok</span>;
 }
 
-export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+export function Drawer({
+  open,
+  onClose,
+  title,
+  children,
+  above,
+  page,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  /** Shown above the title, such as a back link. */
+  above?: ReactNode;
+  /** Changes when the panel shows a different page: the panel scrolls back to its top. */
+  page?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [page]);
   const [shown, setShown] = useState(open);
   const titleId = useId();
   useEffect(() => {
@@ -294,7 +314,8 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
       }}
     >
       <div className="drawer-veil" onClick={onClose} />
-      <div className="drawer-panel rounded-t-2xl bg-panel p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-none sm:p-8">
+      <div ref={panel} className="drawer-panel rounded-t-2xl bg-panel p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-none sm:p-8">
+        {above}
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-2xl text-ink">
             {title}

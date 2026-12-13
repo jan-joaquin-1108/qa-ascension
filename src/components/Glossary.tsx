@@ -86,9 +86,17 @@ export function useGlossary(): GlossaryApi {
   return api;
 }
 
+/** One page of the glossary panel: a word's sheet, or the list of words on the screen. */
+type View = { term: string } | { list: true };
+const isTerm = (v: View | undefined): v is { term: string } => !!v && "term" in v;
+
 export function GlossaryProvider({ children }: { children: ReactNode }) {
-  const [termId, setTermId] = useState<string | null>(null);
-  const [listOpen, setListOpen] = useState(false);
+  // The panel's history: the last view is on show; earlier ones are what "back" returns to.
+  const [trail, setTrail] = useState<View[]>([]);
+  const termId = (() => {
+    const top = trail[trail.length - 1];
+    return isTerm(top) ? top.term : null;
+  })();
   const [onScreen, setOnScreen] = useState<string[]>([]);
   const found = useRef<Found[]>([]);
   const showing = useRef<string | null>(null);
@@ -125,8 +133,9 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
       if ((e.target as Element | null)?.closest?.(SKIP)) return;
       const f = hit(e.clientX, e.clientY);
       if (!f || window.getSelection()?.toString()) return; // selecting text, not tapping a word
-      setListOpen(false);
-      setTermId(f.id);
+      // A word inside the panel adds a page (so back returns); a word on the screen starts afresh.
+      const inPanel = !!(e.target as Element | null)?.closest?.("[data-glossary-panel]");
+      setTrail((t) => (inPanel ? [...t, { term: f.id }] : [{ term: f.id }]));
     };
     // With a mouse, the pointer shows the word can be clicked.
     let frame = 0;
@@ -149,27 +158,49 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const entry = termId ? entries.get(termId) : undefined;
-  // Keeps the last term in the sheet while it slides away.
-  const last = useRef(entry);
-  if (entry) last.current = entry;
-  const shownEntry = entry ?? last.current;
+  // Keeps the last view on show while the panel slides away.
+  const last = useRef<View[]>(trail);
+  if (trail.length) last.current = trail;
+  const shown = trail.length ? trail : last.current;
+  const view = shown[shown.length - 1];
+  const prev = shown[shown.length - 2];
+  const entry = isTerm(view) ? entries.get(view.term) : undefined;
+  const name = (v: View) => (isTerm(v) ? capitalise(entries.get(v.term)?.term.term ?? "") : "Words on this screen");
   const api: GlossaryApi = {
-    open: (id) => {
-      setListOpen(false);
-      setTermId(id);
-    },
+    // From the screen (lesson chips, the Glossary list): a fresh panel.
+    open: (id) => setTrail([{ term: id }]),
     onScreen,
-    openList: () => setListOpen(true),
+    openList: () => setTrail([{ list: true }]),
   };
   return (
     <GlossaryContext.Provider value={api}>
       {children}
-      <Drawer open={!!entry} onClose={() => setTermId(null)} title={shownEntry ? capitalise(shownEntry.term.term) : ""}>
-        {shownEntry && <TermSheet key={shownEntry.term.id} entry={shownEntry} />}
-      </Drawer>
-      <Drawer open={listOpen} onClose={() => setListOpen(false)} title="Words on this screen">
-        <TermList ids={onScreen} onPick={api.open} />
+      <Drawer
+        open={trail.length > 0}
+        onClose={() => setTrail([])}
+        title={view ? name(view) : ""}
+        page={`${shown.length}:${view ? name(view) : ""}`}
+        above={
+          prev && (
+            <button
+              type="button"
+              onClick={() => setTrail((t) => t.slice(0, -1))}
+              data-sound="back"
+              className="-ml-2 mb-1 inline-flex min-h-11 max-w-full items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-ink"
+            >
+              <span aria-hidden="true">←</span> <span className="truncate">{name(prev)}</span>
+              <span className="sr-only">: back</span>
+            </button>
+          )
+        }
+      >
+        <div data-glossary-panel>
+          {entry ? (
+            <TermSheet key={`${shown.length}-${entry.term.id}`} entry={entry} />
+          ) : (
+            <TermList ids={onScreen} onPick={(id) => setTrail((t) => [...t, { term: id }])} />
+          )}
+        </div>
       </Drawer>
     </GlossaryContext.Provider>
   );

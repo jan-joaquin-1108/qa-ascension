@@ -119,3 +119,68 @@ describe("slide-in panels", () => {
     });
   });
 });
+
+/** Taps the first marked word inside the open panel, as a finger would; yields its text. */
+function tapWordInPanel() {
+  return cy.window().then((win) => {
+    // Wait until the panel's words are marked (the rescan runs shortly after it changes).
+    const w = marked(win).find((x) => x.inDialog);
+    expect(w, "a marked word in the panel").to.exist;
+    const el = win.document.elementFromPoint(w!.x, w!.y)!;
+    const r = el.getBoundingClientRect();
+    cy.wrap(el).click(w!.x - r.left, w!.y - r.top);
+    return cy.wrap(w!.text);
+  });
+}
+const panelTitle = () => cy.get("dialog.drawer.is-open h2");
+const backLink = () => cy.get("dialog.drawer.is-open").find("button").filter(':contains("←")');
+
+describe("glossary panel history", () => {
+  beforeEach(() => {
+    resetStorage("light");
+    createPlayer();
+  });
+
+  it("goes back through words opened inside the panel, and close forgets them", () => {
+    cy.visit("/#/glossary");
+    cy.contains("main li button", /^Defect$/).click();
+    panelTitle().should("have.text", "Defect");
+    backLink().should("not.exist");
+    cy.wait(400);
+    tapWordInPanel();
+    panelTitle().should("not.have.text", "Defect");
+    backLink().should("contain.text", "Defect").and("contain.text", "back");
+    panelTitle().invoke("text").then((second) => {
+      cy.wait(400);
+      tapWordInPanel();
+      panelTitle().should("not.have.text", second);
+      backLink().should("contain.text", second);
+      backLink().click();
+      panelTitle().should("have.text", second);
+      // A new page starts at its top.
+      cy.get("dialog.drawer.is-open .drawer-panel").its("0.scrollTop").should("eq", 0);
+    });
+    backLink().should("contain.text", "Defect").click();
+    panelTitle().should("have.text", "Defect");
+    backLink().should("not.exist");
+    // Back steps don't close the panel; close does, and the history goes with it.
+    cy.get("dialog.drawer.is-open").find('button[aria-label="Close"]').click();
+    cy.get("dialog.drawer[open]").should("not.exist");
+    cy.contains("main li button", /^Defect$/).click();
+    panelTitle().should("have.text", "Defect");
+    backLink().should("not.exist");
+  });
+
+  it("returns from a word to the screen's word list", () => {
+    cy.visit(`/#/lesson/${LESSON}`);
+    cy.contains("button", "Begin the lesson").click();
+    cy.get("article h1");
+    cy.contains("header button", "Words").click();
+    panelTitle().should("have.text", "Words on this screen");
+    cy.get("dialog.drawer.is-open li button").first().click();
+    panelTitle().should("not.have.text", "Words on this screen");
+    backLink().should("contain.text", "Words on this screen").click();
+    panelTitle().should("have.text", "Words on this screen");
+    cy.get("dialog.drawer.is-open li button").should("have.length.greaterThan", 0);
+  });
+});
