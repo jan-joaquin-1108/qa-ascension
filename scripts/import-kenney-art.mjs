@@ -57,7 +57,8 @@ const COLORS = ["blue", "green", "yellow", "pink", "purple", "red"];
 const SHAPES = ["squircle", "circle", "square", "rhombus"];
 // Faces are built from separate parts so the eyes can look, blink and react.
 const FACE_PARTS = ["eye_open", "eye_closed_up", "eye_closed_down", "eye_half_top", "eye_half_top_wing", "eyebrow_a", "eyebrow_b", "mouth_happy", "mouth_sad", "mouth_smirk", "mouth_angry"];
-const HANDS = ["open", "peace", "point"];
+// Open (at rest, waving, flying), closed (victory, squeezed), point (thinking), thumb (well done).
+const HANDS = ["open", "closed", "point", "thumb"];
 const shapeDir = path.join(root, "2D assets/Shape Characters/PNG/Double");
 const outDir = path.join(repo, "public/art/avatar");
 rmSync(outDir, { recursive: true, force: true });

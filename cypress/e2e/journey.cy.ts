@@ -1,40 +1,9 @@
 // Critical journeys on the production build: new game, lesson, challenge (right and wrong answers),
 // rewards, persistence across reloads, and save export -> reset -> import.
 /// <reference types="cypress" />
-import questions from "../../content/ctfl/v4.0.1/questions/1.1-what-is-testing.json";
+import { answerItem, quest11Items as items } from "../support/answers";
 
-type Item = Record<string, any>;
 const LESSON = "ctfl-1.1-what-is-testing";
-
-function answerItem(item: Item, wrong: boolean) {
-  switch (item.format) {
-    case "single-choice": {
-      const pick = item.options.find((o: Item) => (wrong ? o.id !== item.correct : o.id === item.correct));
-      cy.contains("label", pick.text).click();
-      break;
-    }
-    case "multiple-select":
-      for (const id of item.correct) cy.contains("label", item.options.find((o: Item) => o.id === id).text).click();
-      break;
-    case "true-false":
-      cy.contains("label", item.correct ? "True" : "False").click();
-      break;
-    case "matching":
-      for (const p of item.prompts) cy.contains("label", p.text).invoke("attr", "for").then((id) => cy.get(`[id="${id}"]`).select(item.correct[p.id]));
-      break;
-    case "ordering": {
-      // Move each item, in answer-key order, up to its position.
-      item.correct.forEach((id: string, target: number) => {
-        const text = item.items.find((x: Item) => x.id === id).text;
-        cy.get("ol > li").then(($lis) => {
-          const at = [...$lis].findIndex((li) => li.textContent?.includes(text));
-          for (let k = at; k > target; k--) cy.get(`button[aria-label='Move "${text}" up']`).click();
-        });
-      });
-      break;
-    }
-  }
-}
 
 describe("QA Ascension journey", () => {
   // Runs first: Cypress does not clear IndexedDB between tests.
@@ -44,7 +13,6 @@ describe("QA Ascension journey", () => {
   });
 
   it("plays the first quest, earns rewards, and keeps progress across reloads and save restore", () => {
-    const items: Item[] = questions.items;
     cy.visit("/");
     cy.contains("Begin your journey").click();
     cy.get("#player-name").type("Ada");

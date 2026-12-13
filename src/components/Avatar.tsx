@@ -11,8 +11,10 @@ export const COLOR_NAMES: Record<AvatarColor, string> = { blue: "Blue", green: "
 export const SHAPE_NAMES: Record<AvatarShape, string> = { squircle: "Rounded square", circle: "Circle", square: "Square", rhombus: "Diamond" };
 export const FACE_NAMES: Record<AvatarFace, string> = { a: "Smiling", c: "Cheerful", f: "Determined", d: "Sly", h: "Relaxed", l: "Blissful" };
 
-/** idle: hands at rest. cheer: hands up, happy eyes. think: worried brows, a hand pointing up. */
-export type Pose = "idle" | "cheer" | "think";
+/** idle: hands open at its sides. wave: a hello (main menu). thumbs: thumbs up (a right answer).
+ *  victory: fists raised (quest complete). think: worried brows, pointing down at the explanation
+ *  below it (a wrong answer). */
+export type Pose = "idle" | "wave" | "thumbs" | "victory" | "think";
 
 const art = (file: string) => `${import.meta.env.BASE_URL}art/avatar/${file}.png`;
 
@@ -29,7 +31,8 @@ const FACES: Record<AvatarFace, Face> = {
 };
 // Reactions replace the chosen face for a moment.
 const POSE_FACE: Partial<Record<Pose, Face>> = {
-  cheer: { eye: "closed-up", mouth: "happy", brow: { part: "a", tilt: 0, lift: -6 } },
+  thumbs: { eye: "closed-up", mouth: "happy", brow: { part: "a", tilt: 0, lift: -6 } },
+  victory: { eye: "closed-up", mouth: "happy", brow: { part: "a", tilt: 0, lift: -6 } },
   think: { eye: "open", mouth: "sad", brow: { part: "b", tilt: -14 } },
 };
 const BLINKS: Eye[] = ["open", "half-top", "half-top-wing"];
@@ -96,17 +99,26 @@ function FaceParts({ face }: { face: Face }) {
 }
 
 // Layout in a 280 × 200 box: the 160 px body sits at (60, 36); hands float either side.
-const HAND_SIZE = { open: [68, 76], peace: [56, 80], point: [68, 72] } as const;
+const HAND_SIZE = { open: [68, 76], closed: [70, 68], point: [68, 72], thumb: [64, 76] } as const;
 type Hand = keyof typeof HAND_SIZE;
-const POSES: Record<Pose, { left: [Hand, number, number]; right: [Hand, number, number] }> = {
+// [hand, x, y, turned degrees (clockwise)]
+type HandPlace = [Hand, number, number, number?];
+const POSES: Record<Pose, { left: HandPlace; right: HandPlace }> = {
   idle: { left: ["open", 0, 122], right: ["open", 212, 122] },
-  cheer: { left: ["peace", 4, 8], right: ["peace", 220, 8] },
-  think: { left: ["point", 14, 120], right: ["open", 212, 126] },
+  wave: { left: ["open", 0, 122], right: ["open", 214, 20] },
+  thumbs: { left: ["thumb", 6, 30], right: ["thumb", 210, 30] },
+  victory: { left: ["closed", 2, 10], right: ["closed", 208, 10] },
+  // The pack's pointing hand shows the back of the hand, which faces the viewer only when the
+  // avatar points at something in front of it: here, down at the explanation below.
+  think: { left: ["open", 0, 122], right: ["point", 214, 96, 135] },
 };
+// Squeezed as a toy: fists clenched at its sides.
+const SQUEEZED: { left: HandPlace; right: HandPlace } = { left: ["closed", 0, 128], right: ["closed", 210, 128] };
 
-function HandImage({ color, hand, x, y, mirror }: { color: AvatarColor; hand: Hand; x: number; y: number; mirror?: boolean }) {
+function HandImage({ color, hand, x, y, turn = 0, mirror }: { color: AvatarColor; hand: Hand; x: number; y: number; turn?: number; mirror?: boolean }) {
   const [w, h] = HAND_SIZE[hand];
-  const img = <image href={art(`${color}-hand-${hand}`)} width={w} height={h} />;
+  // Turned about its own centre.
+  const img = <image href={art(`${color}-hand-${hand}`)} width={w} height={h} transform={turn ? `rotate(${turn} ${w / 2} ${h / 2})` : undefined} />;
   // The pack draws right hands; the left one is mirrored.
   return <g transform={mirror ? `translate(${x + w} ${y}) scale(-1 1)` : `translate(${x} ${y})`}>{img}</g>;
 }
@@ -245,7 +257,7 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
   }, [playable, returned]);
   const animated = hands && peek !== "still";
   usePeek(ref, animated ? peek : "still");
-  const p = POSES[pose];
+  const p = expression === "squeeze" ? SQUEEZED : POSES[pose];
   const face = (expression && EXPRESSIONS[expression]) || (hands && POSE_FACE[pose]) || FACES[avatar.face];
   return (
     <svg
@@ -262,21 +274,21 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
       aria-hidden={title ? undefined : true}
     >
       <g className="av-tilt">
+        {hands && (
+          <g className="av-hands">
+            {/* Hands are drawn behind the body: when the thrown avatar turns side-on (src/components/Toy.tsx), the far hand passes behind it. */}
+            <g className="av-hand-l">
+              <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} turn={p.left[3]} mirror />
+            </g>
+            <g className="av-hand-r">
+              <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} turn={p.right[3]} />
+            </g>
+          </g>
+        )}
         <g className="av-head">
           <image href={art(`${avatar.color}-${avatar.shape}`)} x={60} y={36} width={160} height={160} />
           <FaceParts face={face} />
         </g>
-        {hands && (
-          <g className="av-hands">
-            {/* Each hand can trail behind on its own while the avatar is thrown (src/components/Toy.tsx). */}
-            <g className="av-hand-l">
-              <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} mirror />
-            </g>
-            <g className="av-hand-r">
-              <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} />
-            </g>
-          </g>
-        )}
       </g>
     </svg>
   );
