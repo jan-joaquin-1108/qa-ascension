@@ -127,15 +127,17 @@ const POSES: Record<Pose, { left: HandPlace; right: HandPlace }> = {
   hello: { left: ["rest", 4, 132], right: ["thumb", 222, 30, -15] },
   // Flipped so its thumb side faces in toward the body.
   read: { left: ["rest", 4, 132], right: ["point", 228, 118, 150, true] },
-  ready: { left: ["closed", 0, 56], right: ["closed", 210, 56] },
+  // Flipped so the thumbs are on the outer sides.
+  ready: { left: ["closed", 0, 56, 0, true], right: ["closed", 210, 56, 0, true] },
   thumbs: { left: ["thumb", -6, 30, -15], right: ["thumb", 222, 30, -15] },
   think: { left: ["rest", 4, 132], right: ["open", 168, 6, -40] },
   photo: { left: ["peace", 12, 58, -30], right: ["peace", 212, 58, 30] },
-  cheer: { left: ["rock", 0, 8], right: ["closed", 210, 30] },
+  cheer: { left: ["rock", 0, 8], right: ["closed", 210, 30, 0, true] },
   victory: { left: ["rock", 0, 8], right: ["rock", 210, 8] },
 };
 // Played with as a toy: squeezed, fists clench in tight; flung, poked or dizzy, it flails open hands.
-const SQUEEZED: { left: HandPlace; right: HandPlace } = { left: ["closed", 14, 120], right: ["closed", 196, 120] };
+// Squeezed fists are flipped (thumbs on the outer sides) and tilted, knuckles leaning in toward the body.
+const SQUEEZED: { left: HandPlace; right: HandPlace } = { left: ["closed", 14, 120, 20, true], right: ["closed", 196, 120, 20, true] };
 const FLAILING: { left: HandPlace; right: HandPlace } = { left: ["open", 0, 122], right: ["open", 212, 122] };
 
 function HandImage({ color, hand, x, y, turn = 0, mirror }: { color: AvatarColor; hand: Hand | "rest"; x: number; y: number; turn?: number; mirror?: boolean }) {
