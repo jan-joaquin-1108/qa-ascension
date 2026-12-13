@@ -97,3 +97,25 @@ describe("glossary", () => {
     cy.contains("No words match");
   });
 });
+
+describe("slide-in panels", () => {
+  it("stay on their edge while sliding in: focus goes to the panel, nothing scrolls it", () => {
+    resetStorage("light");
+    createPlayer();
+    cy.visit("/#/glossary");
+    cy.contains("button", "Defect").click();
+    // Sample the dialog's scroll position through the whole slide-in.
+    const seen: number[] = [];
+    for (let i = 0; i < 8; i++) {
+      cy.get("dialog.drawer[open]").then(($d) => seen.push($d[0]!.scrollTop));
+      cy.wait(100);
+    }
+    cy.wrap(seen).should("deep.equal", [0, 0, 0, 0, 0, 0, 0, 0]);
+    cy.focused().should("match", "dialog.drawer");
+    // Tab still reaches the close button first.
+    cy.focused().then(($d) => {
+      const first = $d[0]!.querySelector("button")!;
+      expect(first.textContent).to.contain("×");
+    });
+  });
+});

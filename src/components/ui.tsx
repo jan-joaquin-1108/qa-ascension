@@ -245,7 +245,14 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
     if (open) {
       setShown(true);
       if (!d.open) {
+        // Focus the dialog itself, not its first button: the panel is still off screen while it
+        // slides in, and iPhone Safari would scroll it into view, lifting it off the edge.
+        d.setAttribute("autofocus", "");
         d.showModal();
+        // Browsers that ignore autofocus on the dialog have focused (and scrolled to) its first
+        // button by now; put focus on the dialog and the scroll back before anything is painted.
+        d.focus({ preventScroll: true });
+        d.scrollTo(0, 0);
         play("open");
       }
       d.classList.remove("is-closing");
@@ -270,6 +277,11 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
       ref={ref}
       className="drawer"
       aria-labelledby={titleId}
+      tabIndex={-1}
+      // Safety net for browsers that still scroll the (clipped) dialog to reveal focus.
+      onScroll={(e) => {
+        if (e.target === e.currentTarget) e.currentTarget.scrollTo(0, 0);
+      }}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
