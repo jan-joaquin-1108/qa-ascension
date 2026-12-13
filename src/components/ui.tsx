@@ -314,9 +314,12 @@ export function Drawer({
       }}
     >
       <div className="drawer-veil" onClick={onClose} />
-      <div ref={panel} className="drawer-panel rounded-t-2xl bg-panel p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-none sm:p-8">
-        {above}
-        <div className="mb-4 flex items-start justify-between gap-4">
+      <div ref={panel} className="drawer-panel rounded-t-2xl bg-panel px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-none sm:px-8 sm:pb-8">
+        {/* The top row stays put while the panel scrolls, so text never runs up against the
+            panel's edge and back and close stay in reach. */}
+        <div className="sticky top-0 z-10 -mx-6 mb-2 bg-panel px-6 pb-3 pt-6 sm:-mx-8 sm:px-8 sm:pt-8">
+          {above}
+          <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-2xl text-ink">
             {title}
           </h2>
@@ -326,6 +329,7 @@ export function Drawer({
               <path d="M3 3l10 10M13 3L3 13" />
             </svg>
           </button>
+          </div>
         </div>
         {shown && children}
       </div>

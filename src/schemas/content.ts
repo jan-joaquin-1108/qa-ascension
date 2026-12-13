@@ -210,15 +210,15 @@ export const GlossaryTerm = z.object({
   id: Id,
   term: z.string().min(1), // as the syllabus writes it, lower case unless a proper noun
   aliases: z.array(z.string().min(1)).default([]), // other ways the app writes it, e.g. "QA"
-  simple: Plain, // what it is, in one or two plain sentences
-  example: Plain, // an invented, concrete scene
-  purpose: Plain, // what it is for
-  whenWhere: Plain, // when and where it comes up in testing work
-  how: Plain, // how it is done or used
-  why: Plain, // why it exists: the problem it solves
+  simple: Plain, // what it is, as you'd explain it to a friend outside software
+  // Only the parts that say something real about this word; leave the rest out.
+  purpose: Plain.optional(), // what it is for
+  whenWhere: Plain.optional(), // when and where it comes up in testing work
+  how: Plain.optional(), // how it is done or used
+  why: Plain.optional(), // why it matters
   sourceRefs: z.array(SourceRef).min(1),
   verification: Verification,
-});
+}).strict(); // an unknown or retired field (such as the old `example`) is an error, not silently dropped
 export type GlossaryTerm = z.infer<typeof GlossaryTerm>;
 
 export const GlossaryFile = z.object({

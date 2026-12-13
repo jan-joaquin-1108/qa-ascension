@@ -210,7 +210,6 @@ const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const PARTS: [keyof GlossaryTerm, string][] = [
   ["simple", "In simple terms"],
-  ["example", "Example (made up)"],
   ["purpose", "What it's for"],
   ["whenWhere", "When and where"],
   ["how", "How"],
@@ -222,7 +221,7 @@ function TermSheet({ entry: { term, source } }: { entry: GlossaryEntry }) {
   const reviewed = term.verification.status === "human-reviewed";
   return (
     <div data-glossary-sheet className="max-w-prose space-y-5 text-lg leading-relaxed text-ink">
-      {PARTS.map(([key, label]) => (
+      {PARTS.filter(([key]) => term[key]).map(([key, label]) => (
         <section key={key}>
           <Eyebrow size="xs">{label}</Eyebrow>
           <p className="mt-1">

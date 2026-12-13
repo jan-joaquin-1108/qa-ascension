@@ -137,10 +137,18 @@ describe("glossary checks", () => {
     expect(validatePackage(r as never, refs).errors).toContain(`glossary: "${a!.term.toUpperCase()}" is used by both ${a!.id} and ${b!.id}`);
   });
 
-  it("gives every term a source and six plain parts", () => {
+  it("gives every term a source and a plain explanation; other parts only where they say something", () => {
     for (const t of raw().glossary.terms) {
       expect(t.sourceRefs.length, t.id).toBeGreaterThan(0);
-      for (const k of ["simple", "example", "purpose", "whenWhere", "how", "why"]) expect(t[k], `${t.id}.${k}`).toBeTruthy();
+      expect(t.simple, `${t.id}.simple`).toBeTruthy();
+      expect(t, `${t.id} has no example`).not.to.have.property("example");
+      for (const k of ["purpose", "whenWhere", "how", "why"]) if (k in t) expect(t[k], `${t.id}.${k}`).toBeTruthy();
     }
+  });
+
+  it("rejects a retired or unknown field on a term", () => {
+    const r = raw();
+    r.glossary.terms[0]!.example = "An invented scene.";
+    expect(validatePackage(r as never, refs).errors.join("\n")).toMatch(/example/);
   });
 });

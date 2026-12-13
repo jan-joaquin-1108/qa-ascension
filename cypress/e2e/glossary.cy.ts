@@ -41,8 +41,6 @@ describe("glossary", () => {
       cy.wrap(el).click(first.x - r.left, first.y - r.top);
       cy.get("dialog.drawer.is-open").within(() => {
         cy.contains("In simple terms");
-        cy.contains("Example (made up)");
-        cy.contains("Why it matters");
         cy.contains(/From the CTFL v4\.0\.1 syllabus, sections? [\d.]+/);
         cy.contains("not yet reviewed by a person");
       });
@@ -122,10 +120,16 @@ describe("slide-in panels", () => {
 
 /** Taps the first marked word inside the open panel, as a finger would; yields its text. */
 function tapWordInPanel() {
+  // Wait until the panel's words are marked (the rescan runs shortly after it changes).
+  cy.window().should((win) => expect(marked(win).some((x) => x.inDialog), "a marked word in the panel").to.equal(true));
+  // Scroll it to the middle of the panel first, as a reader would.
+  cy.window().then((win) => {
+    const h = (win.CSS as unknown as { highlights: Map<string, Set<Range>> }).highlights.get("glossary-term")!;
+    const r = [...h].find((x) => x.startContainer.parentElement!.closest("dialog"))!;
+    r.startContainer.parentElement!.scrollIntoView({ block: "center" });
+  });
   return cy.window().then((win) => {
-    // Wait until the panel's words are marked (the rescan runs shortly after it changes).
     const w = marked(win).find((x) => x.inDialog);
-    expect(w, "a marked word in the panel").to.exist;
     const el = win.document.elementFromPoint(w!.x, w!.y)!;
     const r = el.getBoundingClientRect();
     cy.wrap(el).click(w!.x - r.left, w!.y - r.top);
@@ -143,16 +147,14 @@ describe("glossary panel history", () => {
 
   it("goes back through words opened inside the panel, and close forgets them", () => {
     cy.visit("/#/glossary");
-    cy.contains("main li button", /^Defect$/).click();
-    panelTitle().should("have.text", "Defect");
+    cy.contains("main li button", /^Regression testing$/).click();
+    panelTitle().should("have.text", "Regression testing");
     backLink().should("not.exist");
-    cy.wait(400);
-    tapWordInPanel();
-    panelTitle().should("not.have.text", "Defect");
-    backLink().should("contain.text", "Defect").and("contain.text", "back");
+        tapWordInPanel();
+    panelTitle().should("not.have.text", "Regression testing");
+    backLink().should("contain.text", "Regression testing").and("contain.text", "back");
     panelTitle().invoke("text").then((second) => {
-      cy.wait(400);
-      tapWordInPanel();
+            tapWordInPanel();
       panelTitle().should("not.have.text", second);
       backLink().should("contain.text", second);
       backLink().click();
@@ -160,14 +162,14 @@ describe("glossary panel history", () => {
       // A new page starts at its top.
       cy.get("dialog.drawer.is-open .drawer-panel").its("0.scrollTop").should("eq", 0);
     });
-    backLink().should("contain.text", "Defect").click();
-    panelTitle().should("have.text", "Defect");
+    backLink().should("contain.text", "Regression testing").click();
+    panelTitle().should("have.text", "Regression testing");
     backLink().should("not.exist");
     // Back steps don't close the panel; close does, and the history goes with it.
     cy.get("dialog.drawer.is-open").find('button[aria-label="Close"]').click();
     cy.get("dialog.drawer[open]").should("not.exist");
-    cy.contains("main li button", /^Defect$/).click();
-    panelTitle().should("have.text", "Defect");
+    cy.contains("main li button", /^Regression testing$/).click();
+    panelTitle().should("have.text", "Regression testing");
     backLink().should("not.exist");
   });
 

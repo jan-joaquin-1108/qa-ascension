@@ -21,7 +21,8 @@ How lessons and questions are written, checked and corrected. The schema is `src
 ## Glossary
 
 - Every term a lesson lists in `glossaryTerms` needs an entry in the package's `glossary.json`; validation fails otherwise.
-- Each entry has six short plain-language parts: `simple` (what it is), `example`, `purpose`, `whenWhere`, `how`, `why`. Write them from the cited syllabus sections, in your own words. The `example` is the only invented part: an everyday software scene, labelled "made up" in the app.
+- `simple` is required: explain the word as you would to a parent or a friend who knows nothing about software testing, in everyday words, true to the syllabus. No examples.
+- `purpose`, `whenWhere`, `how` and `why` are optional. Include one only when it tells that reader something real about this word; leave out filler and anything that repeats `simple`. Write from the cited syllabus sections, in your own words.
 - Don't define a term the syllabus doesn't. Where its support is thin, write only what it supports and say so in `verification.notes`.
 - `aliases` are other ways the syllabus or app writes the term (`QA`). The app matches plurals and hyphens itself.
 
