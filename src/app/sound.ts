@@ -10,6 +10,7 @@ const VOLUME = {
   wrong: 0.4,
   complete: 0.55,
   levelup: 0.6,
+  coins: 0.45,
   tap: 0.3,
   back: 0.3,
   "page-1": 0.45,

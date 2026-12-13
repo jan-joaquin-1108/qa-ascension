@@ -1,5 +1,5 @@
 // Small shared UI building blocks.
-import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { play } from "../app/sound.ts";
 import { motionReduced } from "../app/motion.ts";
 import { href } from "../app/router.ts";
@@ -290,3 +290,40 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
     </dialog>
   );
 }
+
+/** A twinkling sparkle (Kenney's, CC0) in the current text colour, so it suits both themes. Decoration only. */
+export function Sparkle({ className = "" }: { className?: string }) {
+  const style = { "--sparkle": `url("${import.meta.env.BASE_URL}art/sparkle.png")` } as CSSProperties;
+  return <span aria-hidden="true" className={`sparkle animate-twinkle ${className}`} style={style} />;
+}
+
+const coinSrc = () => `${import.meta.env.BASE_URL}art/coin.png`;
+
+/** The XP coin (Kenney's, CC0). Decoration: the amount next to it always says "XP" too. */
+export function Coin({ className = "size-[1em]" }: { className?: string }) {
+  return <img src={coinSrc()} alt="" aria-hidden="true" className={`inline-block shrink-0 ${className}`} />;
+}
+
+// Where the small coins fly to, in em: up and out in a fan, staggered.
+const BURST = [
+  [-2.2, -1.6], [-1.3, -2.4], [-0.3, -2.8], [0.8, -2.6], [1.8, -2], [2.5, -1.2],
+] as const;
+
+/** The quest-complete XP coin: pops in while a few small coins spring up and fade. */
+export function CoinBurst() {
+  return (
+    <span aria-hidden="true" className="relative inline-grid size-[1.1em] shrink-0 place-items-center">
+      {BURST.map(([x, y], i) => (
+        <img
+          key={i}
+          src={coinSrc()}
+          alt=""
+          className="coin-fly absolute size-[0.7em]"
+          style={{ "--dx": `${x}em`, "--dy": `${y}em`, animationDelay: `${180 + i * 50}ms` } as CSSProperties}
+        />
+      ))}
+      <img src={coinSrc()} alt="" className="coin-pop size-[1.1em]" />
+    </span>
+  );
+}
+

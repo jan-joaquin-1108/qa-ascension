@@ -7,6 +7,8 @@ import {
   Badge,
   Button,
   Callout,
+  Coin,
+  CoinBurst,
   LinkButton,
   PageTitle,
   Panel,
@@ -255,6 +257,9 @@ function QuestComplete({
   useEffect(() => {
     headingRef.current?.focus();
     play(result.levelAfter > result.levelBefore || result.achievements.length > 0 ? "levelup" : "complete");
+    // The XP coins land just after the jingle starts.
+    const t = setTimeout(() => play("coins"), 350);
+    return () => clearTimeout(t);
   }, [result]);
   const correct = session.firstTryCorrect(state);
 
@@ -275,8 +280,8 @@ function QuestComplete({
           <p className="mt-4 text-lg">
             {correct} of {state.total} correct on the first try
           </p>
-          <p className="mt-2 text-2xl font-semibold text-reward-ink">
-            +{questXp} XP
+          <p className="mt-2 inline-flex items-center gap-2 text-2xl font-semibold text-reward-ink">
+            <CoinBurst />+{questXp} XP
           </p>
           {result.levelAfter > result.levelBefore && (
             <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-reward px-4 py-1 font-display text-lg font-bold text-on-reward">
@@ -289,7 +294,8 @@ function QuestComplete({
               max={lv.levelSpan}
               label={`Experience toward level ${lv.level + 1}`}
             />
-            <p className="mt-1 text-xs text-ink-muted">
+            <p className="mt-1 flex items-center justify-center gap-1 text-xs text-ink-muted">
+              <Coin />
               Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
             </p>
           </div>

@@ -1,5 +1,5 @@
 import { useGame } from "../app/store.tsx";
-import { Badge, Field, LinkButton, PageTitle, Panel, ProgressBar, Select, Tile } from "../components/ui.tsx";
+import { Badge, Coin, Field, LinkButton, PageTitle, Panel, ProgressBar, Select, Tile } from "../components/ui.tsx";
 import { Emblem, GameIcon } from "../components/Emblem.tsx";
 import { Avatar, AvatarPicker } from "../components/Avatar.tsx";
 import { content } from "../content/load.ts";
@@ -184,7 +184,8 @@ export function Profile({ section }: { section?: ProfileSection }) {
         <div className="mt-3">
           <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
         </div>
-        <p className="mt-2 text-ink-muted">
+        <p className="mt-2 flex items-center gap-1.5 text-ink-muted">
+          <Coin />
           {player.xp} XP total · {lv.toNext} XP to level {lv.level + 1}
         </p>
         <p className="mt-4 text-sm text-ink-muted">Experience reflects time and effort spent, not knowledge. Knowledge mastery is tracked separately.</p>

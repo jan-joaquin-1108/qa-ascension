@@ -1,6 +1,6 @@
 import { Avatar } from "../components/Avatar.tsx";
 import { useGame } from "../app/store.tsx";
-import { LinkButton, Panel } from "../components/ui.tsx";
+import { LinkButton, Panel, Sparkle } from "../components/ui.tsx";
 import { content, findLesson } from "../content/load.ts";
 
 export function MainMenu() {
@@ -14,8 +14,8 @@ export function MainMenu() {
   return (
     <div className="flex flex-col items-center pt-6 text-center sm:pt-12">
       <div aria-hidden="true" className="relative mb-6">
-        <span className="absolute -left-8 top-2 animate-twinkle text-reward-ink">✦</span>
-        <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
+        <Sparkle className="absolute -left-8 top-2 size-5 text-reward-ink" />
+        <Sparkle className="absolute -right-6 top-10 size-3.5 text-ink-soft [animation-delay:1s]" />
         {player ? (
           <Avatar avatar={player.avatar} pose="hello" peek="loop" className="h-40" />
         ) : (

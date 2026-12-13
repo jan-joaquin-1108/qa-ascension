@@ -71,6 +71,10 @@ for (const c of COLORS) {
   for (const h of HANDS) copy(c === "yellow" ? `hand_yellow_${h}.png` : `${c}_hand_${h}.png`, `${c}-hand-${h}.png`);
 }
 for (const f of FACE_PARTS) copy(`facial_part_${f}.png`, `${f.replace(/_/g, "-")}.png`);
+// Decorations from the same pack. The sparkle is white: the Sparkle component uses it as a mask
+// and fills it with a theme colour. The coin marks XP (Coin, CoinBurst in src/components/ui.tsx).
+copyFileSync(path.join(shapeDir, "tile_cloud.png"), path.join(repo, "public/art/sparkle.png"));
+copyFileSync(path.join(shapeDir, "tile_coin.png"), path.join(repo, "public/art/coin.png"));
 
 // ---- Sound effects (Interface Sounds, Music Jingles, Retro Sounds, Foley, Impact; all CC0) -------
 // Converted to short mono WAV: plays in every browser (Safari included) with no codec delay.
@@ -81,6 +85,7 @@ const SOUNDS = {
   wrong: "Interface Sounds/Audio/error_006.ogg",
   complete: "Music Jingles/Audio (Pizzicato)/jingles-pizzicato_00.ogg", // quest complete
   levelup: "Music Jingles/Audio (Pizzicato)/jingles-pizzicato_01.ogg", // level up or achievement
+  coins: "RPG Audio/Audio/handleCoins.ogg", // XP coins burst out on quest complete
   "toy-grab": "Interface Sounds/Audio/pluck_001.ogg",
   "toy-poke": "Interface Sounds/Audio/drop_002.ogg",
   "toy-squeeze": "Retro Sounds 2/Audio/hurt1.ogg",
