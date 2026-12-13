@@ -109,7 +109,7 @@ function FaceParts({ face }: { face: Face }) {
 //   palm side: rock, thumb        back of the hand: open, point, closed, peace
 //   A palm-side hand flipped reads as the back of a hand too, so rock and thumb may face either
 //   way; the back-of-hand ones only ever show the back.
-// - A hand at rest hangs at its side showing its back: closed.
+// - A hand at rest hangs at its side, knuckles down: closed, flipped upside down ("rest").
 // - Palm-side hands may be raised beside the face, as a hand raised toward you shows its palm.
 // - Open shows its back, so it is never a wave or a shrug: only a hand to its own forehead, or
 //   flailing while flung as a toy (in motion, any side may show).
@@ -119,15 +119,17 @@ function FaceParts({ face }: { face: Face }) {
 // - Two different gestures may pair up (thumb with open, rock with a fist), as in the sample.
 const HAND_SIZE = { open: [68, 76], closed: [70, 68], point: [68, 72], thumb: [64, 76], peace: [56, 80], rock: [72, 76] } as const;
 type Hand = keyof typeof HAND_SIZE;
-// [hand, x, y, turned degrees clockwise about its centre]
-type HandPlace = [Hand, number, number, number?];
+// "rest" is the closed hand flipped upside down: a relaxed hand hanging at its side, knuckles down.
+// [hand, x, y, turned degrees clockwise about its centre, flipped side to side]
+type HandPlace = [Hand | "rest", number, number, number?, boolean?];
 const POSES: Record<Pose, { left: HandPlace; right: HandPlace }> = {
-  idle: { left: ["closed", 4, 128], right: ["closed", 206, 128] },
-  hello: { left: ["closed", 4, 128], right: ["thumb", 210, 30] },
-  read: { left: ["closed", 4, 128], right: ["point", 228, 118, 150] },
+  idle: { left: ["rest", 4, 132], right: ["rest", 206, 132] },
+  hello: { left: ["rest", 4, 132], right: ["thumb", 222, 30, -15] },
+  // Flipped so its thumb side faces in toward the body.
+  read: { left: ["rest", 4, 132], right: ["point", 228, 118, 150, true] },
   ready: { left: ["closed", 0, 56], right: ["closed", 210, 56] },
-  thumbs: { left: ["thumb", 6, 30], right: ["thumb", 210, 30] },
-  think: { left: ["closed", 4, 128], right: ["open", 168, 6, -40] },
+  thumbs: { left: ["thumb", -6, 30, -15], right: ["thumb", 222, 30, -15] },
+  think: { left: ["rest", 4, 132], right: ["open", 168, 6, -40] },
   photo: { left: ["peace", 12, 58, -30], right: ["peace", 212, 58, 30] },
   cheer: { left: ["rock", 0, 8], right: ["closed", 210, 30] },
   victory: { left: ["rock", 0, 8], right: ["rock", 210, 8] },
@@ -136,9 +138,12 @@ const POSES: Record<Pose, { left: HandPlace; right: HandPlace }> = {
 const SQUEEZED: { left: HandPlace; right: HandPlace } = { left: ["closed", 14, 120], right: ["closed", 196, 120] };
 const FLAILING: { left: HandPlace; right: HandPlace } = { left: ["open", 0, 122], right: ["open", 212, 122] };
 
-function HandImage({ color, hand, x, y, turn = 0, mirror }: { color: AvatarColor; hand: Hand; x: number; y: number; turn?: number; mirror?: boolean }) {
-  const [w, h] = HAND_SIZE[hand];
-  const img = <image href={art(`${color}-hand-${hand}`)} width={w} height={h} transform={turn ? `rotate(${turn} ${w / 2} ${h / 2})` : undefined} />;
+function HandImage({ color, hand, x, y, turn = 0, mirror }: { color: AvatarColor; hand: Hand | "rest"; x: number; y: number; turn?: number; mirror?: boolean }) {
+  const rest = hand === "rest";
+  const file = rest ? "closed" : hand;
+  const [w, h] = HAND_SIZE[file];
+  const flip = rest ? `translate(0 ${h}) scale(1 -1)` : turn ? `rotate(${turn} ${w / 2} ${h / 2})` : undefined;
+  const img = <image href={art(`${color}-hand-${file}`)} width={w} height={h} transform={flip} />;
   // The pack draws right hands; the left one is mirrored.
   return <g transform={mirror ? `translate(${x + w} ${y}) scale(-1 1)` : `translate(${x} ${y})`}>{img}</g>;
 }
@@ -302,10 +307,10 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
           <g className="av-hands">
             {/* Each hand lags a little behind on its own while the avatar is thrown (src/components/Toy.tsx). */}
             <g className="av-hand-l">
-              <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} turn={p.left[3]} mirror />
+              <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} turn={p.left[3]} mirror={!p.left[4]} />
             </g>
             <g className="av-hand-r">
-              <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} turn={p.right[3]} />
+              <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} turn={p.right[3]} mirror={p.right[4]} />
             </g>
           </g>
         )}
