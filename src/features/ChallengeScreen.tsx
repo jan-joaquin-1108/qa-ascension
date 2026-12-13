@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGame, type QuestResult } from "../app/store.tsx";
+import { Avatar } from "../components/Emblem.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { emptyResponse, Feedback, ItemView } from "../components/ItemView.tsx";
 import { Badge, Button, Callout, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
@@ -117,7 +118,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
           <RichText text={item.stem} />
         </h2>
         <ItemView item={item} response={response} onChange={setResponse} evaluation={evaluation} />
-        {evaluation && <Feedback item={item} evaluation={evaluation} response={response} sourceLabel={`${pkg.syllabus.shortName} syllabus`} headingRef={feedbackRef} />}
+        {evaluation && <Feedback item={item} evaluation={evaluation} response={response} sourceLabel={`${pkg.syllabus.shortName} syllabus`} headingRef={feedbackRef} avatar={game.player?.avatar} />}
         {evaluation && !evaluation.correct && firstTry && (
           <p className="mt-3 text-sm text-ink-soft">This one will come back once at the end of the quest.</p>
         )}
@@ -151,7 +152,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
   return (
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
-        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="mx-auto size-20 animate-glow rounded-full" />
+        {player && <Avatar id={player.avatar} pose="cheer0" className="mx-auto h-36 animate-rise" />}
         <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-accent-bright">
           Quest complete!
         </h1>

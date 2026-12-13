@@ -1,13 +1,14 @@
 // Load/store the player, record attempts, and export/import save files.
 import { DEFAULT_TITLE } from "../game/progression.ts";
-import { SAVE_FORMAT, SAVE_VERSION, SaveFile, type Player } from "../schemas/save.ts";
+import { DEFAULT_AVATAR, LEGACY_CRESTS, SAVE_FORMAT, SAVE_VERSION, SaveFile, type AvatarId, type Player } from "../schemas/save.ts";
 import type { AscensionDb, AttemptRow, FlagRow } from "./db.ts";
 
-export function newPlayer(name: string, crest: string, now = new Date()): Player {
+export function newPlayer(name: string, crest: string, avatar: AvatarId = DEFAULT_AVATAR, now = new Date()): Player {
   return {
     id: "player",
     name: name.trim(),
     crest,
+    avatar,
     title: DEFAULT_TITLE,
     equippedCosmetic: null,
     createdAt: now.toISOString(),
@@ -46,8 +47,16 @@ export async function exportSave(db: AscensionDb, now = new Date()): Promise<Sav
 export const saveFileName = (save: SaveFile) =>
   `qa-ascension-${save.player.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${save.exportedAt.slice(0, 10)}.json`;
 
-/** Upgrade older save files step by step. Version 1 is the first format, so nothing to do yet. */
-const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<string, unknown>> = {};
+/** Upgrades a save from version n to n + 1. Keep every step: old exports must stay importable. */
+const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<string, unknown>> = {
+  // 1 → 2: renamed crests, new avatar field.
+  1: (data) => {
+    const player = data.player as Record<string, unknown> | undefined;
+    if (!player || typeof player !== "object") return data;
+    const crest = typeof player.crest === "string" ? (LEGACY_CRESTS[player.crest] ?? player.crest) : player.crest;
+    return { ...data, player: { ...player, crest, avatar: player.avatar ?? DEFAULT_AVATAR } };
+  },
+};
 
 export type ParseResult = { ok: true; save: SaveFile } | { ok: false; error: string };
 

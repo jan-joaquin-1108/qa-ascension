@@ -2,6 +2,8 @@
 import { useId, useMemo, type Ref } from "react";
 import { scrambledOrder, shuffle, type Evaluation, type Response } from "../learning/evaluate.ts";
 import type { AssessmentItem } from "../schemas/content.ts";
+import { Avatar } from "./Emblem.tsx";
+import type { AvatarId } from "../schemas/save.ts";
 import { Callout, RichText, Select, TextInput } from "./ui.tsx";
 
 export function emptyResponse(item: AssessmentItem, random: () => number = Math.random): Response {
@@ -234,7 +236,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
 }
 
 /** Explanation shown after submitting: why the answer is right, and why chosen options are wrong. */
-export function Feedback({ item, evaluation, response, sourceLabel, headingRef }: { item: AssessmentItem; evaluation: Evaluation; response: Response; sourceLabel: string; headingRef?: Ref<HTMLHeadingElement> }) {
+export function Feedback({ item, evaluation, response, sourceLabel, headingRef, avatar }: { item: AssessmentItem; evaluation: Evaluation; response: Response; sourceLabel: string; headingRef?: Ref<HTMLHeadingElement>; avatar?: AvatarId }) {
   const chosenWrong =
     "distractorExplanations" in item
       ? (response.format === "single-choice" ? [response.choice] : response.format === "multiple-select" ? response.choices : [])
@@ -243,9 +245,12 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef }
   const optionText = (id: string) => ("options" in item ? item.options.find((o) => o.id === id)?.text : id);
   return (
     <Callout role="status" tone={evaluation.correct ? "success" : "warning"} className="mt-5 animate-rise p-5">
-      <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-cool" : "text-danger"}`}>
-        {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
-      </h3>
+      <div className="flex items-end justify-between gap-3">
+        <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-cool" : "text-danger"}`}>
+          {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
+        </h3>
+        {avatar && <Avatar id={avatar} pose={evaluation.correct ? "cheer0" : "think"} className="-mt-3 -mb-1 h-16" />}
+      </div>
       <p className="mt-2 text-ink">
         <RichText text={item.explanation} />
       </p>

@@ -1,3 +1,4 @@
+import { Avatar } from "../components/Emblem.tsx";
 import { useGame } from "../app/store.tsx";
 import { LinkButton, Panel } from "../components/ui.tsx";
 import { content, findLesson } from "../content/load.ts";
@@ -15,7 +16,11 @@ export function MainMenu() {
       <div aria-hidden="true" className="relative mb-6">
         <span className="absolute -left-8 top-2 animate-twinkle text-accent-bright">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
-        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_0_30px_rgb(255_201_77/0.35)]" />
+        {player ? (
+          <Avatar id={player.avatar} pose="cheer0" className="h-32" />
+        ) : (
+          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_0_30px_rgb(255_201_77/0.35)]" />
+        )}
       </div>
       <h1 className="animate-rise text-4xl text-ink sm:text-5xl">QA Ascension</h1>
       <p className="mt-3 max-w-md animate-rise text-ink-soft [animation-delay:80ms]">

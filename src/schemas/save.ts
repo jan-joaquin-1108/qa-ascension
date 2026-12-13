@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { KLevel } from "./content.ts";
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2; // 1 → 2: crests renamed, avatar added
 export const SAVE_FORMAT = "qa-ascension-save";
 
 const IsoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), "ISO timestamp");
@@ -22,10 +22,19 @@ export const Settings = z.object({
 });
 export type Settings = z.infer<typeof Settings>;
 
+/** Player avatars (Kenney "Toon Characters", CC0). */
+export const AvatarId = z.enum(["femaleAdventurer", "maleAdventurer", "femalePerson", "malePerson"]);
+export type AvatarId = z.infer<typeof AvatarId>;
+export const DEFAULT_AVATAR: AvatarId = "femaleAdventurer";
+
+/** Crests renamed in save format 2 (hand-drawn emblems replaced by Kenney icons). */
+export const LEGACY_CRESTS: Record<string, string> = { "crest-owl": "crest-tower", "crest-key": "crest-sword", "crest-compass": "crest-bow" };
+
 export const Player = z.object({
   id: z.literal("player"),
   name: z.string().trim().min(1).max(24),
   crest: z.string(),
+  avatar: AvatarId,
   title: z.string(),
   equippedCosmetic: z.string().nullable(),
   createdAt: IsoDate,

@@ -1,8 +1,9 @@
 import { useGame } from "../app/store.tsx";
 import { Badge, Field, LinkButton, PageTitle, Panel, ProgressBar, Select, Tile } from "../components/ui.tsx";
-import { Emblem } from "../components/Emblem.tsx";
+import { Avatar, Emblem, GameIcon } from "../components/Emblem.tsx";
+import type { AvatarId } from "../schemas/save.ts";
 import { content } from "../content/load.ts";
-import { ACHIEVEMENTS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
+import { ACHIEVEMENTS, AVATARS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
 import { MASTERY_RULES, objectiveMastery } from "../learning/mastery.ts";
 import { MASTERY_LABEL } from "./mastery-ui.tsx";
 
@@ -28,11 +29,14 @@ export function Profile() {
 
       <Panel className="mb-5">
         <div className="flex items-center gap-4">
-          <div aria-hidden="true" className="relative grid size-20 shrink-0 place-items-center rounded-full bg-raised text-accent-bright ring-2 ring-accent/60">
-            <Emblem id={player.crest} className="size-10" />
+          <div aria-hidden="true" className="relative shrink-0 rounded-xl bg-inset px-2 pt-2">
+            <Avatar id={player.avatar} className="h-28" />
+            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-accent-bright ring-2 ring-accent">
+              <Emblem id={player.crest} className="size-6" />
+            </span>
             {equipped && (
-              <span className="absolute -bottom-1 -right-1 grid size-9 place-items-center rounded-full bg-panel text-accent-bright ring-2 ring-accent/60">
-                <Emblem id={equipped.id} className="size-5" />
+              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-accent-bright ring-2 ring-accent">
+                <Emblem id={equipped.id} className="size-6" />
               </span>
             )}
           </div>
@@ -49,7 +53,16 @@ export function Profile() {
 
       <Panel className="mb-5">
         <h2 className="text-xl text-ink">Appearance</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-3">
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          <Field label="Adventurer">
+            <Select value={player.avatar} onChange={(e) => updatePlayer({ avatar: e.target.value as AvatarId })}>
+              {AVATARS.map((a, i) => (
+                <option key={a.id} value={a.id}>
+                  {a.name} {i + 1}
+                </option>
+              ))}
+            </Select>
+          </Field>
           <Field label="Crest">
             <Select value={player.crest} onChange={(e) => updatePlayer({ crest: e.target.value })}>
               {CRESTS.map((c) => (
@@ -91,8 +104,10 @@ export function Profile() {
             return (
               <li key={a.id}>
                 <Tile tone={earned ? "earned" : "locked"} className="h-full p-4">
-                <p className="flex items-center justify-between gap-2 font-display text-lg">
-                  {a.name} {earned ? <Badge tone="gold">Earned</Badge> : <Badge>Locked</Badge>}
+                <p className="flex items-center gap-2 font-display text-lg">
+                  <GameIcon name={earned ? (a.id === "flawless-quest" ? "crown_b" : "flag_triangle") : "lock_closed"} className={`size-7 ${earned ? "text-accent" : "text-ink-soft"}`} />
+                  <span className="flex-1">{a.name}</span>
+                  {earned ? <Badge tone="gold">Earned</Badge> : <Badge>Locked</Badge>}
                 </p>
                 <p className="text-sm text-ink-soft">{a.description}</p>
                 {earned && <p className="mt-1 text-xs text-ink-muted">Earned {new Date(earned).toLocaleDateString()}</p>}

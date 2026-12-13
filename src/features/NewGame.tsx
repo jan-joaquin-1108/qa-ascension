@@ -2,13 +2,15 @@ import { useState, type FormEvent } from "react";
 import { navigate } from "../app/router.ts";
 import { useGame } from "../app/store.tsx";
 import { Button, ChoiceTile, LinkButton, PageTitle, Panel, TextInput } from "../components/ui.tsx";
-import { CRESTS } from "../game/progression.ts";
-import { Emblem } from "../components/Emblem.tsx";
+import { AVATARS, CRESTS } from "../game/progression.ts";
+import { DEFAULT_AVATAR, type AvatarId } from "../schemas/save.ts";
+import { Avatar, Emblem } from "../components/Emblem.tsx";
 
 export function NewGame() {
   const { player, createPlayer } = useGame();
   const [name, setName] = useState("");
   const [crest, setCrest] = useState(CRESTS[0]!.id);
+  const [avatar, setAvatar] = useState<AvatarId>(DEFAULT_AVATAR);
   const [busy, setBusy] = useState(false);
 
   if (player)
@@ -31,7 +33,7 @@ export function NewGame() {
     e.preventDefault();
     if (!name.trim()) return;
     setBusy(true);
-    await createPlayer(name, crest);
+    await createPlayer(name, crest, avatar);
     navigate("campaigns");
   };
 
@@ -55,6 +57,19 @@ export function NewGame() {
               placeholder="e.g. Ada the Vigilant"
             />
           </div>
+          <fieldset>
+            <legend className="mb-2 font-semibold">Choose your adventurer</legend>
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
+              {AVATARS.map((a, i) => (
+                <ChoiceTile key={a.id} name="avatar" value={a.id} checked={avatar === a.id} onChange={() => setAvatar(a.id)} className="px-1 py-2">
+                  <Avatar id={a.id} className="h-20 sm:h-24" />
+                  <span className="sr-only">
+                    {a.name} {i + 1}
+                  </span>
+                </ChoiceTile>
+              ))}
+            </div>
+          </fieldset>
           <fieldset>
             <legend className="mb-2 font-semibold">Choose your crest</legend>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

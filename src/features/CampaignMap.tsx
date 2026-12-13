@@ -1,3 +1,4 @@
+import { GameIcon } from "../components/Emblem.tsx";
 import { useGame } from "../app/store.tsx";
 import { Badge, Eyebrow, PageTitle, Panel, Tile } from "../components/ui.tsx";
 import { content } from "../content/load.ts";
@@ -53,7 +54,7 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                       <Tile to={`lesson/${lesson.id}`}>
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <span>
-                            <Eyebrow size="xs">Quest · {lesson.minutes} min</Eyebrow>
+                            <Eyebrow size="xs" className="flex items-center gap-1.5"><GameIcon name="book_open" className="size-4" /> Quest · {lesson.minutes} min</Eyebrow>
                             <span className="block font-display text-lg text-ink">{lesson.questName}</span>
                             <span className="block text-sm text-ink-soft">
                               {sec.id} {lessons.length > 1 ? lesson.title : sec.title}

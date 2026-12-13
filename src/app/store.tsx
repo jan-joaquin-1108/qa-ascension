@@ -12,7 +12,7 @@ import {
 } from "../game/progression.ts";
 import type { Attempt } from "../learning/mastery.ts";
 import type { AssessmentItem } from "../schemas/content.ts";
-import type { ContentFlag, Player, SaveFile, Settings } from "../schemas/save.ts";
+import type { ContentFlag, Player, SaveFile, Settings, AvatarId } from "../schemas/save.ts";
 import { db as defaultDb, type AscensionDb, type AttemptRow, type FlagRow } from "../persistence/db.ts";
 import * as store from "../persistence/save.ts";
 
@@ -33,10 +33,10 @@ interface GameState {
 }
 
 export interface GameApi extends GameState {
-  createPlayer(name: string, crest: string): Promise<void>;
+  createPlayer(name: string, crest: string, avatar: AvatarId): Promise<void>;
   recordAnswer(item: AssessmentItem, correct: boolean, firstTry: boolean): Promise<number>;
   completeQuest(outcome: QuestOutcome): Promise<QuestResult>;
-  updatePlayer(patch: Partial<Pick<Player, "title" | "equippedCosmetic" | "crest" | "name">>): Promise<void>;
+  updatePlayer(patch: Partial<Pick<Player, "title" | "equippedCosmetic" | "crest" | "avatar" | "name">>): Promise<void>;
   updateSettings(patch: Partial<Settings>): Promise<void>;
   flagContent(flag: Omit<ContentFlag, "id" | "at" | "resolved">): Promise<void>;
   exportSave(): Promise<SaveFile>;
@@ -86,7 +86,7 @@ export function GameProvider({ children, database = defaultDb }: { children: Rea
   const api = useMemo<GameApi>(
     () => ({
       ...state,
-      createPlayer: (name, crest) => serial(() => writePlayer(store.newPlayer(name, crest))),
+      createPlayer: (name, crest, avatar) => serial(() => writePlayer(store.newPlayer(name, crest, avatar))),
 
       recordAnswer: (item, correct, firstTry) =>
         serial(async () => {

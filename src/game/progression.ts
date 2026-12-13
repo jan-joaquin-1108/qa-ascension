@@ -40,9 +40,16 @@ export interface Cosmetic {
 
 export const CRESTS: Cosmetic[] = [
   { id: "crest-shield", name: "Shield", description: "Steady and dependable." },
-  { id: "crest-owl", name: "Owl", description: "Watchful and curious." },
-  { id: "crest-key", name: "Key", description: "Opens what others overlook." },
-  { id: "crest-compass", name: "Compass", description: "Always finds the way back." },
+  { id: "crest-sword", name: "Sword", description: "Cuts to the root cause." },
+  { id: "crest-bow", name: "Bow", description: "Precise from afar." },
+  { id: "crest-tower", name: "Tower", description: "Watchful over the realm." },
+];
+
+export const AVATARS: { id: import("../schemas/save.ts").AvatarId; name: string }[] = [
+  { id: "femaleAdventurer", name: "Adventurer" },
+  { id: "maleAdventurer", name: "Adventurer" },
+  { id: "femalePerson", name: "Townsfolk" },
+  { id: "malePerson", name: "Townsfolk" },
 ];
 
 export const UNLOCKABLE_COSMETICS: Cosmetic[] = [

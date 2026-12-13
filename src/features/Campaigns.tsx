@@ -1,3 +1,4 @@
+import { GameIcon } from "../components/Emblem.tsx";
 import { Badge, PageTitle, Tile } from "../components/ui.tsx";
 import { content } from "../content/load.ts";
 import { CAMPAIGNS } from "../game/campaigns.ts";
@@ -16,7 +17,7 @@ export function Campaigns() {
             <>
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-xl text-ink">{c.name}</h2>
-                {pkg ? <Badge tone="gold">Open</Badge> : <Badge>Not yet built</Badge>}
+                {pkg ? <Badge tone="gold">Open</Badge> : <span className="flex items-center gap-1"><GameIcon name="lock_closed" className="size-4 text-ink-soft" /><Badge>Not yet built</Badge></span>}
               </div>
               <p className="mt-1 text-sm text-ink-soft">
                 {c.certification} · syllabus {c.version}

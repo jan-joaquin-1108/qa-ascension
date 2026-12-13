@@ -48,7 +48,8 @@ describe("QA Ascension journey", () => {
     cy.visit("/");
     cy.contains("Begin your journey").click();
     cy.get("#player-name").type("Ada");
-    cy.contains("label", "Owl").click();
+    cy.get('input[name="avatar"][value="maleAdventurer"]').check({ force: true });
+    cy.contains("label", "Tower").click();
     cy.contains("button", "Set out").click();
 
     cy.contains("h1", "Choose a campaign");
@@ -96,7 +97,7 @@ describe("QA Ascension journey", () => {
     cy.visit("/#/profile");
     cy.contains("Level 2");
     cy.contains("125 XP total");
-    cy.get("select").eq(1).select("Seeker of Purpose");
+    cy.contains("label", "Title").find("select").select("Seeker of Purpose");
     cy.contains("Seeker of Purpose");
 
     // Export, reset, import.
@@ -116,6 +117,11 @@ describe("QA Ascension journey", () => {
     cy.contains("Save restored. Welcome back, Ada.");
     cy.visit(`/#/campaign/ctfl`);
     cy.contains("Completed · best 7/8");
+    // The chosen adventurer and crest survive the export/reset/import round trip.
+    cy.visit("/#/profile");
+    cy.get('img[src*="maleAdventurer-idle"]').should("be.visible");
+    cy.contains("label", "Adventurer").find("select").should("have.value", "maleAdventurer");
+    cy.contains("label", "Crest").find("select").should("have.value", "crest-tower");
   });
 
 });
