@@ -131,7 +131,9 @@ const POSES: Record<Pose, { left: HandPlace; right: HandPlace }> = {
   ready: { left: ["closed", 0, 56, 0, true], right: ["closed", 210, 56, 0, true] },
   thumbs: { left: ["thumb", -6, 30, -15], right: ["thumb", 222, 30, -15] },
   think: { left: ["rest", 4, 132], right: ["open", 168, 6, -40] },
-  photo: { left: ["peace", 12, 58, -30], right: ["peace", 212, 58, 30] },
+  // Flipped so the thumbs are on the outer sides, fingers tilted in toward the body. (The tilt is
+  // applied inside the mirror, so the same value leans both hands inward.)
+  photo: { left: ["peace", 12, 58, 42, true], right: ["peace", 212, 58, 42, true] },
   cheer: { left: ["rock", 0, 8], right: ["closed", 210, 30, 0, true] },
   victory: { left: ["rock", 0, 8], right: ["rock", 210, 8] },
 };
