@@ -211,3 +211,28 @@ html[data-motion="reduce"] *::after {
    Keyboard focus and in-page jumps stop below it instead of underneath. */
 .site-header.is-floating { box-shadow: 0 1px 0 var(--color-line); }
 html { scroll-padding-top: 6rem; }
+
+/* The squish toy (src/components/Toy.tsx). */
+.toy-return { animation: toy-return 0.7s var(--ease-spring) both; transform-origin: 50% 100%; }
+@keyframes toy-return {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.toy-poke { animation: toy-poke 0.45s var(--ease-spring); transform-origin: 50% 100%; }
+@keyframes toy-poke {
+  30% { transform: scale(1.08, 0.88); }
+}
+.toy-poof { animation: toy-poof 0.3s var(--ease-out) forwards; }
+@keyframes toy-poof {
+  40% { transform: scale(1.15); opacity: 1; }
+  to { transform: scale(0); opacity: 0; }
+}
+/* Dizzy: the eyes roll round and round. */
+.is-dizzy .av-look { animation: toy-dizzy 0.5s linear infinite; }
+@keyframes toy-dizzy {
+  0% { transform: translate(5px, 0); }
+  25% { transform: translate(0, 4px); }
+  50% { transform: translate(-5px, 0); }
+  75% { transform: translate(0, -4px); }
+  100% { transform: translate(5px, 0); }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motionReduced } from "../app/motion.ts";
 import { AvatarColor, AvatarFace, AvatarShape, type Avatar as AvatarData } from "../schemas/save.ts";
 import { useAvatarOnScreen } from "./AvatarPresence.tsx";
+import { useToy } from "./toy-context.ts";
 import { ChoiceTile } from "./ui.tsx";
 
 export const COLOR_NAMES: Record<AvatarColor, string> = { blue: "Blue", green: "Green", yellow: "Yellow", pink: "Pink", purple: "Purple", red: "Red" };
@@ -16,8 +17,8 @@ export type Pose = "idle" | "cheer" | "think";
 const art = (file: string) => `${import.meta.env.BASE_URL}art/avatar/${file}.png`;
 
 // Faces are built from separate Kenney parts, so the eyes can look around, blink and react.
-type Eye = "open" | "closed-up" | "half-top" | "half-top-wing";
-type Face = { eye: Eye; mouth: "happy" | "sad" | "smirk"; brow?: { part: "a" | "b"; tilt: number; lift?: number } };
+type Eye = "open" | "closed-up" | "closed-down" | "half-top" | "half-top-wing";
+type Face = { eye: Eye; mouth: "happy" | "sad" | "smirk" | "angry"; brow?: { part: "a" | "b"; tilt: number; lift?: number } };
 const FACES: Record<AvatarFace, Face> = {
   a: { eye: "open", mouth: "happy" },
   c: { eye: "half-top-wing", mouth: "happy" },
@@ -33,10 +34,20 @@ const POSE_FACE: Partial<Record<Pose, Face>> = {
 };
 const BLINKS: Eye[] = ["open", "half-top", "half-top-wing"];
 
+/** Faces while being played with as a squish toy (src/components/Toy.tsx). */
+export type Expression = "squeeze" | "poke" | "fly" | "bump" | "dizzy";
+const EXPRESSIONS: Record<Expression, Face> = {
+  squeeze: { eye: "closed-down", mouth: "angry", brow: { part: "b", tilt: 14 } },
+  poke: { eye: "closed-up", mouth: "happy" },
+  fly: { eye: "open", mouth: "happy", brow: { part: "a", tilt: 0, lift: -8 } },
+  bump: { eye: "closed-down", mouth: "sad" },
+  dizzy: { eye: "open", mouth: "sad" },
+};
+
 // Part sizes in the pack (px), drawn at 0.8 scale.
 const PART: Record<string, [number, number]> = {
   "eye-open": [40, 40], "eye-closed-up": [46, 22], "eye-closed-down": [46, 22], "eye-half-top": [40, 20], "eye-half-top-wing": [50, 20],
-  "eyebrow-a": [40, 10], "eyebrow-b": [40, 14], "mouth-happy": [40, 14], "mouth-sad": [40, 14], "mouth-smirk": [28, 14],
+  "eyebrow-a": [40, 10], "eyebrow-b": [40, 14], "mouth-happy": [40, 14], "mouth-sad": [40, 14], "mouth-smirk": [28, 14], "mouth-angry": [80, 20],
 };
 const S = 0.8;
 const EYE_DX = 27;
@@ -216,21 +227,36 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
   }, [ref, mode]);
 }
 
-/** A player character. Decorative unless `title` is given. With `hands={false}` only the head is drawn. */
-export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", className = "h-32", title }: { avatar: AvatarData; pose?: Pose; hands?: boolean; peek?: Peek; className?: string; title?: string }) {
+/** A player character. Decorative unless `title` is given. With `hands={false}` only the head is
+ *  drawn. With `toy` (the default for full avatars) it can be pulled out and played with as a
+ *  squish toy (src/components/Toy.tsx); it hides while it is out and pops back in after. */
+export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", className = "h-32", title, toy = hands, expression }: { avatar: AvatarData; pose?: Pose; hands?: boolean; peek?: Peek; className?: string; title?: string; toy?: boolean; expression?: Expression }) {
   const ref = useRef<SVGSVGElement>(null);
   useAvatarOnScreen(hands);
+  const toyApi = useToy();
+  const playable = toy && !!toyApi;
+  const returned = toyApi?.returned ?? 0;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !playable || Date.now() - returned > 1000 || motionReduced()) return;
+    el.classList.remove("toy-return");
+    void el.getBoundingClientRect();
+    el.classList.add("toy-return");
+  }, [playable, returned]);
   const animated = hands && peek !== "still";
   usePeek(ref, animated ? peek : "still");
   const p = POSES[pose];
-  const face = (hands && POSE_FACE[pose]) || FACES[avatar.face];
+  const face = (expression && EXPRESSIONS[expression]) || (hands && POSE_FACE[pose]) || FACES[avatar.face];
   return (
     <svg
       ref={ref}
       // The full figure gets room on the sides and top for leaning toward the pointer; the bottom
       // edge stays tight, because the head hides below it before it peeks.
       viewBox={hands ? "-40 -24 360 224" : "60 36 160 160"}
-      className={`w-auto shrink-0 select-none ${hands ? "aspect-[45/28]" : "aspect-square"} ${animated ? "peek" : ""} ${className}`}
+      className={`w-auto shrink-0 select-none ${hands ? "aspect-[45/28]" : "aspect-square"} ${animated ? "peek" : ""} ${playable ? "cursor-grab touch-none" : ""} ${className}`}
+      style={playable && toyApi.out ? { visibility: "hidden" } : undefined}
+      onPointerDown={playable ? (e) => toyApi.grab(e, e.currentTarget) : undefined}
+      onAnimationEnd={(e) => e.currentTarget.classList.remove("toy-return", "toy-poke")}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}

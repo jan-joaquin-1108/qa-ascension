@@ -128,12 +128,16 @@ export function checkUniformAnswerControls(label: string) {
   });
 }
 
-/** The player's avatar appears at most once per screen (header badge included). The picker's
+/** The player's avatar appears at most once per screen (header badge and squish toy included). The picker's
  *  option tiles are choices, not the avatar, so they don't count. */
 export function checkAvatarOnce(label: string) {
   cy.window({ log: false }).then((win) => {
     const bodies = [...win.document.querySelectorAll("image")].filter(
-      (el) => /\/art\/avatar\/[a-z]+-(squircle|circle|square|rhombus)\.png$/.test(el.getAttribute("href") ?? "") && !el.closest("fieldset"),
+      (el) =>
+        /\/art\/avatar\/[a-z]+-(squircle|circle|square|rhombus)\.png$/.test(el.getAttribute("href") ?? "") &&
+        !el.closest("fieldset") &&
+        // An avatar in its usual place hides (but stays in the page) while it is out as a toy.
+        win.getComputedStyle(el).visibility !== "hidden",
     );
     expect(bodies.length, `${label}: avatars on screen`).to.be.at.most(1);
   });

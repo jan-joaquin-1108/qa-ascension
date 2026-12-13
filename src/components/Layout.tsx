@@ -7,6 +7,7 @@ import { levelFromXp } from "../game/progression.ts";
 import { Avatar } from "./Avatar.tsx";
 import { AvatarPresence } from "./AvatarPresence.tsx";
 import { Emblem } from "./Emblem.tsx";
+import { ToyProvider } from "./Toy.tsx";
 
 /** Scrolls the top bar away with the page on the way down; slides it back in, pinned to the top,
  *  on the way up (see src/app/header-scroll.ts). Styles are set directly: no re-render per scroll. */
@@ -63,6 +64,7 @@ export function Layout({
   useHeaderScroll(headerRef);
   return (
     <AvatarPresence.Provider value={report}>
+    <ToyProvider avatar={player?.avatar ?? null}>
       <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <a
           href="#main"
@@ -109,6 +111,7 @@ export function Layout({
                   <Avatar
                     avatar={player.avatar}
                     hands={false}
+                    toy
                     className="size-8"
                   />
                 )}
@@ -129,6 +132,7 @@ export function Layout({
           {children}
         </main>
       </div>
+    </ToyProvider>
     </AvatarPresence.Provider>
   );
 }
