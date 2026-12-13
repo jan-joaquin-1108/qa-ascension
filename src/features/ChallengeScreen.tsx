@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGame, type QuestResult } from "../app/store.tsx";
-import { Avatar } from "../components/Emblem.tsx";
+import { Avatar } from "../components/Avatar.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { emptyResponse, Feedback, ItemView } from "../components/ItemView.tsx";
 import { Badge, Button, Callout, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
@@ -152,8 +152,8 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
   return (
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
-        {player && <Avatar id={player.avatar} pose="cheer0" className="mx-auto h-36 animate-rise" />}
-        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-accent-ink">
+        {player && <Avatar avatar={player.avatar} pose="cheer" className="mx-auto h-32 animate-rise" />}
+        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-ink">
           Quest complete!
         </h1>
         <p className="mt-1 text-ink-soft">{found.lesson.questName}</p>
@@ -167,7 +167,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
           </p>
         )}
         <div className="mx-auto mt-4 max-w-sm">
-          <ProgressBar tone="reward" value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
+          <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
           <p className="mt-1 text-xs text-ink-muted">
             Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
           </p>
@@ -184,7 +184,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
                 <li key={a.id} className="rounded-xl bg-inset/70 p-4">
                   <p className="font-display text-lg text-ink">{a.name}</p>
                   <p className="text-sm text-ink-soft">{a.description}</p>
-                  <p className="mt-2 text-sm text-accent-ink">
+                  <p className="mt-2 text-sm text-ink-soft">
                     {a.rewardTitle && <>New title: “{a.rewardTitle}”. </>}
                     {cosmetic && <>New item: {cosmetic.name}.</>}
                   </p>

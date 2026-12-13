@@ -2,8 +2,8 @@
 // Copies the Kenney (CC0) art QA Ascension uses out of a local "Kenney Game Assets All-in-1" folder.
 //   node scripts/import-kenney-art.mjs "/path/to/Kenney Game Assets All-in-1 3.9.0"
 // Icons become path data in src/components/kenney-icons.ts (recoloured with CSS);
-// character poses are copied to public/art/characters/. Only the files listed here are copied.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// avatar parts are copied to public/art/avatar/. Only the files listed here are copied.
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.argv[2];
@@ -49,13 +49,23 @@ writeFileSync(
     `export type KenneyIcon = keyof typeof KENNEY_ICONS;\n`,
 );
 
-// ---- Characters (Toon Characters) ---------------------------------------------------------------
-const CHARACTERS = { femaleAdventurer: "Female adventurer", maleAdventurer: "Male adventurer", femalePerson: "Female person", malePerson: "Male person" };
-const POSES = ["idle", "cheer0", "think"];
-const outDir = path.join(repo, "public/art/characters");
+// ---- Avatar parts (Shape Characters) ------------------------------------------------------------
+// Bodies, faces and hands are layered at runtime by the Avatar component.
+const COLORS = ["blue", "green", "yellow", "pink", "purple", "red"];
+const SHAPES = ["squircle", "circle", "square", "rhombus"];
+const FACES = ["a", "c", "f", "d", "h", "l", "i"]; // i: the puzzled face used after a wrong answer
+const HANDS = ["open", "peace", "point"];
+const shapeDir = path.join(root, "2D assets/Shape Characters/PNG/Double");
+const outDir = path.join(repo, "public/art/avatar");
+rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
-for (const [id, folder] of Object.entries(CHARACTERS))
-  for (const pose of POSES)
-    copyFileSync(path.join(root, "2D assets/Toon Characters", folder, "PNG/Poses HD", `character_${id}_${pose}.png`), path.join(outDir, `${id}-${pose}.png`));
+let n = 0;
+const copy = (from, to) => (copyFileSync(path.join(shapeDir, from), path.join(outDir, to)), n++);
+for (const c of COLORS) {
+  for (const sh of SHAPES) copy(`${c}_body_${sh}.png`, `${c}-${sh}.png`);
+  // The pack names yellow hands "hand_yellow_*" and the others "<colour>_hand_*".
+  for (const h of HANDS) copy(c === "yellow" ? `hand_yellow_${h}.png` : `${c}_hand_${h}.png`, `${c}-hand-${h}.png`);
+}
+for (const f of FACES) copy(`face_${f}.png`, `face-${f}.png`);
 
-console.log(`imported ${ICONS.length} icons and ${Object.keys(CHARACTERS).length * POSES.length} character poses`);
+console.log(`imported ${ICONS.length} icons and ${n} avatar parts`);

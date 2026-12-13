@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import Dexie from "dexie";
 import { AscensionDb } from "../src/persistence/db.ts";
+import { SAVE_VERSION, type SaveFile } from "../src/schemas/save.ts";
 import { addAttempts, exportSave, importSave, loadAll, newPlayer, parseSave, resetAll, savePlayer } from "../src/persistence/save.ts";
 
 let db: AscensionDb;
@@ -16,7 +17,7 @@ const attempt = { itemId: "q1", objectives: ["FL-1.1.1"], kLevel: "K1" as const,
 
 describe("save files", () => {
   it("round-trips export -> parse -> import into a fresh database", async () => {
-    await savePlayer(db, { ...newPlayer("Ada", "crest-tower", "maleAdventurer"), xp: 130 });
+    await savePlayer(db, { ...newPlayer("Ada", "crest-tower", { color: "green", shape: "rhombus", face: "h" }), xp: 130 });
     await addAttempts(db, [attempt, { ...attempt, itemId: "q2", correct: false }]);
     const save = await exportSave(db, new Date("2026-02-01T00:00:00Z"));
 
@@ -45,7 +46,7 @@ describe("save files", () => {
   });
 
   it("reset clears everything", async () => {
-    await savePlayer(db, newPlayer("Ada", "crest-tower", "maleAdventurer"));
+    await savePlayer(db, newPlayer("Ada", "crest-tower", { color: "green", shape: "rhombus", face: "h" }));
     await addAttempts(db, [attempt]);
     await resetAll(db);
     expect(await loadAll(db)).toEqual({ player: null, attempts: [], flags: [] });
@@ -66,10 +67,10 @@ describe("upgrades from save format 1", () => {
   it("imports a version-1 save file, renaming the crest and adding the default avatar", () => {
     const parsed = parseSave(JSON.stringify(v1));
     expect(parsed.ok).toBe(true);
-    const save = (parsed as { ok: true; save: { saveVersion: number; player: { crest: string; avatar: string } } }).save;
-    expect(save.saveVersion).toBe(2);
+    const save = (parsed as { ok: true; save: SaveFile }).save;
+    expect(save.saveVersion).toBe(SAVE_VERSION);
     expect(save.player.crest).toBe("crest-tower");
-    expect(save.player.avatar).toBe("femaleAdventurer");
+    expect(save.player.avatar).toEqual({ color: "pink", shape: "squircle", face: "c" });
   });
 
   it.each([
@@ -92,8 +93,45 @@ describe("upgrades from save format 1", () => {
 
     const upgraded = new AscensionDb(name);
     const loaded = await loadAll(upgraded);
-    expect(loaded.player).toMatchObject({ name: "Ada", crest: "crest-bow", avatar: "femaleAdventurer", xp: 240 });
+    expect(loaded.player).toMatchObject({ name: "Ada", crest: "crest-bow", avatar: { color: "pink", shape: "squircle", face: "c" }, xp: 240 });
     expect(loaded.attempts).toHaveLength(1);
+    await upgraded.delete();
+  });
+});
+
+describe("upgrades from save format 2", () => {
+  // A real version-2 export: one of four ready-made characters, stored by id.
+  const v2 = (avatar: unknown) => ({
+    format: "qa-ascension-save",
+    saveVersion: 2,
+    exportedAt: "2026-12-13T00:00:00.000Z",
+    player: { ...newPlayer("Ada", "crest-bow"), avatar },
+    attempts: [attempt],
+    flags: [],
+  });
+
+  it.each([
+    ["femaleAdventurer", { color: "pink", shape: "squircle", face: "c" }],
+    ["maleAdventurer", { color: "green", shape: "square", face: "a" }],
+    ["femalePerson", { color: "purple", shape: "circle", face: "l" }],
+    ["malePerson", { color: "yellow", shape: "circle", face: "f" }],
+    ["somethingUnknown", { color: "blue", shape: "squircle", face: "a" }],
+  ])("turns the %s character into a built avatar", (old, built) => {
+    const parsed = parseSave(JSON.stringify(v2(old)));
+    expect(parsed.ok).toBe(true);
+    expect((parsed as { ok: true; save: SaveFile }).save.player.avatar).toEqual(built);
+  });
+
+  it("upgrades a version-2 browser database in place, keeping progress", async () => {
+    const name = `test-${n++}`;
+    const old = new Dexie(name);
+    old.version(2).stores({ player: "id", attempts: "++id, itemId, at", flags: "++id, at" });
+    await old.table("player").put({ ...newPlayer("Ada", "crest-sword"), avatar: "malePerson", xp: 90 });
+    old.close();
+
+    const upgraded = new AscensionDb(name);
+    const loaded = await loadAll(upgraded);
+    expect(loaded.player).toMatchObject({ crest: "crest-sword", avatar: { color: "yellow", shape: "circle", face: "f" }, xp: 90 });
     await upgraded.delete();
   });
 });

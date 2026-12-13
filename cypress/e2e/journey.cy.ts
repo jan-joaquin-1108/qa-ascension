@@ -48,7 +48,9 @@ describe("QA Ascension journey", () => {
     cy.visit("/");
     cy.contains("Begin your journey").click();
     cy.get("#player-name").type("Ada");
-    cy.get('input[name="avatar"][value="maleAdventurer"]').check({ force: true });
+    cy.contains("label", "Green").click();
+    cy.contains("label", "Diamond").click();
+    cy.contains("label", "Relaxed").click();
     cy.contains("label", "Tower").click();
     cy.contains("button", "Set out").click();
 
@@ -119,8 +121,10 @@ describe("QA Ascension journey", () => {
     cy.contains("Completed · best 7/8");
     // The chosen adventurer and crest survive the export/reset/import round trip.
     cy.visit("/#/profile");
-    cy.get('img[src*="maleAdventurer-idle"]').should("be.visible");
-    cy.contains("label", "Adventurer").find("select").should("have.value", "maleAdventurer");
+    cy.get('input[name="avatar-color"][value="green"]').should("be.checked");
+    cy.get('input[name="avatar-shape"][value="rhombus"]').should("be.checked");
+    cy.get('input[name="avatar-face"][value="h"]').should("be.checked");
+    cy.get('image[href$="art/avatar/green-rhombus.png"]').should("exist");
     cy.contains("label", "Crest").find("select").should("have.value", "crest-tower");
   });
 

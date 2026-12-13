@@ -99,7 +99,7 @@ export function Settings() {
 
         {pendingImport && (
           <Callout tone="accent" role="alertdialog" aria-labelledby="import-title" className="mt-4">
-            <h3 id="import-title" className="text-lg text-accent-ink">
+            <h3 id="import-title" className="text-lg text-ink">
               Replace current progress?
             </h3>
             <p className="mt-1 text-sm text-ink-soft">

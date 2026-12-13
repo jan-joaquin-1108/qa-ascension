@@ -1,6 +1,6 @@
 # 0004: Readable colour themes
 
-Status: accepted (2026-12-13). Replaces the vermilion-and-saffron theme from earlier on 2026-12-13.
+Status: accepted (2026-12-13; palette revised the same day after panko.dk). Replaces the vermilion-and-saffron theme from earlier on 2026-12-13.
 
 ## Context
 
@@ -16,13 +16,18 @@ Pick colours for reading first and decoration second:
   light background is read and proofread more accurately than the reverse. Dark mode is easier at
   night, so the app follows the device's setting, and Settings can override it. The choice is a
   per-device preference in `localStorage`, not part of the save file.
-- **Neutral, low-saturation reading surfaces.** Warm off-white "paper" in light mode, blue-grey in
-  dark mode. Large saturated areas (especially red) raise arousal and pull the eye away from text.
+- **Near-monochrome, after the studio site panko.dk.** Neutral greys from white to charcoal carry
+  all text and structure; one vivid orange is the only strong colour. Large saturated areas
+  (especially red) raise arousal and pull the eye away from text; a single accent makes the next
+  action obvious at a glance (it is the one thing that stands out). The values are our own, tuned
+  for contrast; only the approach is borrowed. Flat surfaces: borders, not shadows.
 - **Strong but not maximal contrast.** Body text is 12–15:1: well above WCAG AA, without pure black
   on pure white (glare) or pure white on black (halation, which is worse for people with astigmatism).
-- **One colour, one meaning.** Blue marks what can be acted on or is selected; gold is only for XP,
-  levels and achievements, so rewards stay special; green and red only for right and wrong. A
-  "learning" mastery state is calm blue, not red: learning is not failure.
+- **One colour, one meaning.** Orange fills only the main action button; orange text marks links
+  and small labels. Charcoal marks selection and progress (bright orange is too light for thin
+  lines on light grey). Pale peach is only for XP, levels and achievements, so rewards stay
+  special; green and red only for right and wrong. A "learning" mastery state is neutral, not
+  red: learning is not failure.
 - **Never colour alone.** Right and wrong answers also carry text labels ("Correct answer",
   "Your answer: incorrect"), so red-green colour blindness loses nothing.
 - **Typography for reading.** Sentence-case buttons (all caps is slower to read), no italics for
@@ -32,4 +37,4 @@ Pick colours for reading first and decoration second:
 
 - Every text role is checked at 4.5:1 or better on every surface in both themes; the Cypress
   accessibility audit runs both themes on a phone and on desktop.
-- The icon and manifest colours changed to the blue and gold of the new theme.
+- The icon and manifest colours changed to the charcoal and orange of the new theme.

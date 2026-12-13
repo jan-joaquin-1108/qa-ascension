@@ -45,13 +45,6 @@ export const CRESTS: Cosmetic[] = [
   { id: "crest-tower", name: "Tower", description: "Watchful over the realm." },
 ];
 
-export const AVATARS: { id: import("../schemas/save.ts").AvatarId; name: string }[] = [
-  { id: "femaleAdventurer", name: "Adventurer" },
-  { id: "maleAdventurer", name: "Adventurer" },
-  { id: "femalePerson", name: "Townsfolk" },
-  { id: "malePerson", name: "Townsfolk" },
-];
-
 export const UNLOCKABLE_COSMETICS: Cosmetic[] = [
   { id: "lantern-of-purpose", name: "Lantern of Purpose", description: "Lit by finishing your first quest." },
   { id: "clear-sight-circlet", name: "Circlet of Clear Sight", description: "Worn by those who answer true on the first try." },

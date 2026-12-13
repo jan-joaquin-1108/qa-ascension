@@ -2,8 +2,8 @@
 import { useId, useMemo, type Ref } from "react";
 import { scrambledOrder, shuffle, type Evaluation, type Response } from "../learning/evaluate.ts";
 import type { AssessmentItem } from "../schemas/content.ts";
-import { Avatar } from "./Emblem.tsx";
-import type { AvatarId } from "../schemas/save.ts";
+import { Avatar } from "./Avatar.tsx";
+import type { Avatar as AvatarData } from "../schemas/save.ts";
 import { Callout, RichText, Select, TextInput } from "./ui.tsx";
 
 export function emptyResponse(item: AssessmentItem, random: () => number = Math.random): Response {
@@ -38,7 +38,7 @@ function optionTone(selected: boolean, mark: "correct" | "wrong" | "missed" | nu
   if (mark === "correct") return "border-success bg-success/8";
   if (mark === "wrong") return "border-danger bg-danger/8";
   if (mark === "missed") return "border-success border-dashed";
-  return selected ? "border-accent bg-accent/8" : "border-line hover:border-ink-muted";
+  return selected ? "border-ink bg-panel" : "border-line hover:border-ink-muted";
 }
 
 function MarkLabel({ mark }: { mark: "correct" | "wrong" | "missed" | null }) {
@@ -68,7 +68,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : o.id === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-accent" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-ink" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
                 <span>
                   {o.text}
                   <MarkLabel mark={mark} />
@@ -96,7 +96,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)} ${full && !locked ? "opacity-60" : ""}`}>
                 <input
                   type="checkbox"
-                  className="mt-1 size-5 shrink-0 accent-accent"
+                  className="mt-1 size-5 shrink-0 accent-ink"
                   checked={selected}
                   disabled={locked || full}
                   onChange={() =>
@@ -123,7 +123,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : v === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={String(v)} className={`${optionBase} justify-center ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-accent" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-ink" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
                 <span className="font-semibold">
                   {v ? "True" : "False"}
                   <MarkLabel mark={mark} />
@@ -186,7 +186,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
               const mark = !locked ? null : item.correct[i] === id ? "correct" : "wrong";
               return (
                 <li key={id} className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${optionTone(false, mark)}`}>
-                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-raised font-semibold text-accent-ink">
+                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-raised font-semibold text-ink">
                     {i + 1}
                   </span>
                   <span className="flex-1">
@@ -236,7 +236,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
 }
 
 /** Explanation shown after submitting: why the answer is right, and why chosen options are wrong. */
-export function Feedback({ item, evaluation, response, sourceLabel, headingRef, avatar }: { item: AssessmentItem; evaluation: Evaluation; response: Response; sourceLabel: string; headingRef?: Ref<HTMLHeadingElement>; avatar?: AvatarId }) {
+export function Feedback({ item, evaluation, response, sourceLabel, headingRef, avatar }: { item: AssessmentItem; evaluation: Evaluation; response: Response; sourceLabel: string; headingRef?: Ref<HTMLHeadingElement>; avatar?: AvatarData }) {
   const chosenWrong =
     "distractorExplanations" in item
       ? (response.format === "single-choice" ? [response.choice] : response.format === "multiple-select" ? response.choices : [])
@@ -249,7 +249,7 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef, 
         <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-success" : "text-danger"}`}>
           {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
         </h3>
-        {avatar && <Avatar id={avatar} pose={evaluation.correct ? "cheer0" : "think"} className="-mt-3 -mb-1 h-16" />}
+        {avatar && <Avatar avatar={avatar} pose={evaluation.correct ? "cheer" : "think"} className="-my-2 h-16" />}
       </div>
       <p className="mt-2 text-ink">
         <RichText text={item.explanation} />

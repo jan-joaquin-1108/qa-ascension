@@ -1,9 +1,9 @@
 // Load/store the player, record attempts, and export/import save files.
 import { DEFAULT_TITLE } from "../game/progression.ts";
-import { DEFAULT_AVATAR, LEGACY_CRESTS, SAVE_FORMAT, SAVE_VERSION, SaveFile, type AvatarId, type Player } from "../schemas/save.ts";
+import { DEFAULT_AVATAR, LEGACY_CRESTS, SAVE_FORMAT, SAVE_VERSION, SaveFile, upgradeAvatar, type Avatar, type Player } from "../schemas/save.ts";
 import type { AscensionDb, AttemptRow, FlagRow } from "./db.ts";
 
-export function newPlayer(name: string, crest: string, avatar: AvatarId = DEFAULT_AVATAR, now = new Date()): Player {
+export function newPlayer(name: string, crest: string, avatar: Avatar = DEFAULT_AVATAR, now = new Date()): Player {
   return {
     id: "player",
     name: name.trim(),
@@ -54,7 +54,13 @@ const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<strin
     const player = data.player as Record<string, unknown> | undefined;
     if (!player || typeof player !== "object") return data;
     const crest = typeof player.crest === "string" ? (LEGACY_CRESTS[player.crest] ?? player.crest) : player.crest;
-    return { ...data, player: { ...player, crest, avatar: player.avatar ?? DEFAULT_AVATAR } };
+    return { ...data, player: { ...player, crest, avatar: player.avatar ?? "femaleAdventurer" } };
+  },
+  // 2 → 3: ready-made character id becomes a built avatar.
+  2: (data) => {
+    const player = data.player as Record<string, unknown> | undefined;
+    if (!player || typeof player !== "object") return data;
+    return { ...data, player: { ...player, avatar: upgradeAvatar(player.avatar) } };
   },
 };
 

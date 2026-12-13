@@ -6,7 +6,7 @@ export type Theme = "light" | "dark";
 
 export const THEME_KEY = "qa-ascension-theme";
 /** Page backgrounds, for the browser/OS chrome (meta theme-color). Keep in step with index.css. */
-export const THEME_COLORS: Record<Theme, string> = { light: "#f3efe7", dark: "#11151c" };
+export const THEME_COLORS: Record<Theme, string> = { light: "#f4f4f2", dark: "#161616" };
 
 export function resolveTheme(pref: ThemePreference, systemPrefersDark: boolean): Theme {
   return pref === "system" ? (systemPrefersDark ? "dark" : "light") : pref;

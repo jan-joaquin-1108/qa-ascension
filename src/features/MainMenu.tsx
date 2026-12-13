@@ -1,4 +1,4 @@
-import { Avatar } from "../components/Emblem.tsx";
+import { Avatar } from "../components/Avatar.tsx";
 import { useGame } from "../app/store.tsx";
 import { LinkButton, Panel } from "../components/ui.tsx";
 import { content, findLesson } from "../content/load.ts";
@@ -17,7 +17,7 @@ export function MainMenu() {
         <span className="absolute -left-8 top-2 animate-twinkle text-accent-ink">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
         {player ? (
-          <Avatar id={player.avatar} pose="cheer0" className="h-32" />
+          <Avatar avatar={player.avatar} pose="cheer" className="h-32" />
         ) : (
           <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
         )}
@@ -32,7 +32,7 @@ export function MainMenu() {
           {player ? (
             <>
               <p className="text-ink-soft">
-                Welcome back, <span className="font-semibold text-accent-ink">{player.name}</span>.
+                Welcome back, <span className="font-semibold text-ink">{player.name}</span>.
               </p>
               <LinkButton to={continueTo}>Continue journey</LinkButton>
               <LinkButton to="campaigns" variant="secondary">

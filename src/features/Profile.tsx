@@ -1,9 +1,9 @@
 import { useGame } from "../app/store.tsx";
 import { Badge, Field, LinkButton, PageTitle, Panel, ProgressBar, Select, Tile } from "../components/ui.tsx";
-import { Avatar, Emblem, GameIcon } from "../components/Emblem.tsx";
-import type { AvatarId } from "../schemas/save.ts";
+import { Emblem, GameIcon } from "../components/Emblem.tsx";
+import { Avatar, AvatarPicker } from "../components/Avatar.tsx";
 import { content } from "../content/load.ts";
-import { ACHIEVEMENTS, AVATARS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
+import { ACHIEVEMENTS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
 import { MASTERY_RULES, objectiveMastery } from "../learning/mastery.ts";
 import { MASTERY_LABEL } from "./mastery-ui.tsx";
 
@@ -24,25 +24,25 @@ export function Profile() {
   return (
     <>
       <PageTitle eyebrow="Adventurer" title={player.name}>
-        <span className="text-accent-ink">{player.title}</span>
+        <span className="text-ink-soft">{player.title}</span>
       </PageTitle>
 
       <Panel className="mb-5">
         <div className="flex items-center gap-4">
           <div aria-hidden="true" className="relative shrink-0 rounded-xl bg-inset px-2 pt-2">
-            <Avatar id={player.avatar} className="h-28" />
-            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-accent-ink ring-2 ring-accent">
+            <Avatar avatar={player.avatar} className="h-24" />
+            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-ink ring-2 ring-ink">
               <Emblem id={player.crest} className="size-6" />
             </span>
             {equipped && (
-              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-accent-ink ring-2 ring-accent">
+              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-ink ring-2 ring-ink">
                 <Emblem id={equipped.id} className="size-6" />
               </span>
             )}
           </div>
           <div className="flex-1">
             <p className="font-display text-2xl text-ink">Level {lv.level}</p>
-            <ProgressBar tone="reward" value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
+            <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
             <p className="mt-1 text-sm text-ink-muted">
               {player.xp} XP total · {lv.toNext} XP to level {lv.level + 1}
             </p>
@@ -53,16 +53,10 @@ export function Profile() {
 
       <Panel className="mb-5">
         <h2 className="text-xl text-ink">Appearance</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <Field label="Adventurer">
-            <Select value={player.avatar} onChange={(e) => updatePlayer({ avatar: e.target.value as AvatarId })}>
-              {AVATARS.map((a, i) => (
-                <option key={a.id} value={a.id}>
-                  {a.name} {i + 1}
-                </option>
-              ))}
-            </Select>
-          </Field>
+        <div className="mt-3">
+          <AvatarPicker value={player.avatar} onChange={(avatar) => updatePlayer({ avatar })} />
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Crest">
             <Select value={player.crest} onChange={(e) => updatePlayer({ crest: e.target.value })}>
               {CRESTS.map((c) => (

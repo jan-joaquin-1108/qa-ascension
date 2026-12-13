@@ -17,19 +17,19 @@ export function Layout({ children, back }: { children: ReactNode; back?: { to: s
             <span aria-hidden="true">←</span> {back.label}
           </a>
         ) : (
-          <a href={href("")} className="inline-flex min-h-11 items-center rounded-lg px-2 font-display text-lg text-accent-ink no-underline">
+          <a href={href("")} className="inline-flex min-h-11 items-center rounded-lg px-2 font-display text-lg text-ink no-underline">
             QA Ascension
           </a>
         )}
         {player && (
-          <a href={href("profile")} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-panel/80 py-1 pl-1 pr-3 ring-1 ring-line hover:ring-accent/60">
+          <a href={href("profile")} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-panel/80 py-1 pl-1 pr-3 ring-1 ring-line hover:ring-ink">
             <span className="sr-only">Profile: </span>
-            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-raised text-accent-ink">
+            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-raised text-ink">
               <Emblem id={player.crest} className="size-5" />
             </span>
             <span className="text-sm">
               <span className="block max-w-32 truncate font-semibold text-ink">{player.name}</span>
-              <span className="block text-xs text-accent-ink">Level {levelFromXp(player.xp).level}</span>
+              <span className="block text-xs text-ink-soft">Level {levelFromXp(player.xp).level}</span>
             </span>
           </a>
         )}

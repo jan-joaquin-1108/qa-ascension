@@ -51,7 +51,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {step === 0 && (
         <Panel className="mb-5">
-          <h2 className="text-lg text-accent-ink">Learning objectives</h2>
+          <h2 className="text-lg text-ink">Learning objectives</h2>
           <ul className="mt-2 space-y-1">
             {los.map((lo) => (
               <li key={lo.id} className="flex gap-2">
@@ -113,7 +113,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {last && lesson.glossaryTerms.length > 0 && (
         <Panel className="mt-6">
-          <h2 className="text-lg text-accent-ink">Look up in the ISTQB® Glossary</h2>
+          <h2 className="text-lg text-ink">Look up in the ISTQB® Glossary</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {lesson.glossaryTerms.map((t) => (
               <li key={t}>
@@ -121,7 +121,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                   href={`https://glossary.istqb.org/en_US/search?term=${encodeURIComponent(t)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full bg-raised px-3 text-sm text-ink ring-1 ring-line hover:ring-accent"
+                  className="inline-flex min-h-11 items-center rounded-full bg-raised px-3 text-sm text-ink ring-1 ring-line hover:ring-ink"
                 >
                   {t}
                   <span className="sr-only"> (opens the official glossary in a new tab)</span>

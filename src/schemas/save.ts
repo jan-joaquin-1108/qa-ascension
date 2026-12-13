@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { KLevel } from "./content.ts";
 
-export const SAVE_VERSION = 2; // 1 → 2: crests renamed, avatar added
+export const SAVE_VERSION = 3; // 1 → 2: crests renamed, avatar added; 2 → 3: avatar built from shape parts
 export const SAVE_FORMAT = "qa-ascension-save";
 
 const IsoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), "ISO timestamp");
@@ -22,10 +22,26 @@ export const Settings = z.object({
 });
 export type Settings = z.infer<typeof Settings>;
 
-/** Player avatars (Kenney "Toon Characters", CC0). */
-export const AvatarId = z.enum(["femaleAdventurer", "maleAdventurer", "femalePerson", "malePerson"]);
-export type AvatarId = z.infer<typeof AvatarId>;
-export const DEFAULT_AVATAR: AvatarId = "femaleAdventurer";
+/** Player avatar, built from Kenney "Shape Characters" parts (CC0): body colour and shape, and a face. */
+export const AvatarColor = z.enum(["blue", "green", "yellow", "pink", "purple", "red"]);
+export const AvatarShape = z.enum(["squircle", "circle", "square", "rhombus"]);
+export const AvatarFace = z.enum(["a", "c", "f", "d", "h", "l"]);
+export type AvatarColor = z.infer<typeof AvatarColor>;
+export type AvatarShape = z.infer<typeof AvatarShape>;
+export type AvatarFace = z.infer<typeof AvatarFace>;
+export const Avatar = z.object({ color: AvatarColor, shape: AvatarShape, face: AvatarFace });
+export type Avatar = z.infer<typeof Avatar>;
+export const DEFAULT_AVATAR: Avatar = { color: "blue", shape: "squircle", face: "a" };
+
+/** Save format 2 stored one of four ready-made characters; format 3 maps each to a built avatar. */
+export const LEGACY_AVATARS: Record<string, Avatar> = {
+  femaleAdventurer: { color: "pink", shape: "squircle", face: "c" },
+  maleAdventurer: { color: "green", shape: "square", face: "a" },
+  femalePerson: { color: "purple", shape: "circle", face: "l" },
+  malePerson: { color: "yellow", shape: "circle", face: "f" },
+};
+export const upgradeAvatar = (old: unknown): Avatar =>
+  typeof old === "string" ? (LEGACY_AVATARS[old] ?? DEFAULT_AVATAR) : Avatar.safeParse(old).success ? (old as Avatar) : DEFAULT_AVATAR;
 
 /** Crests renamed in save format 2 (hand-drawn emblems replaced by Kenney icons). */
 export const LEGACY_CRESTS: Record<string, string> = { "crest-owl": "crest-tower", "crest-key": "crest-sword", "crest-compass": "crest-bow" };
@@ -34,7 +50,7 @@ export const Player = z.object({
   id: z.literal("player"),
   name: z.string().trim().min(1).max(24),
   crest: z.string(),
-  avatar: AvatarId,
+  avatar: Avatar,
   title: z.string(),
   equippedCosmetic: z.string().nullable(),
   createdAt: IsoDate,
