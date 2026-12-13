@@ -125,7 +125,6 @@ html[data-motion="reduce"] *::after {
 :root {
   --ease-in: cubic-bezier(0.2, 1, 0.35, 1);
   --ease-out: cubic-bezier(0.8, 0, 0.2, 1);
-  --ease-roll: cubic-bezier(0.68, 0, 0.22, 1);
   --ease-spring: cubic-bezier(0.34, 1.45, 0.62, 1);
   --slow: 0.8s;
 }
@@ -152,14 +151,6 @@ html[data-motion="reduce"] *::after {
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 
-/* Button label roll: on hover the label slides up and an identical copy rolls in from below. */
-.roll { display: inline-grid; overflow: hidden; }
-.roll > * { grid-area: 1 / 1; transition: transform 0.7s var(--ease-roll); }
-.roll > :last-child { transform: translateY(110%); }
-@media (hover: hover) and (pointer: fine) {
-  :is(a, button):hover > .roll > :first-child { transform: translateY(-110%); }
-  :is(a, button):hover > .roll > :last-child { transform: none; }
-}
 
 /* The peeking avatar (see src/components/Avatar.tsx). The head waits below the bottom edge of its
    own box, pops up with a bounce when it comes into view, and its hands spring up after it.
@@ -174,6 +165,13 @@ html[data-motion="reduce"] *::after {
   transform-origin: 50% 100%;
   transform: translateX(var(--tilt-x, 0%)) rotate(var(--tilt-r, 0deg));
 }
+/* Eyes follow --look-x/--look-y (set from script); the mouth moves half as far. Blinks swap the
+   open eyes for closed ones for a moment. */
+.av-look { transform: translate(calc(var(--look-x, 0) * 7px), calc(var(--look-y, 0) * 5px)); }
+.av-look-mouth { transform: translate(calc(var(--look-x, 0) * 3px), calc(var(--look-y, 0) * 2px)); }
+.av-eyes-shut { display: none; }
+.is-blinking .av-eyes-open { display: none; }
+.is-blinking .av-eyes-shut { display: inline; }
 .peek .av-head { transform: translateY(105%); }
 .peek .av-hands { opacity: 0; transform: translateY(16%); transition: transform 0.35s var(--ease-spring), opacity 0.2s; }
 .peek.is-up .av-head { transform: none; animation: peek-pop 0.9s 0.15s both; }

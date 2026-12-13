@@ -61,7 +61,7 @@ export function NewGame() {
       {step === 1 && (
         <Panel>
           <div className="mb-6 flex justify-center rounded-lg bg-inset py-4">
-            <Avatar avatar={avatar} peek="loop" className="h-36 sm:h-44" />
+            <Avatar avatar={avatar} peek="loop" className="h-40 sm:h-48" />
           </div>
           <AvatarPicker value={avatar} onChange={setAvatar} />
         </Panel>

@@ -152,7 +152,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
   return (
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
-        {player && <Avatar avatar={player.avatar} pose="cheer" peek="peek" className="mx-auto h-36" />}
+        {player && <Avatar avatar={player.avatar} pose="cheer" peek="peek" className="mx-auto h-40" />}
         <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-ink">
           Quest complete!
         </h1>

@@ -16,22 +16,10 @@ const VARIANTS: Record<Variant, string> = {
 const BASE =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 font-display text-lg font-bold transition-colors duration-300 disabled:cursor-not-allowed";
 
-/** The label twice: on hover the first rolls up and the copy (hidden from screen readers) rolls in. */
-function Roll({ children }: { children: ReactNode }) {
-  return (
-    <span className="roll">
-      <span className="inline-flex items-center gap-2">{children}</span>
-      <span className="inline-flex items-center gap-2" aria-hidden="true">
-        {children}
-      </span>
-    </span>
-  );
-}
-
 export function Button({ variant = "primary", className = "", children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return (
     <button type="button" className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
-      <Roll>{children}</Roll>
+      {children}
     </button>
   );
 }
@@ -39,7 +27,7 @@ export function Button({ variant = "primary", className = "", children, ...rest 
 export function LinkButton({ to, variant = "primary", className = "", children }: { to: string; variant?: Variant; className?: string; children: ReactNode }) {
   return (
     <a href={href(to)} className={`${BASE} ${VARIANTS[variant]} no-underline ${className}`}>
-      <Roll>{children}</Roll>
+      {children}
     </a>
   );
 }

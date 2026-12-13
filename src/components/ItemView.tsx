@@ -249,7 +249,7 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef, 
         <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-success" : "text-danger"}`}>
           {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
         </h3>
-        {avatar && <Avatar avatar={avatar} pose={evaluation.correct ? "cheer" : "think"} peek="peek" className="-my-2 h-20" />}
+        {avatar && <Avatar avatar={avatar} pose={evaluation.correct ? "cheer" : "think"} peek="peek" className="-mb-1 -mt-4 h-24" />}
       </div>
       <p className="mt-2 text-ink">
         <RichText text={item.explanation} />

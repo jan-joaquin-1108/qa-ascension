@@ -1,4 +1,4 @@
-// The player's character: a body shape with a face and floating hands, layered from Kenney
+// The player's character: a body shape with a face (eyes, brows, mouth) and floating hands, layered from Kenney
 // "Shape Characters" parts (CC0, www.kenney.nl) imported by scripts/import-kenney-art.mjs.
 import { useEffect, useRef } from "react";
 import { motionReduced } from "../app/motion.ts";
@@ -9,19 +9,87 @@ export const COLOR_NAMES: Record<AvatarColor, string> = { blue: "Blue", green: "
 export const SHAPE_NAMES: Record<AvatarShape, string> = { squircle: "Rounded square", circle: "Circle", square: "Square", rhombus: "Diamond" };
 export const FACE_NAMES: Record<AvatarFace, string> = { a: "Smiling", c: "Cheerful", f: "Determined", d: "Sly", h: "Relaxed", l: "Blissful" };
 
-/** idle: hands at rest. cheer: hands up, blissful face. think: puzzled face, a hand pointing up at it. */
+/** idle: hands at rest. cheer: hands up, happy eyes. think: worried brows, a hand pointing up. */
 export type Pose = "idle" | "cheer" | "think";
 
 const art = (file: string) => `${import.meta.env.BASE_URL}art/avatar/${file}.png`;
 
+// Faces are built from separate Kenney parts, so the eyes can look around, blink and react.
+type Eye = "open" | "closed-up" | "half-top" | "half-top-wing";
+type Face = { eye: Eye; mouth: "happy" | "sad" | "smirk"; brow?: { part: "a" | "b"; tilt: number; lift?: number } };
+const FACES: Record<AvatarFace, Face> = {
+  a: { eye: "open", mouth: "happy" },
+  c: { eye: "half-top-wing", mouth: "happy" },
+  f: { eye: "open", mouth: "smirk", brow: { part: "b", tilt: 14 } },
+  d: { eye: "half-top", mouth: "smirk", brow: { part: "a", tilt: -6 } },
+  h: { eye: "half-top", mouth: "happy" },
+  l: { eye: "closed-up", mouth: "happy", brow: { part: "a", tilt: 0, lift: -4 } },
+};
+// Reactions replace the chosen face for a moment.
+const POSE_FACE: Partial<Record<Pose, Face>> = {
+  cheer: { eye: "closed-up", mouth: "happy", brow: { part: "a", tilt: 0, lift: -6 } },
+  think: { eye: "open", mouth: "sad", brow: { part: "b", tilt: -14 } },
+};
+const BLINKS: Eye[] = ["open", "half-top", "half-top-wing"];
+
+// Part sizes in the pack (px), drawn at 0.8 scale.
+const PART: Record<string, [number, number]> = {
+  "eye-open": [40, 40], "eye-closed-up": [46, 22], "eye-closed-down": [46, 22], "eye-half-top": [40, 20], "eye-half-top-wing": [50, 20],
+  "eyebrow-a": [40, 10], "eyebrow-b": [40, 14], "mouth-happy": [40, 14], "mouth-sad": [40, 14], "mouth-smirk": [28, 14],
+};
+const S = 0.8;
+const EYE_DX = 27;
+const EYE_Y = 104;
+
+/** One face part centred on (cx, cy), optionally mirrored and rotated about its centre. */
+function Part({ name, cx, cy, mirror = false, rotate = 0, className }: { name: string; cx: number; cy: number; mirror?: boolean; rotate?: number; className?: string }) {
+  const [w, h] = PART[name]!.map((n) => n * S) as [number, number];
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(${rotate}) scale(${mirror ? -1 : 1} 1)`} className={className}>
+      <image href={art(name)} x={-w / 2} y={-h / 2} width={w} height={h} />
+    </g>
+  );
+}
+
+function FaceParts({ face }: { face: Face }) {
+  const eyes = (eye: string, className?: string) => (
+    <g className={className}>
+      <Part name={`eye-${eye}`} cx={140 - EYE_DX} cy={EYE_Y} mirror />
+      <Part name={`eye-${eye}`} cx={140 + EYE_DX} cy={EYE_Y} />
+    </g>
+  );
+  const { brow } = face;
+  return (
+    <>
+      {/* Eyes and brows move together when the avatar looks around; each part wobbles a little. */}
+      <g className="av-look">
+        <g data-wobble="">
+          {eyes(face.eye, BLINKS.includes(face.eye) ? "av-eyes-open" : undefined)}
+          {BLINKS.includes(face.eye) && eyes("closed-down", "av-eyes-shut")}
+        </g>
+        {brow && (
+          <g data-wobble="">
+            <Part name={`eyebrow-${brow.part}`} cx={140 - EYE_DX} cy={EYE_Y - 24 + (brow.lift ?? 0)} rotate={brow.tilt} />
+            <Part name={`eyebrow-${brow.part}`} cx={140 + EYE_DX} cy={EYE_Y - 24 + (brow.lift ?? 0)} rotate={-brow.tilt} mirror />
+          </g>
+        )}
+      </g>
+      <g className="av-look-mouth">
+        <g data-wobble="">
+          <Part name={`mouth-${face.mouth}`} cx={140} cy={132} />
+        </g>
+      </g>
+    </>
+  );
+}
+
 // Layout in a 280 × 200 box: the 160 px body sits at (60, 36); hands float either side.
-const FACE_SIZE: Record<string, [number, number]> = { a: [100, 58], c: [118, 60], d: [106, 66], f: [110, 66], h: [110, 72], i: [118, 84], l: [106, 74] };
 const HAND_SIZE = { open: [68, 76], peace: [56, 80], point: [68, 72] } as const;
 type Hand = keyof typeof HAND_SIZE;
-const POSES: Record<Pose, { face?: string; left: [Hand, number, number]; right: [Hand, number, number] }> = {
+const POSES: Record<Pose, { left: [Hand, number, number]; right: [Hand, number, number] }> = {
   idle: { left: ["open", 0, 122], right: ["open", 212, 122] },
-  cheer: { face: "l", left: ["peace", 4, 8], right: ["peace", 220, 8] },
-  think: { face: "i", left: ["point", 14, 120], right: ["open", 212, 126] },
+  cheer: { left: ["peace", 4, 8], right: ["peace", 220, 8] },
+  think: { left: ["point", 14, 120], right: ["open", 212, 126] },
 };
 
 function HandImage({ color, hand, x, y, mirror }: { color: AvatarColor; hand: Hand; x: number; y: number; mirror?: boolean }) {
@@ -38,8 +106,9 @@ export type Peek = "still" | "peek" | "loop";
 
 const UP_MS = 4200;
 const DOWN_MS = 1400;
-const STEP_MS = 80; // tilt updates in small steps, for a hand-animated feel
-const LOOKS: [number, number][] = [[0, 0], [-0.8, 0], [0.6, 0], [-0.3, 0], [0.9, 0], [0, 0]];
+const STEP_MS = 80; // updates in small steps, for a hand-animated feel
+// Where the avatar glances on touch screens, which have no pointer to follow: [x, y], -1 … 1.
+const LOOKS: [number, number][] = [[0, -0.4], [-0.8, -0.1], [0.6, -0.8], [-0.3, 0.4], [0.9, -0.2], [0, -0.4]];
 
 function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
   useEffect(() => {
@@ -52,10 +121,25 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
     }
     let duckTimer = 0;
     let lookTimer = 0;
+    let blinkTimer = 0;
     let frame = 0;
     let target = 0; // -1 (left) … 1 (right)
+    let targetY = 0; // -1 (up) … 1 (down)
     let current = 0;
+    let currentY = 0;
+    let shake = 0; // grows with pointer speed; makes the face parts wobble
     let lastStep = -1e9;
+    const wobblers = [...el.querySelectorAll<SVGGElement>("[data-wobble]")];
+    const blink = () => {
+      blinkTimer = window.setTimeout(() => {
+        if (el.classList.contains("is-up")) {
+          el.classList.add("is-blinking");
+          window.setTimeout(() => el.classList.remove("is-blinking"), 140);
+        }
+        blink();
+      }, 2500 + Math.random() * 3500);
+    };
+    blink();
     const duck = (down: boolean) => {
       el.classList.toggle("is-ducked", down);
       duckTimer = window.setTimeout(() => duck(!down), down ? DOWN_MS : UP_MS);
@@ -63,12 +147,18 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
     const tick = (t: number) => {
       frame = 0;
       current += (target - current) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      shake *= 0.9;
       if (t - lastStep >= STEP_MS) {
         lastStep = t;
         el.style.setProperty("--tilt-x", `${(current * 3).toFixed(1)}%`);
         el.style.setProperty("--tilt-r", `${(current * 8).toFixed(1)}deg`);
+        el.style.setProperty("--look-x", current.toFixed(2));
+        el.style.setProperty("--look-y", currentY.toFixed(2));
+        const j = () => ((Math.random() - 0.5) * 2.4 * shake).toFixed(1);
+        for (const w of wobblers) w.setAttribute("transform", `translate(${j()} ${j()})`);
       }
-      if (Math.abs(target - current) > 0.01) frame = requestAnimationFrame(tick);
+      if (Math.abs(target - current) + Math.abs(targetY - currentY) + shake > 0.01) frame = requestAnimationFrame(tick);
     };
     const nudge = () => {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -85,9 +175,15 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
     );
     io.observe(el);
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let lastX = 0;
+    let lastY = 0;
     const onPointer = (e: PointerEvent) => {
       const box = el.getBoundingClientRect();
       target = Math.max(-1, Math.min(1, (e.clientX - (box.left + box.width / 2)) / (window.innerWidth * 0.35)));
+      targetY = Math.max(-1, Math.min(1, (e.clientY - (box.top + box.height / 2)) / (window.innerHeight * 0.5)));
+      shake = Math.min(1, shake + Math.hypot(e.clientX - lastX, e.clientY - lastY) / 400);
+      lastX = e.clientX;
+      lastY = e.clientY;
       nudge();
     };
     let look = 0;
@@ -95,13 +191,15 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
     else
       lookTimer = window.setInterval(() => {
         if (!el.classList.contains("is-up")) return;
-        target = LOOKS[look++ % LOOKS.length]![0];
+        [target, targetY] = LOOKS[look++ % LOOKS.length]!;
+        shake = 0.6;
         nudge();
       }, 1600);
     return () => {
       io.disconnect();
       clearTimeout(duckTimer);
       clearInterval(lookTimer);
+      clearTimeout(blinkTimer);
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onPointer);
     };
@@ -114,13 +212,14 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
   const animated = hands && peek !== "still";
   usePeek(ref, animated ? peek : "still");
   const p = POSES[pose];
-  const face = (hands && p.face) || avatar.face;
-  const [fw, fh] = FACE_SIZE[face]!;
+  const face = (hands && POSE_FACE[pose]) || FACES[avatar.face];
   return (
     <svg
       ref={ref}
-      viewBox={hands ? "0 0 280 200" : "60 36 160 160"}
-      className={`w-auto shrink-0 select-none ${hands ? "aspect-[7/5]" : "aspect-square"} ${animated ? "peek" : ""} ${className}`}
+      // The full figure gets room on the sides and top for leaning toward the pointer; the bottom
+      // edge stays tight, because the head hides below it before it peeks.
+      viewBox={hands ? "-40 -24 360 224" : "60 36 160 160"}
+      className={`w-auto shrink-0 select-none ${hands ? "aspect-[45/28]" : "aspect-square"} ${animated ? "peek" : ""} ${className}`}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
@@ -128,7 +227,7 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
       <g className="av-tilt">
         <g className="av-head">
           <image href={art(`${avatar.color}-${avatar.shape}`)} x={60} y={36} width={160} height={160} />
-          <image href={art(`face-${face}`)} x={140 - fw / 2} y={110 - fh / 2} width={fw} height={fh} />
+          <FaceParts face={face} />
         </g>
         {hands && (
           <g className="av-hands">

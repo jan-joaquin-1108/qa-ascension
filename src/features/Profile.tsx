@@ -164,7 +164,7 @@ export function Profile({ section }: { section?: ProfileSection }) {
   return (
     <>
       <div className="mb-8 flex flex-col items-center text-center sm:mb-10">
-        <Avatar avatar={player.avatar} peek="loop" className="h-40 sm:h-48" />
+        <Avatar avatar={player.avatar} peek="loop" className="h-44 sm:h-52" />
         <h1 className="mt-4 text-4xl leading-[1.1] text-ink sm:text-6xl">{player.name}</h1>
         <p className="mt-3 flex items-center gap-3 text-lg text-ink-soft sm:text-xl">
           <span className="grid size-10 place-items-center rounded-full bg-panel text-ink">

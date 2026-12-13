@@ -53,7 +53,8 @@ writeFileSync(
 // Bodies, faces and hands are layered at runtime by the Avatar component.
 const COLORS = ["blue", "green", "yellow", "pink", "purple", "red"];
 const SHAPES = ["squircle", "circle", "square", "rhombus"];
-const FACES = ["a", "c", "f", "d", "h", "l", "i"]; // i: the puzzled face used after a wrong answer
+// Faces are built from separate parts so the eyes can look, blink and react.
+const FACE_PARTS = ["eye_open", "eye_closed_up", "eye_closed_down", "eye_half_top", "eye_half_top_wing", "eyebrow_a", "eyebrow_b", "mouth_happy", "mouth_sad", "mouth_smirk"];
 const HANDS = ["open", "peace", "point"];
 const shapeDir = path.join(root, "2D assets/Shape Characters/PNG/Double");
 const outDir = path.join(repo, "public/art/avatar");
@@ -66,6 +67,6 @@ for (const c of COLORS) {
   // The pack names yellow hands "hand_yellow_*" and the others "<colour>_hand_*".
   for (const h of HANDS) copy(c === "yellow" ? `hand_yellow_${h}.png` : `${c}_hand_${h}.png`, `${c}-hand-${h}.png`);
 }
-for (const f of FACES) copy(`face_${f}.png`, `face-${f}.png`);
+for (const f of FACE_PARTS) copy(`facial_part_${f}.png`, `${f.replace(/_/g, "-")}.png`);
 
 console.log(`imported ${ICONS.length} icons and ${n} avatar parts`);
