@@ -150,7 +150,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
         <Companion
           key={`companion-${item.id}-${state.position}-${evaluation ? evaluation.correct : "asking"}`}
           avatar={game.player.avatar}
-          pose={evaluation ? (evaluation.correct ? "thumbs" : "think") : "idle"}
+          pose={evaluation ? (evaluation.correct ? "thumbs" : "think") : "ready"}
         />
       )}
       <Panel
@@ -261,7 +261,12 @@ function QuestComplete({
   return (
     <div className="space-y-5">
       <div>
-        {player && <Companion avatar={player.avatar} pose="victory" />}
+        {player && (
+          <Companion
+            avatar={player.avatar}
+            pose={result.levelAfter > result.levelBefore || result.achievements.length > 0 ? "victory" : "cheer"}
+          />
+        )}
         <Panel className="animate-rise text-center">
           <h1 ref={headingRef} tabIndex={-1} className="text-3xl text-ink">
             Quest complete!

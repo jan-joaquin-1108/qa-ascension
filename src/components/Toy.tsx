@@ -89,7 +89,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
     const px = (n: number) => `${n.toFixed(2)}px`;
     f.setProperty("--hand-l-x", px(handL.x));
     f.setProperty("--hand-l-y", px(handL.y));
-    const tilt = `${clamp(-face.x * 0.5, 18).toFixed(2)}deg`;
+    const tilt = `${clamp(-face.x * 0.8, 5).toFixed(2)}deg`;
     f.setProperty("--hand-l-r", tilt);
     f.setProperty("--hand-r-x", px(handR.x));
     f.setProperty("--hand-r-y", px(handR.y));
@@ -124,26 +124,15 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
         const fade = Math.exp(-8 * dt);
         s.dragV = { x: s.dragV.x * fade, y: s.dragV.y * fade };
       }
-      // Moving sideways, it turns side-on (like the Kenney sample art): the face slides to the
-      // leading edge, and both hands swing round to the back, the far one passing behind the body,
-      // staggered one above the other. Up and down, the hands trail and the face looks ahead.
-      // Each part follows on its own spring, so it swings back to facing you when it stops.
+      // It always faces you. Moving, the hands lag a little behind (flung up-left, they sit slightly
+      // down-right) and the face leans a little toward where it is going. Kept subtle; each part
+      // follows on its own spring, so it settles back when the body stops.
       const v = s.mode === "drag" ? s.dragV : { x: s.body.vx, y: s.body.vy };
-      // How far it turns, 0 (facing you) … 1 (side-on): starts at a slow drag, fully side-on from a
-      // moderate one, so the far hand doesn't stop halfway behind the body. Eased, not linear.
-      const k = Math.min(1, Math.max(0, (Math.abs(v.x) - 80) / 270));
-      const a = k * k * (3 - 2 * k);
-      const turn = Math.sign(v.x) * a; // -1 facing left … 1 facing right
-      const hy = clamp(-v.y * 0.03, 48);
-      // Hands start 212 units apart: the far hand crosses all of that and comes out behind the near
-      // one, higher up, so both show, stacked at the back (as in the Kenney sample).
-      const near = { x: 22 * a, y: 24 * a };
-      const far = { x: 222 * a, y: -46 * a };
-      const left = turn > 0 ? { x: -near.x, y: hy + near.y } : { x: far.x, y: hy + far.y };
-      const right = turn > 0 ? { x: -far.x, y: hy + far.y } : { x: near.x, y: hy + near.y };
-      follow(s.handL, left.x, left.y, 150, 12, dt);
-      follow(s.handR, right.x, right.y, 120, 11, dt);
-      follow(s.face, turn * 34, clamp(v.y / 900, 1) * 12, 180, 15, dt);
+      const hx = clamp(-v.x * 0.012, 12);
+      const hy = clamp(-v.y * 0.012, 12);
+      follow(s.handL, hx, hy, 150, 12, dt);
+      follow(s.handR, hx * 0.85, hy * 0.85, 120, 11, dt);
+      follow(s.face, clamp(v.x * 0.006, 6), clamp(v.y * 0.006, 5), 180, 15, dt);
       if (reduced) [s.handL, s.handR, s.face].forEach((t) => Object.assign(t, trail()));
       if (reduced && s.mode !== "squeeze") s.body = { ...s.body, sx: 1, sy: 1, rot: 0, vsx: 0, vsy: 0, vrot: 0 };
       const now = performance.now();

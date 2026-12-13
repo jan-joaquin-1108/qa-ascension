@@ -62,7 +62,7 @@ describe("squish toy", () => {
     pointer("pointerup", 0, 0);
   });
 
-  it("dragged right, it turns side-on: face to the right edge, both hands round the back (left); it turns back after", () => {
+  it("dragged right, it keeps facing you: hands lag slightly left, face leans slightly right; both settle after", () => {
     cy.get("main svg.peek").then(($el) => {
       const r = $el[0]!.getBoundingClientRect();
       const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
@@ -75,9 +75,9 @@ describe("squish toy", () => {
     });
     cy.get(".toy-figure").should(($f) => {
       const v = (n: string) => parseFloat(getComputedStyle($f[0]!).getPropertyValue(n));
-      expect(v("--hand-l-x"), "left hand stays at the back").to.be.lessThan(0);
-      expect(v("--hand-r-x"), "right hand swings round to the back, behind the body").to.be.lessThan(-60);
-      expect(v("--face-x"), "face slides to the leading edge").to.be.greaterThan(10);
+      expect(v("--hand-l-x"), "left hand lags left").to.be.within(-12, -2);
+      expect(v("--hand-r-x"), "right hand lags left").to.be.within(-12, -2);
+      expect(v("--face-x"), "face leans right, a little").to.be.within(1, 6);
     });
     // Hold still: everything swings back into place.
     cy.wait(1500);
@@ -89,7 +89,7 @@ describe("squish toy", () => {
     pointer("pointerup", 0, 0);
   });
 
-  it("flung up-left, it faces left: both hands round the back (right), the near one trailing down; open hands", () => {
+  it("flung up-left, it keeps facing you: hands lag slightly down-right, face leans slightly up-left; open hands", () => {
     cy.get("main svg.peek").then(($el) => {
       const r = $el[0]!.getBoundingClientRect();
       const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
@@ -102,11 +102,12 @@ describe("squish toy", () => {
     });
     cy.get(".toy-figure").should(($f) => {
       const v = (n: string) => parseFloat(getComputedStyle($f[0]!).getPropertyValue(n));
-      expect(v("--hand-l-x"), "far (left) hand swings round to the right, behind the body").to.be.greaterThan(60);
-      expect(v("--hand-r-x"), "near (right) hand stays at the back").to.be.greaterThan(5);
-      expect(v("--hand-r-y"), "near hand trails down").to.be.greaterThan(5);
+      for (const hand of ["l", "r"]) {
+        expect(v(`--hand-${hand}-x`), `${hand} hand lags right`).to.be.within(2, 12);
+        expect(v(`--hand-${hand}-y`), `${hand} hand lags down`).to.be.within(2, 12);
+      }
     });
-    cy.get(".toy-figure").should(($f) => expect(parseFloat(getComputedStyle($f[0]!).getPropertyValue("--face-x")), "faces left").to.be.lessThan(-10));
+    cy.get(".toy-figure").should(($f) => expect(parseFloat(getComputedStyle($f[0]!).getPropertyValue("--face-x")), "face leans left, a little").to.be.within(-6, -1));
     cy.get("[data-toy] image[href*='-hand-open']").should("have.length", 2);
   });
 

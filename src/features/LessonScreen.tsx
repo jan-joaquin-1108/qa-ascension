@@ -129,7 +129,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         </span>
       </div>
 
-      {player && <Companion key={`companion-${unit.id}`} avatar={player.avatar} />}
+      {player && <Companion key={`companion-${unit.id}`} avatar={player.avatar} pose="read" />}
       <Panel as="article" className="animate-rise" key={unit.id}>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge tone={kind.tone}>{kind.label}</Badge>
