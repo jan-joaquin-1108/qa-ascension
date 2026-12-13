@@ -17,9 +17,9 @@ export function MainMenu() {
         <span className="absolute -left-8 top-2 animate-twinkle text-reward-ink">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
         {player ? (
-          <Avatar avatar={player.avatar} pose="wave" peek="loop" className="h-40" />
+          <Avatar avatar={player.avatar} pose="hello" peek="loop" className="h-40" />
         ) : (
-          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
+          <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="size-28 rounded-full drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
         )}
       </div>
       <h1 className="animate-rise text-4xl text-ink sm:text-5xl">QA Ascension</h1>

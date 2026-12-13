@@ -143,7 +143,16 @@ export function checkAvatarOnce(label: string) {
   });
 }
 
+/** Every picture on the screen loaded (a missing file shows as a broken or empty image). */
+export function checkImagesLoaded(label: string) {
+  cy.window({ log: false }).should((win) => {
+    const broken = [...win.document.querySelectorAll("img")].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute("src"));
+    expect(broken, `${label}: images that did not load`).to.deep.equal([]);
+  });
+}
+
 export function auditPage(label: string) {
+  checkImagesLoaded(label);
   checkAvatarOnce(label);
   checkA11y(label);
   checkNoHorizontalOverflow(label);
