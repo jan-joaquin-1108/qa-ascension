@@ -1,8 +1,6 @@
 // Minimal hash router: works on static hosting (GitHub Pages) with no server rewrites,
 // and keeps the browser back button working.
 import { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
-import { motionReduced } from "./motion.ts";
 
 export type Route =
   | { name: "menu" }
@@ -50,14 +48,12 @@ export function navigate(path: string) {
 export function useRoute(): Route {
   const [route, setRoute] = useState(() => parseHash(window.location.hash));
   useEffect(() => {
+    // No View Transitions cross-fade: on iPhone Safari it held a snapshot of the new screen while
+    // that screen's own rise-in ran underneath, so screens started late and then jumped. Each
+    // screen's own entrance (animate-rise) is the transition.
     const onChange = () => {
-      const show = () => {
-        setRoute(parseHash(window.location.hash));
-        window.scrollTo(0, 0);
-      };
-      // Cross-fade between screens where the browser supports View Transitions.
-      if (document.startViewTransition && !motionReduced()) document.startViewTransition(() => flushSync(show));
-      else show();
+      setRoute(parseHash(window.location.hash));
+      window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);

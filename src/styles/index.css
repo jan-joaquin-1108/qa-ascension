@@ -164,11 +164,6 @@ html[data-motion="reduce"] *::after {
 .animate-glow { animation: glow-pulse 2.4s ease-in-out 2; }
 .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
 
-/* Screen changes cross-fade, the new screen rising slightly (View Transitions, where supported). */
-::view-transition-old(root) { animation: 0.25s var(--ease-out) both vt-out; }
-::view-transition-new(root) { animation: 0.6s var(--ease-in) both vt-in; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 
 
 /* The peeking avatar (see src/components/Avatar.tsx). The head waits below the bottom edge of its
