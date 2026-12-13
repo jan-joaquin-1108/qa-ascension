@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 jan-joaquin-1108
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+Exception: ISTQB-derived material
+
+The MIT License above does not cover ISTQB-derived material, which remains
+subject to ISTQB's own terms. This includes certification and syllabus names,
+chapter and section titles, learning objectives and their K-levels, exam
+specifications, and passages paraphrased from or quoted out of ISTQB
+documents, wherever they appear (mainly under content/ and references/).
+
+ISTQB® documents are copyright International Software Testing Qualifications
+Board (ISTQB®). Extracts are used for non-commercial purposes with
+acknowledgement of the source, as ISTQB's syllabus copyright notices permit.
+The ISTQB documents themselves are not distributed with this project. This
+project is not affiliated with or endorsed by ISTQB®.

@@ -4,6 +4,8 @@ A fantasy-themed learning game for the ISTQB® software-testing syllabi. It's a 
 
 The app is client-side and offline-capable (PWA). Progress stays in your browser, with no accounts and no backend.
 
+**Play it:** https://jan-joaquin-1108.github.io/qa-ascension/ (on iPhone: Safari, then Share, then Add to Home Screen)
+
 > Not affiliated with or endorsed by ISTQB®. Progress in this game is not a certification and does not guarantee an exam result.
 
 ## Status
@@ -46,7 +48,9 @@ npm run dev                  # http://localhost:5173
 | `npm run content:coverage` | Regenerate coverage matrices after editing content |
 | `npm run references:restore` / `:verify` / `:check-updates` | Manage the pinned ISTQB documents ([details](references/istqb/README.md)) |
 
-For GitHub Pages, build with `BASE_PATH=/qa-ascension/ npm run build`. Nothing deploys automatically.
+Every push to `main` runs all checks in GitHub Actions (`.github/workflows/deploy.yml`) and publishes to GitHub Pages only if they all pass. To build for a sub-path yourself: `BASE_PATH=/qa-ascension/ npm run build`.
+
+Your progress is tied to the site's address. If the app ever moves, export your save first and import it on the new site.
 
 ## Quality checks
 
@@ -81,3 +85,7 @@ On iPhone, open the site in Safari, tap Share, then Add to Home Screen. The app 
 ## Reference documents and copyright
 
 Content is built from official ISTQB documents pinned in [`references/istqb/manifest.json`](references/istqb/manifest.json). The PDFs are © ISTQB and are not committed; `npm run references:restore` downloads them from istqb.org and checks each one's SHA-256. Lessons and questions are original and cite the syllabus sections they draw on. Official sample exam questions are never reused.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). ISTQB-derived material is excluded and stays under ISTQB's terms, as the licence file explains. This covers syllabus names, section titles, learning objectives and paraphrased syllabus content, mainly under `content/`.

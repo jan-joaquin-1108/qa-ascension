@@ -1,6 +1,7 @@
 {
   "name": "qa-ascension",
   "version": "0.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "A gamified, offline-first ISTQB study app.",
