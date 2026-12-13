@@ -9,6 +9,7 @@ import { AvatarPresence } from "./AvatarPresence.tsx";
 import { Emblem } from "./Emblem.tsx";
 import { GlossaryProvider, WordsButton } from "./Glossary.tsx";
 import { ToyProvider } from "./Toy.tsx";
+import { AppName } from "./ui.tsx";
 
 /** Scrolls the top bar away with the page on the way down; slides it back in, pinned to the top,
  *  on the way up (see src/app/header-scroll.ts). Styles are set directly: no re-render per scroll. */
@@ -93,9 +94,9 @@ export function Layout({
           ) : (
             <a
               href={href("")}
-              className="inline-flex min-h-11 items-center rounded-lg px-2 font-display text-lg text-ink no-underline"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 font-display text-lg font-bold text-ink no-underline"
             >
-              QA Ascension
+              <AppName />
             </a>
           )}
           <div className="flex shrink-0 items-center gap-2">

@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/favicon-48.png", "icons/apple-touch-icon.png"],
       manifest: {
-        name: "QA Ascension",
-        short_name: "QA Ascension",
+        name: "PAGSUBOK",
+        short_name: "PAGSUBOK",
         description: "A fantasy learning quest through the ISTQB syllabi.",
         theme_color: "#f4f4f2",
         background_color: "#f4f4f2",

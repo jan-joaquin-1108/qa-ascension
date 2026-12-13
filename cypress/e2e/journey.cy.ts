@@ -6,7 +6,7 @@ import { createPlayer, resetStorage } from "../support/helpers";
 
 const LESSON = "ctfl-1.1-what-is-testing";
 
-describe("QA Ascension journey", () => {
+describe("Pagsubok journey", () => {
   // Runs first: Cypress does not clear IndexedDB between tests.
   it("guards gameplay routes until a profile exists", () => {
     cy.visit(`/#/challenge/${LESSON}`);
@@ -86,7 +86,7 @@ describe("QA Ascension journey", () => {
     cy.contains("Begin your journey");
 
     cy.visit("/#/settings");
-    cy.readFile(`cypress/downloads/qa-ascension-ada-${new Date().toISOString().slice(0, 10)}.json`).then((save) => {
+    cy.readFile(`cypress/downloads/pagsubok-ada-${new Date().toISOString().slice(0, 10)}.json`).then((save) => {
       cy.get("input[type=file]").selectFile({ contents: Cypress.Buffer.from(JSON.stringify(save)), fileName: "save.json" }, { force: true });
     });
     cy.contains("Replace current progress?");

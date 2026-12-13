@@ -1,6 +1,6 @@
 # Architecture overview
 
-QA Ascension is a static, client-side PWA. It has no backend, no accounts and no runtime AI calls. Everything a player does is stored in IndexedDB in their own browser.
+Pagsubok is a static, client-side PWA. It has no backend, no accounts and no runtime AI calls. Everything a player does is stored in IndexedDB in their own browser.
 
 ```text
 content/*.json ──(build: validate)──► bundled content ─► Learning engine ─┐

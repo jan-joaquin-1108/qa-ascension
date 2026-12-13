@@ -1,6 +1,6 @@
 # ISTQB reference documents
 
-These are the official ISTQB documents that QA Ascension's educational content is built from. `manifest.json` pins every document by URL, version and SHA-256. The PDFs themselves are not committed (see [Copyright](#copyright)), so after cloning, restore them:
+These are the official ISTQB documents that Pagsubok's educational content is built from. `manifest.json` pins every document by URL, version and SHA-256. The PDFs themselves are not committed (see [Copyright](#copyright)), so after cloning, restore them:
 
 ```sh
 npm run references:restore

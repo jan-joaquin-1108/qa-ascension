@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { navigate } from "../app/router.ts";
 import { useGame } from "../app/store.tsx";
-import { Button, Callout, Field, FileButton, PageTitle, Panel, Select, TextInput } from "../components/ui.tsx";
+import { AppName, Button, Callout, Field, FileButton, PageTitle, Panel, Select, TextInput } from "../components/ui.tsx";
 import { parseSave, saveFileName } from "../persistence/save.ts";
 import type { SaveFile } from "../schemas/save.ts";
 import { setSoundOn, soundOn } from "../app/sound.ts";
@@ -154,7 +154,7 @@ export function Settings() {
                 </li>
               ))}
             </ul>
-            <Button variant="secondary" className="mt-3" onClick={() => download(`qa-ascension-content-reports-${new Date().toISOString().slice(0, 10)}.json`, flags)}>
+            <Button variant="secondary" className="mt-3" onClick={() => download(`pagsubok-content-reports-${new Date().toISOString().slice(0, 10)}.json`, flags)}>
               Export reports
             </Button>
           </>
@@ -192,7 +192,7 @@ export function Settings() {
       <Panel>
         <h2 className="text-xl text-ink">About</h2>
         <p className="mt-2 text-sm text-ink-soft">
-          QA Ascension is a personal study aid built on the official ISTQB® syllabi. It is not affiliated with or endorsed by ISTQB®.
+          <AppName /> is a personal study aid built on the official ISTQB® syllabi. It is not affiliated with or endorsed by ISTQB®.
           Lessons and questions are original and cite the syllabus sections they are based on. Progress in this game is not a
           certification, and passing its challenges does not guarantee passing an ISTQB® exam.
         </p>

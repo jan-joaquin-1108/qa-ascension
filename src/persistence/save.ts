@@ -45,7 +45,7 @@ export async function exportSave(db: AscensionDb, now = new Date()): Promise<Sav
 }
 
 export const saveFileName = (save: SaveFile) =>
-  `qa-ascension-${save.player.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${save.exportedAt.slice(0, 10)}.json`;
+  `pagsubok-${save.player.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${save.exportedAt.slice(0, 10)}.json`;
 
 /** Upgrades a save from version n to n + 1. Keep every step: old exports must stay importable. */
 const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<string, unknown>> = {
@@ -74,7 +74,7 @@ export function parseSave(text: string): ParseResult {
     return { ok: false, error: "This file is not valid JSON." };
   }
   if (typeof data !== "object" || data === null || (data as { format?: unknown }).format !== SAVE_FORMAT)
-    return { ok: false, error: "This is not a QA Ascension save file." };
+    return { ok: false, error: "This is not a Pagsubok save file." };
   let obj = data as Record<string, unknown>;
   let version = Number(obj.saveVersion);
   if (!Number.isInteger(version) || version < 1) return { ok: false, error: "The save file has no valid version." };

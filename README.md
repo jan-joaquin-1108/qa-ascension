@@ -1,4 +1,7 @@
-# QA Ascension
+# PAGSUBOK
+
+*Pagsubok* is Tagalog for "test, trial". Written in capitals on screen. (The repository, web
+address and stored-data ids keep the earlier working name, `qa-ascension`.)
 
 A fantasy-themed learning game for the ISTQB® software-testing syllabi. It's a personal study aid: learn a topic in a few minutes, answer challenges with real explanations, earn experience and cosmetic rewards, and track mastery of each official learning objective.
 

@@ -8,7 +8,7 @@ describe("installable PWA", () => {
     cy.get('link[rel="manifest"]').invoke("attr", "href").then((href) => {
       cy.request(href as string).then(({ body }) => {
         const m = typeof body === "string" ? JSON.parse(body) : body;
-        expect(m).to.include({ name: "QA Ascension", short_name: "QA Ascension", display: "standalone" });
+        expect(m).to.include({ name: "PAGSUBOK", short_name: "PAGSUBOK", display: "standalone" });
         expect(m.start_url).to.be.a("string");
         const sizes = m.icons.map((i: { sizes: string }) => i.sizes);
         expect(sizes).to.include.members(["192x192", "512x512"]);

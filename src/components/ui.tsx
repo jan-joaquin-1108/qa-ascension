@@ -235,6 +235,12 @@ export function FileButton({ accept, onFile, children }: { accept: string; onFil
 /** A panel that slides in over a blurred veil: from the bottom on phones, from the right on wider
  *  screens. A native modal <dialog>, so focus stays inside and Escape closes it. Clicking the veil
  *  closes it too. The slide-out finishes before the dialog closes. */
+/** The app's name, PAGSUBOK (Tagalog: "test, trial"). Capitals and tracking come from CSS, so
+ *  screen readers say the word instead of spelling out letters. */
+export function AppName({ className = "" }: { className?: string }) {
+  return <span className={`uppercase tracking-[0.12em] ${className}`}>Pagsubok</span>;
+}
+
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(open);
@@ -293,8 +299,11 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
           <h2 id={titleId} className="text-2xl text-ink">
             {title}
           </h2>
-          <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full bg-raised text-xl text-ink transition-colors duration-300 hover:bg-ink hover:text-panel" aria-label="Close">
-            ×
+          <button type="button" onClick={onClose} className="-mr-3 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition-colors duration-300 hover:text-ink" aria-label="Close">
+            {/* Drawn, not the × character: fonts sit that glyph off centre. */}
+            <svg viewBox="0 0 16 16" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
           </button>
         </div>
         {shown && children}

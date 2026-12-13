@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publisher": "ISTQB (International Software Testing Qualifications Board)",
-  "description": "Pinned official ISTQB reference documents for QA Ascension. PDFs are not committed; restore them with `npm run references:restore`.",
+  "description": "Pinned official ISTQB reference documents for Pagsubok. PDFs are not committed; restore them with `npm run references:restore`.",
   "certifications": [
     {
       "id": "ctfl",

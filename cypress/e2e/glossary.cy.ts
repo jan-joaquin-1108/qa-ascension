@@ -55,7 +55,7 @@ describe("glossary", () => {
         expect(inside.map((x) => x.text.toLowerCase()), "the sheet's own term").not.to.include(title.toLowerCase());
       });
     });
-    cy.get("dialog.drawer.is-open").contains("button", "×").click();
+    cy.get("dialog.drawer.is-open").find('button[aria-label="Close"]').click();
     cy.get("dialog.drawer[open]").should("not.exist");
   });
 
@@ -92,7 +92,7 @@ describe("glossary", () => {
     cy.get("input[type=search]").type("root");
     cy.get("main li button").should("have.length", 2).first().should("have.text", "Root cause").click();
     cy.get("dialog.drawer.is-open h2").should("have.text", "Root cause");
-    cy.get("dialog.drawer.is-open").contains("button", "×").click();
+    cy.get("dialog.drawer.is-open").find('button[aria-label="Close"]').click();
     cy.get("input[type=search]").clear().type("zzz");
     cy.contains("No words match");
   });
@@ -115,7 +115,7 @@ describe("slide-in panels", () => {
     // Tab still reaches the close button first.
     cy.focused().then(($d) => {
       const first = $d[0]!.querySelector("button")!;
-      expect(first.textContent).to.contain("×");
+      expect(first.getAttribute("aria-label")).to.equal("Close");
     });
   });
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the Kenney (CC0) art QA Ascension uses out of a local "Kenney Game Assets All-in-1" folder.
+// Copies the Kenney (CC0) art Pagsubok uses out of a local "Kenney Game Assets All-in-1" folder.
 //   node scripts/import-kenney-art.mjs "/path/to/Kenney Game Assets All-in-1 3.9.0"
 // Icons become path data in src/components/kenney-icons.ts (recoloured with CSS);
 // avatar parts are copied to public/art/avatar/, sounds converted to public/sound/ (needs ffmpeg).

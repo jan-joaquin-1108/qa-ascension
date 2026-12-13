@@ -138,8 +138,10 @@ function Area({ storageKey, heading, children }: { storageKey: string; heading: 
           className="flex w-full items-start justify-between gap-4 rounded-lg text-left font-sans font-normal tracking-normal"
         >
           <span>{heading}</span>
-          <span aria-hidden="true" className={`mt-1 grid size-11 shrink-0 place-items-center rounded-full bg-raised text-xl text-ink transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
-            ▾
+          <span aria-hidden="true" className={`-mr-3 grid size-11 shrink-0 place-items-center text-ink-soft transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
+            <svg viewBox="0 0 16 16" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 6l5 5 5-5" />
+            </svg>
           </span>
         </button>
       </h2>

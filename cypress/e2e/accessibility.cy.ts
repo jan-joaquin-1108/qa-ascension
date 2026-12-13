@@ -114,7 +114,7 @@ for (const [viewport, theme] of RUNS) {
       cy.get("main li button").first().click();
       cy.get("dialog.drawer.is-open").contains("In simple terms");
       auditPage(`${viewport} ${theme} glossary term sheet`);
-      cy.get("dialog.drawer.is-open").contains("button", "×").click();
+      cy.get("dialog.drawer.is-open").find('button[aria-label="Close"]').click();
       cy.get("dialog.drawer[open]").should("not.exist");
       cy.visit("/#/");
       cy.contains("Continue journey");

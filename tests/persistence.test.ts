@@ -36,7 +36,7 @@ describe("save files", () => {
 
   it("rejects non-JSON, foreign files, newer versions and damaged data", () => {
     expect(parseSave("not json")).toEqual({ ok: false, error: "This file is not valid JSON." });
-    expect(parseSave('{"hello":1}')).toMatchObject({ ok: false, error: expect.stringMatching(/not a QA Ascension save/) });
+    expect(parseSave('{"hello":1}')).toMatchObject({ ok: false, error: expect.stringMatching(/not a Pagsubok save/) });
     expect(parseSave('{"format":"qa-ascension-save","saveVersion":99}')).toMatchObject({ ok: false, error: expect.stringMatching(/newer app version/) });
     expect(parseSave('{"format":"qa-ascension-save","saveVersion":1,"player":{}}')).toMatchObject({ ok: false, error: expect.stringMatching(/damaged/) });
   });

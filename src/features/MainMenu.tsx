@@ -1,6 +1,6 @@
 import { Avatar } from "../components/Avatar.tsx";
 import { useGame } from "../app/store.tsx";
-import { LinkButton, Panel, Sparkle } from "../components/ui.tsx";
+import { AppName, LinkButton, Panel, Sparkle } from "../components/ui.tsx";
 import { content, findLesson } from "../content/load.ts";
 
 export function MainMenu() {
@@ -22,7 +22,10 @@ export function MainMenu() {
           <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="size-28 rounded-full drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
         )}
       </div>
-      <h1 className="animate-rise text-4xl text-ink sm:text-5xl">QA Ascension</h1>
+      {/* Wide tracking adds space after the last letter too; the negative margin re-centres it. */}
+      <h1 className="animate-rise text-4xl text-ink sm:text-5xl">
+        <AppName className="-mr-[0.12em]" />
+      </h1>
       <p className="mt-3 max-w-md animate-rise text-ink-soft [animation-delay:80ms]">
         A quest through the ISTQB® syllabi. Learn a little, play a little, come back whenever you like.
       </p>
@@ -60,7 +63,7 @@ export function MainMenu() {
         </p>
       )}
       <p className="mt-10 max-w-md text-xs leading-relaxed text-ink-muted">
-        Progress is saved in this browser on this device only. QA Ascension is a personal study aid. It is not affiliated
+        Progress is saved in this browser on this device only. <AppName /> is a personal study aid. It is not affiliated
         with or endorsed by ISTQB®, and progress here is not a certification.
       </p>
     </div>

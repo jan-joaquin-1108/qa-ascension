@@ -1,6 +1,12 @@
 # AGENTS.md
 
-Instructions for AI agents and contributors working on QA Ascension. Read this first.
+Instructions for AI agents and contributors working on PAGSUBOK (Tagalog for "test, trial"). Read this first.
+
+The name is shown in capitals through the `AppName` component in `src/components/ui.tsx` (CSS
+capitals and tracking, so screen readers say the word); write it as "PAGSUBOK" only where CSS
+can't reach (page title, web app manifest). Ids keep the earlier name `qa-ascension`: the
+repository and web address, the IndexedDB database, localStorage and sessionStorage keys, the
+save-file format and the manifest `id`. Never rename those; it would orphan players' progress.
 
 ## What this is
 

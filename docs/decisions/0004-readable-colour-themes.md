@@ -4,7 +4,7 @@ Status: accepted (2026-12-13; palette revised the same day after panko.dk). Repl
 
 ## Context
 
-QA Ascension is mostly reading: lessons, scenarios, questions and explanations. The first theme put
+Pagsubok is mostly reading: lessons, scenarios, questions and explanations. The first theme put
 light text on saturated red panels with gold for titles, buttons and rewards. It looked bold, but after
 playing it the owner found it tiring to read, and gold meant too many things at once.
 
