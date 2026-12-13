@@ -7,6 +7,7 @@ import { levelFromXp } from "../game/progression.ts";
 import { Avatar } from "./Avatar.tsx";
 import { AvatarPresence } from "./AvatarPresence.tsx";
 import { Emblem } from "./Emblem.tsx";
+import { GlossaryProvider, WordsButton } from "./Glossary.tsx";
 import { ToyProvider } from "./Toy.tsx";
 
 /** Scrolls the top bar away with the page on the way down; slides it back in, pinned to the top,
@@ -65,6 +66,7 @@ export function Layout({
   return (
     <AvatarPresence.Provider value={report}>
     <ToyProvider avatar={player?.avatar ?? null}>
+    <GlossaryProvider>
       <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <a
           href="#main"
@@ -84,9 +86,9 @@ export function Layout({
             <a
               href={href(back.to)}
               data-sound="back"
-              className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-ink"
+              className="inline-flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-ink"
             >
-              <span aria-hidden="true">←</span> {back.label}
+              <span aria-hidden="true">←</span> <span className="truncate">{back.label}</span>
             </a>
           ) : (
             <a
@@ -96,6 +98,8 @@ export function Layout({
               QA Ascension
             </a>
           )}
+          <div className="flex shrink-0 items-center gap-2">
+          <WordsButton />
           {player && (
             <a
               href={href("profile")}
@@ -129,12 +133,14 @@ export function Layout({
               </span>
             </a>
           )}
+          </div>
         </nav>
         </header>
         <main id="main" className="flex-1">
           {children}
         </main>
       </div>
+    </GlossaryProvider>
     </ToyProvider>
     </AvatarPresence.Provider>
   );

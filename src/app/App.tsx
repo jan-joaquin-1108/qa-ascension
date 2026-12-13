@@ -10,6 +10,7 @@ import { MainMenu } from "../features/MainMenu.tsx";
 import { NewGame } from "../features/NewGame.tsx";
 import { Profile } from "../features/Profile.tsx";
 import { Settings } from "../features/Settings.tsx";
+import { GlossaryScreen } from "../features/GlossaryScreen.tsx";
 import { useRoute, type Route } from "./router.ts";
 import { useGame } from "./store.tsx";
 
@@ -73,6 +74,8 @@ export function App() {
       return <Layout back={route.section ? { to: "profile", label: "Profile" } : { to: "", label: "Menu" }}><Profile key={route.section ?? "hub"} section={route.section} /></Layout>;
     case "settings":
       return <Layout back={{ to: "", label: "Menu" }}><Settings /></Layout>;
+    case "glossary":
+      return <Layout back={{ to: "", label: "Menu" }}><GlossaryScreen /></Layout>;
     case "not-found":
       return (
         <Layout back={{ to: "", label: "Menu" }}>

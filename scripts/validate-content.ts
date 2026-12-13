@@ -42,6 +42,7 @@ for (const syllabusDir of readdirSync(CONTENT, { withFileTypes: true }).filter((
       syllabus: readJson(syllabusFile),
       lessons: Object.fromEntries(jsonFiles(path.join(dir, "lessons")).map((f) => [path.relative(ROOT, f), readJson(f)])),
       itemFiles: Object.fromEntries(jsonFiles(path.join(dir, "questions")).map((f) => [path.relative(ROOT, f), readJson(f)])),
+      glossary: existsSync(path.join(dir, "glossary.json")) ? readJson(path.join(dir, "glossary.json")) : undefined,
     };
     const result = validatePackage(raw, refs);
     console.log(`\n${rel}: ${Object.keys(raw.lessons).length} lesson file(s), ${Object.keys(raw.itemFiles).length} question file(s)`);

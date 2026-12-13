@@ -11,6 +11,7 @@ export type Route =
   | { name: "lesson"; lessonId: string }
   | { name: "challenge"; lessonId: string }
   | { name: "settings" }
+  | { name: "glossary" }
   | { name: "not-found" };
 
 export function parseHash(hash: string): Route {
@@ -28,6 +29,8 @@ export function parseHash(hash: string): Route {
       return { name: "campaigns" };
     case "settings":
       return { name: "settings" };
+    case "glossary":
+      return { name: "glossary" };
     case "campaign":
       return arg ? { name: "campaign", syllabus: arg } : { name: "not-found" };
     case "lesson":

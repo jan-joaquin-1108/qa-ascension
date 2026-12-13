@@ -208,6 +208,10 @@ export function Profile({ section }: { section?: ProfileSection }) {
           <span className="block font-display text-2xl text-ink">Appearance</span>
           <span className="mt-1 block text-ink-soft">Your adventurer, crest, title and item</span>
         </Tile>
+        <Tile to="glossary" className="p-5">
+          <span className="block font-display text-2xl text-ink">Glossary</span>
+          <span className="mt-1 block text-ink-soft">Every term explained in plain words</span>
+        </Tile>
       </nav>
     </>
   );

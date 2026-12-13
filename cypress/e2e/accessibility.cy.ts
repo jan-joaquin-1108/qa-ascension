@@ -73,7 +73,10 @@ for (const [viewport, theme] of RUNS) {
       auditPage(`${viewport} ${theme} campaigns`);
       cy.visit("/#/campaign/ctfl");
       cy.contains("h1", "Realm of Foundations");
-      auditPage(`${viewport} ${theme} campaign map`);
+      auditPage(`${viewport} ${theme} campaign map (areas closed)`);
+      cy.contains("h2 button", "Area 1").click().should("have.attr", "aria-expanded", "true");
+      cy.contains("The Lantern of Purpose").should("be.visible");
+      auditPage(`${viewport} ${theme} campaign map (area 1 open)`);
       cy.visit(`/#/lesson/${LESSON}`);
       cy.contains("Learning objectives");
       auditPage(`${viewport} ${theme} lesson intro`);
@@ -105,6 +108,14 @@ for (const [viewport, theme] of RUNS) {
       cy.visit("/#/settings");
       cy.contains("Your save");
       auditPage(`${viewport} ${theme} settings`);
+      cy.visit("/#/glossary");
+      cy.contains("h1", "Glossary");
+      auditPage(`${viewport} ${theme} glossary`);
+      cy.get("main li button").first().click();
+      cy.get("dialog.drawer.is-open").contains("In simple terms");
+      auditPage(`${viewport} ${theme} glossary term sheet`);
+      cy.get("dialog.drawer.is-open").contains("button", "×").click();
+      cy.get("dialog.drawer[open]").should("not.exist");
       cy.visit("/#/");
       cy.contains("Continue journey");
       auditPage(`${viewport} ${theme} menu (returning player)`);

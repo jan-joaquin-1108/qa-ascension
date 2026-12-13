@@ -45,6 +45,9 @@ export function MainMenu() {
           ) : (
             <LinkButton to="new">Begin your journey</LinkButton>
           )}
+          <LinkButton to="glossary" variant="secondary">
+            Glossary
+          </LinkButton>
           <LinkButton to="settings" variant="ghost">
             Settings & saves
           </LinkButton>

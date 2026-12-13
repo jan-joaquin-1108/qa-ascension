@@ -199,9 +199,39 @@ export const ItemFile = z.object({
   items: z.array(AssessmentItem).min(1),
 });
 
+// ---- Glossary -------------------------------------------------------------------------------
+// One glossary.json per package: every term a lesson lists in glossaryTerms, explained in plain
+// words. Each part is short plain text (**bold** allowed). The meaning, purpose, when/where,
+// how and why paraphrase the cited syllabus sections; the example is invented (an original example).
+
+const Plain = z.string().min(1).max(400);
+
+export const GlossaryTerm = z.object({
+  id: Id,
+  term: z.string().min(1), // as the syllabus writes it, lower case unless a proper noun
+  aliases: z.array(z.string().min(1)).default([]), // other ways the app writes it, e.g. "QA"
+  simple: Plain, // what it is, in one or two plain sentences
+  example: Plain, // an invented, concrete scene
+  purpose: Plain, // what it is for
+  whenWhere: Plain, // when and where it comes up in testing work
+  how: Plain, // how it is done or used
+  why: Plain, // why it exists: the problem it solves
+  sourceRefs: z.array(SourceRef).min(1),
+  verification: Verification,
+});
+export type GlossaryTerm = z.infer<typeof GlossaryTerm>;
+
+export const GlossaryFile = z.object({
+  schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+  syllabus: Id,
+  syllabusVersion: z.string(),
+  terms: z.array(GlossaryTerm).min(1),
+});
+
 /** A loaded, cross-checked syllabus content package. */
 export interface ContentPackage {
   syllabus: Syllabus;
   lessons: Lesson[];
   items: AssessmentItem[];
+  glossary: GlossaryTerm[];
 }

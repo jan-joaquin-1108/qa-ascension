@@ -18,6 +18,13 @@ How lessons and questions are written, checked and corrected. The schema is `src
   - `supplementary`: practical knowledge beyond the syllabus. Never test it.
 - Use the syllabus's terms exactly (glossary terms go in `glossaryTerms`). Fantasy flavor belongs in names and scenarios, never in definitions.
 
+## Glossary
+
+- Every term a lesson lists in `glossaryTerms` needs an entry in the package's `glossary.json`; validation fails otherwise.
+- Each entry has six short plain-language parts: `simple` (what it is), `example`, `purpose`, `whenWhere`, `how`, `why`. Write them from the cited syllabus sections, in your own words. The `example` is the only invented part: an everyday software scene, labelled "made up" in the app.
+- Don't define a term the syllabus doesn't. Where its support is thin, write only what it supports and say so in `verification.notes`.
+- `aliases` are other ways the syllabus or app writes the term (`QA`). The app matches plurals and hyphens itself.
+
 ## Questions
 
 - The K-level must not exceed the objective's. K2 and higher objectives need items that ask for understanding (distinguish, classify, explain, apply to a scenario), not just recall.

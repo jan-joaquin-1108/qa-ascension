@@ -11,6 +11,7 @@ const loadRaw = (): RawPackage => ({
   syllabus: read(path.join(DIR, "syllabus.json")),
   lessons: Object.fromEntries(readdirSync(path.join(DIR, "lessons")).map((f) => [f, read(path.join(DIR, "lessons", f))])),
   itemFiles: Object.fromEntries(readdirSync(path.join(DIR, "questions")).map((f) => [f, read(path.join(DIR, "questions", f))])),
+  glossary: read(path.join(DIR, "glossary.json")),
 });
 const manifest = read(path.resolve(__dirname, "../references/istqb/manifest.json")) as { documents: { key: string; sha256: string }[] };
 const refs: ReferenceIndex = {
@@ -113,5 +114,33 @@ describe("quest order", () => {
     const ch1 = m.objectives.filter((o) => o.id.startsWith("FL-1."));
     expect(ch1).toHaveLength(14);
     for (const o of ch1) expect(["complete", "unverified"], `${o.id} is ${o.status}`).toContain(o.status);
+  });
+});
+
+describe("glossary checks", () => {
+  type Raw = { lessons: Record<string, Json>; glossary: { terms: Json[] } };
+  const raw = () => structuredClone(loadRaw()) as unknown as Raw;
+
+  it("needs an entry for every term a lesson lists", () => {
+    const r = raw();
+    const name = Object.values(r.lessons)[0]!.glossaryTerms[0] as string;
+    r.glossary.terms = r.glossary.terms.filter((t) => t.term !== name);
+    expect(validatePackage(r as never, refs).errors).toContain(
+      `lesson ${Object.values(r.lessons)[0]!.id}: glossary term "${name}" has no entry in glossary.json`,
+    );
+  });
+
+  it("rejects two terms answering to the same name", () => {
+    const r = raw();
+    const [a, b] = r.glossary.terms;
+    b!.aliases = [...b!.aliases, a!.term.toUpperCase()];
+    expect(validatePackage(r as never, refs).errors).toContain(`glossary: "${a!.term.toUpperCase()}" is used by both ${a!.id} and ${b!.id}`);
+  });
+
+  it("gives every term a source and six plain parts", () => {
+    for (const t of raw().glossary.terms) {
+      expect(t.sourceRefs.length, t.id).toBeGreaterThan(0);
+      for (const k of ["simple", "example", "purpose", "whenWhere", "how", "why"]) expect(t[k], `${t.id}.${k}`).toBeTruthy();
+    }
   });
 });

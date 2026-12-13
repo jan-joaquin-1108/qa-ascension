@@ -59,6 +59,7 @@ describe("offline play", () => {
     cy.contains("h1", "Choose a campaign");
     cy.contains("Offline Ada");
     cy.window().then((win) => (win.location.hash = "#/campaign/ctfl"));
+    cy.contains("h2 button", "Area 1").click();
     cy.contains("The Lantern of Purpose").click();
     cy.contains("Learning objectives");
     cy.contains("a", "Skip to the challenge").click();

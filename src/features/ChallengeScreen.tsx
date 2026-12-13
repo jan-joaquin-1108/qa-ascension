@@ -133,6 +133,8 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
   const answered = Object.keys(state.firstTry).length;
   return (
     <>
+      {/* No glossary while a question waits for its answer: it could give the answer away. */}
+      {!evaluation && <span hidden data-glossary="off" />}
       <PageTitle
         eyebrow={`Challenge · ${lesson.questName}`}
         title={lesson.title}

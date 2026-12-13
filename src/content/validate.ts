@@ -2,19 +2,25 @@
 // These checks prove structure and traceability, never educational accuracy.
 import {
   AssessmentItem,
+  GlossaryFile,
   ItemFile,
   KLevel,
   Lesson,
   Syllabus,
   type ContentPackage,
   type ContentStatus,
+  type GlossaryTerm,
 } from "../schemas/content.ts";
 
 export interface RawPackage {
   syllabus: unknown;
   lessons: Record<string, unknown>; // file path -> JSON
   itemFiles: Record<string, unknown>; // file path -> JSON
+  glossary?: unknown; // glossary.json, if the package has one
 }
+
+/** How a term or alias is compared: case and spacing ignored. */
+export const termKey = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 
 /** Facts from references/istqb/manifest.json; optional so the app can validate without it. */
 export interface ReferenceIndex {
@@ -141,7 +147,32 @@ export function validatePackage(raw: RawPackage, refs?: ReferenceIndex): Validat
     }
   }
 
-  const pkg = errors.length ? null : { syllabus, lessons, items };
+  // Glossary: every term a lesson lists is explained, once, with a source.
+  let glossary: GlossaryTerm[] = [];
+  if (raw.glossary !== undefined) {
+    const g = GlossaryFile.safeParse(raw.glossary);
+    if (!g.success) errors.push(`glossary.json: ${issuePath(g.error.issues)}`);
+    else {
+      glossary = g.data.terms;
+      if (g.data.syllabus !== syllabus.id || g.data.syllabusVersion !== syllabus.version)
+        errors.push(`glossary.json: belongs to ${g.data.syllabus} ${g.data.syllabusVersion}, not ${syllabus.id} ${syllabus.version}`);
+    }
+  }
+  dupes(glossary.map((t) => t.id), "glossary term", errors);
+  const termByKey = new Map<string, GlossaryTerm>();
+  for (const t of glossary) {
+    checkRefs(`glossary term ${t.id}`, t.sourceRefs);
+    for (const name of [t.term, ...t.aliases]) {
+      const other = termByKey.get(termKey(name));
+      if (other) errors.push(`glossary: "${name}" is used by both ${other.id} and ${t.id}`);
+      termByKey.set(termKey(name), t);
+    }
+  }
+  for (const lesson of lessons)
+    for (const name of lesson.glossaryTerms)
+      if (!termByKey.has(termKey(name))) errors.push(`lesson ${lesson.id}: glossary term "${name}" has no entry in glossary.json`);
+
+  const pkg = errors.length ? null : { syllabus, lessons, items, glossary };
   return { errors, warnings, pkg };
 }
 

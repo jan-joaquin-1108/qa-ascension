@@ -1,0 +1,1710 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "ctfl",
+  "syllabusVersion": "4.0.1",
+  "terms": [
+    {
+      "id": "testing",
+      "term": "testing",
+      "aliases": [
+        "software testing"
+      ],
+      "simple": "A set of activities to discover defects and evaluate the quality of software work products. It is more than running the software: it also covers planning, reviewing and analysis.",
+      "example": "Before a shop app's new checkout goes live, a tester reviews the payment requirements, then runs the checkout with real-looking orders and reports two problems.",
+      "purpose": "To find defects, assess quality and reduce the risk of software failing in operation, so stakeholders can make informed decisions such as whether to release.",
+      "whenWhere": "Throughout the software development lifecycle, not only at the end. Testing must be aligned with the lifecycle and is planned, managed, monitored and controlled like other work.",
+      "how": "It can be **dynamic** (executing the software) or **static** (reviews and static analysis, with no execution). Testers use test techniques and tools, but it is largely an intellectual activity.",
+      "why": "Software that does not work correctly can cost money, time or reputation, and in extreme cases cause injury or death. Testing lowers the chance of that happening.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1, 1.1.1, 1.2, 1.2.1."
+      }
+    },
+    {
+      "id": "test-object",
+      "term": "test object",
+      "aliases": [],
+      "simple": "The work product being tested. It may be code, a whole system, or another work product such as a requirements document.",
+      "example": "A team is testing the password reset screen of a banking app. That screen, in the build under test, is the test object.",
+      "purpose": "It names exactly what is under test, so everyone knows what the test results, defects and test objectives refer to.",
+      "whenWhere": "In every test activity. The test object is one of the attributes that distinguish test levels, and defect reports identify it along with the test environment.",
+      "how": "Testers state the test object, evaluate it during test analysis for defects and testability, and record it in each defect report so the problem can be found again.",
+      "why": "Without a clear test object, results can be pinned to the wrong version or part of the system, and coverage or quality claims become unclear.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1, 1.4.1, 2.2.1, 5.5."
+      }
+    },
+    {
+      "id": "test-objective",
+      "term": "test objective",
+      "aliases": [],
+      "simple": "A reason for testing: what the testing is meant to achieve. Typical ones include finding defects, building confidence in quality and informing stakeholders' decisions.",
+      "example": "For a booking form, the test objectives might be: check that it meets the written requirements, and give the product owner enough information to decide on release.",
+      "purpose": "To give testing a clear aim. The test plan documents the means and schedule for achieving the test objectives, and progress is judged against them.",
+      "whenWhere": "Defined first in test planning. They vary with context, such as the work product, the test level, risks, the lifecycle model and business factors like time to market.",
+      "how": "Teams choose objectives from the typical list (for example ensuring required coverage or verifying legal compliance), write them in the test plan, then monitor and report how far they were met.",
+      "why": "Without agreed objectives there is no basis for choosing an approach or for deciding whether testing achieved what was needed.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1.1, 1.4.1, 2.1.2, 5.1.1."
+      }
+    },
+    {
+      "id": "verification",
+      "term": "verification",
+      "aliases": [],
+      "simple": "Checking whether the system meets its **specified requirements**. It asks: did we build what the specification says?",
+      "example": "The spec for a shop app says orders over 50 dollars get free delivery. A tester places a 60 dollar order and checks that the delivery charge is zero.",
+      "purpose": "To show whether specified requirements have been fulfilled. This is one of the typical test objectives.",
+      "whenWhere": "Throughout testing, both static and dynamic. Static testing can be applied for verification as well as validation.",
+      "how": "Testers compare the test object against its specification, for example by reviewing documents or by running tests whose expected results come from the requirements.",
+      "why": "Verification alone is not enough. The absence-of-defects fallacy warns that a system meeting every specified requirement can still fail its users, so validation is also needed.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "3.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1, 1.1.1, 1.3, 3.1."
+      }
+    },
+    {
+      "id": "validation",
+      "term": "validation",
+      "aliases": [],
+      "simple": "Checking whether the system meets **users' and other stakeholders' needs** in its operational environment. It asks: did we build the right thing?",
+      "example": "A food delivery app meets every written requirement, but in trials real users cannot find the reorder button. Validation exposes that the app does not meet their needs.",
+      "purpose": "To confirm the test object is complete and works as stakeholders expect, not only as the specification says.",
+      "whenWhere": "Alongside verification throughout testing. Acceptance testing focuses on validation, and static testing can also be used for it.",
+      "how": "Testers judge the system against real user and stakeholder needs in its operational environment, ideally with the intended users, as in acceptance testing.",
+      "why": "A system can be thoroughly tested against its requirements and still not fulfil users' needs or business goals. Validation guards against that absence-of-defects fallacy.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "3.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1, 1.1.1, 1.3, 2.2.1, 3.1."
+      }
+    },
+    {
+      "id": "debugging",
+      "term": "debugging",
+      "aliases": [],
+      "simple": "The activity of finding, analysing and removing the causes of failures (the defects). It is separate from testing.",
+      "example": "A tester reports that a banking app shows the wrong balance after a transfer. A developer reproduces it, finds a rounding defect in the code, and fixes it.",
+      "purpose": "To remove defects that testing has revealed, so the test object's quality improves.",
+      "whenWhere": "After testing finds a problem. With dynamic testing it follows a failure; with static testing it follows a defect found directly, such as in a review.",
+      "how": "After a failure: reproduce the failure, diagnose (find the defect), then fix it. After static testing, simply remove the defect: no reproduction or diagnosis is needed.",
+      "why": "Testing only shows that problems exist. Debugging is the non-testing activity that actually removes them, which is how testing indirectly raises quality.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1.2, 1.2.1."
+      }
+    },
+    {
+      "id": "defect",
+      "term": "defect",
+      "aliases": [
+        "fault",
+        "bug"
+      ],
+      "simple": "A flaw in a work product, usually produced by a human error. Defects can sit in code, in documents such as requirements or test scripts, or in supporting items like a build file.",
+      "example": "A developer types the wrong discount percentage into a shop app's code. The wrong value in the code is the defect, even before any customer sees a wrong price.",
+      "purpose": "Finding defects is a major test objective. Defect reports give those who fix them enough information to resolve the issue and help track the quality of the work product.",
+      "whenWhere": "Anywhere in the lifecycle. Static testing finds defects directly; dynamic testing finds them through the failures they cause. Early undetected defects often cause more defects later.",
+      "how": "Defects are logged and handled through defect management: log, analyse and classify, decide a response such as fixing, then close the report.",
+      "why": "If a defect in code is executed, the system may do what it should not or fail to do what it should. Some defects always cause failures, some only sometimes, some never.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "3.1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3, 1.1.2, 3.1.3, 5.5."
+      }
+    },
+    {
+      "id": "failure",
+      "term": "failure",
+      "aliases": [],
+      "simple": "An event where the system fails to do what it should, or does something it should not. It is the visible result, usually of a defect being executed.",
+      "example": "A customer taps Pay in a ticket booking app and is charged twice. The double charge is the failure that users actually see.",
+      "purpose": "Failures reveal that defects exist. Dynamic testing aims to cause failures so their defects can be found and analysed.",
+      "whenWhere": "During dynamic testing or in operation. Static testing cannot cause failures, because it does not execute the software.",
+      "how": "Testers describe the failure in a defect report with steps to reproduce it and expected versus actual results. Debugging then reproduces it and diagnoses the defect.",
+      "why": "Failures in operation can cost money, time and reputation. Besides defects, they can also come from environmental conditions, such as radiation causing defects in firmware.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "3.1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3, 1.1.2, 3.1.3, 5.5."
+      }
+    },
+    {
+      "id": "confirmation-testing",
+      "term": "confirmation testing",
+      "aliases": [],
+      "simple": "Testing that checks whether an original defect has been successfully fixed.",
+      "example": "A shop app rejected valid postcodes. After the fix, the tester reruns the failed postcode test and adds a new one for the changed code. Both pass.",
+      "purpose": "To confirm that a fix actually resolved the problem.",
+      "whenWhere": "After debugging fixes a defect, at any test level where defects are fixed. Preferably it is done by the same person who ran the original test.",
+      "how": "Rerun all tests that failed due to the defect, and add tests for any changes made in the fix. If time or money is short, just repeat the steps that reproduced the failure.",
+      "why": "A fix can be incomplete or wrong. Without checking, a defect report may be closed while the failure still happens.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1.2, 2.2.3."
+      }
+    },
+    {
+      "id": "regression-testing",
+      "term": "regression testing",
+      "aliases": [],
+      "simple": "Testing that confirms a change, including a fix, has not caused adverse consequences elsewhere.",
+      "example": "A banking app's login page is updated. The team reruns tests for transfers, statements and the payee list to make sure those still work.",
+      "purpose": "To catch unwanted side effects of a change, in the same component, other components of the system, or even connected systems and the environment.",
+      "whenWhere": "After any change, such as a new feature or a defect fix, on every test level where changes are made. In CI and DevOps, automated regression tests are good practice.",
+      "how": "First do an impact analysis to see which parts could be affected. Then run the regression test suite. Because suites are rerun and grow each release, they are strong candidates for automation.",
+      "why": "A change that works on its own can still break something that used to work. Without regression testing, those breaks reach users.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1.2, 1.3, 2.2.3, 5.2.4."
+      }
+    },
+    {
+      "id": "quality-control",
+      "term": "quality control",
+      "aliases": [],
+      "simple": "A product-oriented, corrective way of achieving appropriate quality. Testing is a major form of quality control; others include formal methods, simulation and prototyping.",
+      "example": "Before releasing a new booking app version, the team tests it and finds that cancelling a booking fails. The product is checked and corrected: that is quality control.",
+      "purpose": "To help achieve the agreed test objectives within the set scope, time, quality and budget constraints.",
+      "whenWhere": "On the product, throughout development. Good practice is that every development activity has a matching test activity, so all development work is subject to quality control.",
+      "how": "Mainly through testing the product. The syllabus also lists formal methods (model checking and proof of correctness), simulation and prototyping. Test results are used to fix defects.",
+      "why": "It checks the actual product, whereas quality assurance improves processes. Without it, defects in the product itself may go unnoticed.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2, 1.2.2, 2.1.2. The syllabus describes quality control only by contrast with QA and through testing; it gives no standalone definition."
+      }
+    },
+    {
+      "id": "quality-assurance",
+      "term": "quality assurance",
+      "aliases": [
+        "QA"
+      ],
+      "simple": "A process-oriented, preventive approach that focuses on putting good processes in place and improving them. It is not the same as testing.",
+      "example": "After several releases of a shop app ship with late-found defects, the team changes its process so every user story is reviewed before coding starts.",
+      "purpose": "To prevent problems by improving processes, on the basis that a good process followed correctly will produce a good product.",
+      "whenWhere": "It applies to both the development process and the test process, and is the responsibility of everyone on a project.",
+      "how": "QA uses test results as feedback on how well the development and test processes are performing, then implements and improves those processes.",
+      "why": "People often use QA and testing as if they meant the same thing. Keeping them apart shows that fixing a product's defects does not on its own improve the process that produced them.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.2."
+      }
+    },
+    {
+      "id": "error",
+      "term": "error",
+      "aliases": [
+        "mistake"
+      ],
+      "simple": "A human mistake that produces a defect. In this chain, errors lead to defects, which may in turn lead to failures.",
+      "example": "Rushing to meet a deadline, a developer misreads the spec and codes a 3-day refund window instead of 30 days in a shop app. The misreading is the error.",
+      "purpose": "The term separates the human action (the error) from its result in the work product (the defect) and from what users see (the failure).",
+      "whenWhere": "Anywhere people produce work products: requirements, designs, code, test scripts and more. Error guessing anticipates errors developers tend to make.",
+      "how": "Testers do not test errors directly. They find the defects errors leave behind, and root cause analysis can trace why the error was made.",
+      "why": "People make errors for reasons like time pressure, complex work products, processes or infrastructure, tiredness or lack of training. Naming them helps address those reasons.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3, 4.4.1."
+      }
+    },
+    {
+      "id": "root-cause",
+      "term": "root cause",
+      "aliases": [],
+      "simple": "A fundamental reason why a problem occurs, for example a situation that leads someone to make an error.",
+      "example": "Several defects in a banking app's interest calculation all trace back to developers never being trained on the bank's rounding rules. The missing training is the root cause.",
+      "purpose": "Identifying it shows what to address so that similar failures or defects can be prevented or happen less often.",
+      "whenWhere": "It comes up when a failure occurs or a defect is identified, through root cause analysis.",
+      "how": "Root causes are found by root cause analysis, then addressed, for example by removing them.",
+      "why": "Fixing a single defect does not stop the same kind of problem coming back. Dealing with the root cause can prevent repeats or reduce how often they happen.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3."
+      }
+    },
+    {
+      "id": "root-cause-analysis",
+      "term": "root cause analysis",
+      "aliases": [],
+      "simple": "The analysis used to identify the root cause of a problem: the fundamental reason it happened.",
+      "example": "A booking app keeps double-booking rooms. The team analyses why and finds that requirements never mentioned two users booking at once. They update the requirements template.",
+      "purpose": "To identify root causes so they can be addressed and further similar failures or defects prevented or reduced.",
+      "whenWhere": "Typically performed when a failure occurs or a defect is identified.",
+      "how": "Teams look past the immediate defect to the situation that led to it, then address that root cause, for example by removing it.",
+      "why": "Without it, teams keep fixing individual defects while whatever keeps producing them stays in place.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3. The syllabus gives no specific RCA method or steps; the 'how' part is limited to identifying and addressing the root cause."
+      }
+    },
+    {
+      "id": "quality",
+      "term": "quality",
+      "aliases": [],
+      "simple": "How good the software and its work products are. Testing evaluates it and helps reduce the risk of inadequate quality.",
+      "example": "Testers report that a shop app's search returns correct results but takes 10 seconds. That report gives stakeholders a picture of the app's quality.",
+      "purpose": "Quality is what testing assesses. Building confidence in a test object's quality and reducing the risk of inadequate quality are typical test objectives.",
+      "whenWhere": "Throughout the lifecycle. Testing directly evaluates the quality of a test object at various phases, and those measures feed decisions such as the release decision.",
+      "how": "Testing evaluates it directly; debugging removes defects, which raises it indirectly. QA works to improve it through better processes.",
+      "why": "Software that does not work correctly can lead to loss of money, time or reputation, and even injury or death.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1, 1.1.1, 1.2, 1.2.1, 1.2.2. Thin: the syllabus uses 'quality' throughout but never defines it. The 'simple' part is a plain reading of how the syllabus uses the word, not an official definition. Quality characteristics (ISO 25010) are mentioned in 2.2.2 and 5.2.2 but not used here."
+      }
+    },
+    {
+      "id": "exhaustive-testing",
+      "term": "exhaustive testing",
+      "aliases": [],
+      "simple": "Testing everything: every possible input and situation. A testing principle says it is impossible except in trivial cases.",
+      "example": "A flight booking form has dates, airports, passenger counts and seat classes. Every possible combination would take far longer than any project allows, so the team cannot test them all.",
+      "purpose": "The idea marks a limit: since testing everything is not feasible, test effort has to be focused.",
+      "whenWhere": "It comes up when deciding how much and what to test, for example in test planning and test case prioritization.",
+      "how": "Instead of attempting it, use test techniques, test case prioritization and risk-based testing to focus test effort.",
+      "why": "Trying to test everything wastes time and money and still cannot succeed. Accepting the limit leads teams to choose tests wisely.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.3. The syllabus covers this only as principle 2 in 1.3; content is limited to that paragraph."
+      }
+    },
+    {
+      "id": "defect-clustering",
+      "term": "defect clustering",
+      "aliases": [
+        "defects cluster together"
+      ],
+      "simple": "A testing principle: a small number of system components usually contain most of the defects found, or cause most of the operational failures.",
+      "example": "In a banking app, most reported defects come from the currency exchange module, while the other ten modules have few. The defects are clustered.",
+      "purpose": "It tells testers where defects are likely to be concentrated. It is an illustration of the Pareto principle.",
+      "whenWhere": "In planning and risk work. Predicted clusters, and actual clusters seen in testing or operation, are an important input to risk-based testing.",
+      "how": "Use predicted and observed clusters to judge where risk is higher, and focus test effort there through risk-based testing.",
+      "why": "Spreading test effort evenly ignores where defects actually concentrate, so more of them may go undetected.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.3, 5.2. The syllabus states the principle as 'Defects cluster together' and does not use the phrase 'defect clustering'; it is kept as the app's term with the syllabus wording as an alias."
+      }
+    },
+    {
+      "id": "risk-based-testing",
+      "term": "risk-based testing",
+      "aliases": [],
+      "simple": "A test approach in which test activities are selected, prioritized and managed based on risk analysis and risk control.",
+      "example": "A shop app team rates payment as high risk and the wishlist as low. They test payment first and most thoroughly, with extra test types, and test the wishlist lightly.",
+      "purpose": "To focus test effort so that the residual level of product risk is as low as possible, and to find critical defects as early as possible.",
+      "whenWhere": "From early in the lifecycle, when product risk analysis ideally begins, through test planning, test case prioritization and risk monitoring.",
+      "how": "Assess each risk's likelihood and impact to get a risk level. Use the results to set test scope, levels, types, techniques, coverage and effort, and run tests covering the top risks first.",
+      "why": "Exhaustive testing is impossible, so testing must be focused somewhere. Basing that focus on risk directs effort to where failures would matter most.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.3, 5.1.5, 5.2, 5.2.1, 5.2.3, 5.2.4."
+      }
+    },
+    {
+      "id": "test-process",
+      "term": "test process",
+      "aliases": [],
+      "simple": "The set of test activities that make up testing: test planning, test monitoring, test control, test analysis, test design, test implementation, test execution and test completion. Each project tailors it to its situation.",
+      "example": "A team building a food delivery app plans its testing, analyses the order screens, designs and builds tests, runs them before each release, keeps an eye on progress the whole time, and wraps up with a report when the release ships.",
+      "purpose": "It groups the common test activities without which testing is less likely to achieve its test objectives.",
+      "whenWhere": "Across the whole project. The activities can look like a fixed sequence, but they are often done iteratively or in parallel. Each test level is an instance of the test process.",
+      "how": "During test planning, the team decides which activities to include, how to carry them out and when. Context drives the choices: stakeholders, team skills, business domain, technical factors, project constraints, organization, SDLC and tools.",
+      "why": "Testing depends on context, so no single fixed recipe fits every project. A common set of activities, tailored to the situation, keeps testing aimed at its objectives.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4, 1.4.1, 1.4.2, 2.2."
+      }
+    },
+    {
+      "id": "test-planning",
+      "term": "test planning",
+      "aliases": [],
+      "simple": "The test activity that defines the test objectives and then picks the approach that best achieves them within the limits of the context.",
+      "example": "Before a banking app adds instant transfers, the test manager writes down what testing must show, which test levels and techniques to use, the main risks, the budget and the schedule, and agrees entry and exit criteria.",
+      "purpose": "It sets out how the test objectives will be reached. It guides testers' thinking and makes them face future challenges around risks, schedules, people, tools, costs and effort.",
+      "whenWhere": "At the start of testing, and again whenever plans change. In iterative SDLCs it takes the form of release planning and iteration planning, where testers help write testable user stories, analyse risks and estimate test effort.",
+      "how": "Define the test objectives, then select the approach: test levels, test types, test techniques, entry criteria and exit criteria, and more. Work products include the test plan, test schedule and risk register.",
+      "why": "Preparing a plan is a useful way to think through the effort needed to meet the test objectives, and to confront problems with risks, schedules, people or tools in advance.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 5.1.1, 5.1.2."
+      }
+    },
+    {
+      "id": "test-monitoring",
+      "term": "test monitoring",
+      "aliases": [],
+      "simple": "The ongoing checking of all test activities, comparing actual progress against the plan. It gathers information about how testing is going.",
+      "example": "Halfway through testing a shop app's checkout, the test lead sees that only 40 of 120 planned test cases have run and payment tests keep failing, so testing is behind schedule.",
+      "purpose": "It supplies the information used to assess test progress and to judge whether exit criteria are being met, such as coverage targets for product risks, requirements or acceptance criteria.",
+      "whenWhere": "Continuously, throughout the test process, alongside the other activities. It is mainly part of the test management role. Its findings go into test progress reports, often daily or weekly.",
+      "how": "Collect test metrics, such as test cases run, passed and failed, defects found and fixed, coverage and residual risk level, and compare them with the plan. Share the status through reports, dashboards, chat or conversation.",
+      "why": "Test control and test completion both depend on it: corrective actions and the final report need facts about where testing actually stands against the plan.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 5.3, 5.3.1, 5.3.2, 5.3.3."
+      }
+    },
+    {
+      "id": "test-control",
+      "term": "test control",
+      "aliases": [],
+      "simple": "Taking the actions needed to meet the test objectives, based on information from test monitoring. These actions are given as control directives.",
+      "example": "Test monitoring shows that the test environment for a booking site will arrive a week late. The test manager shifts the test schedule and moves the highest-risk payment tests to the front.",
+      "purpose": "It provides guidance and the corrective actions needed to make testing as effective and efficient as possible.",
+      "whenWhere": "Throughout testing, whenever monitoring shows a deviation from the plan or circumstances change. It is mainly part of the test management role. Documented control directives are among its work products.",
+      "how": "Issue control directives, for example: reprioritize tests when a risk becomes an issue, re-check entry or exit criteria after rework, adjust the test schedule for a late test environment, or add resources where needed.",
+      "why": "Monitoring alone only shows the gap between the plan and reality. Test control acts on that gap so testing can still meet its test objectives.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 5.3."
+      }
+    },
+    {
+      "id": "test-analysis",
+      "term": "test analysis",
+      "aliases": [],
+      "simple": "The test activity that studies the test basis to find testable features, then defines and prioritizes test conditions for them. It answers the question \"what to test?\"",
+      "example": "For a new password reset feature in a banking app, a tester reads the user story and lists what needs testing: reset by email, expired links and a wrong security answer. Expired links are ranked as the highest risk.",
+      "purpose": "It decides what to test in terms of measurable coverage criteria. It also evaluates the test basis and test object to find defects in them and to assess their testability.",
+      "whenWhere": "Once a test basis such as requirements or user stories exists. It is mainly part of the testing role. Its work products are prioritized test conditions and defect reports about defects in the test basis.",
+      "how": "Analyse the test basis, identify testable features, define test conditions and prioritize them using the related risks and risk levels. Test techniques often support this work.",
+      "why": "It turns the test basis into a clear, risk-ranked list of what to test, giving test design a target. Checking the test basis itself can also reveal defects in it.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 4.1."
+      }
+    },
+    {
+      "id": "test-design",
+      "term": "test design",
+      "aliases": [],
+      "simple": "The test activity that turns test conditions into test cases and other testware, such as test charters. It answers the question \"how to test?\"",
+      "example": "A banking app's reset links expire after 24 hours. For the test condition \"expired reset link\", the tester designs test cases for links 1 hour, 24 hours and 25 hours old, each with its expected message.",
+      "purpose": "It works out how to test: concrete test cases, plus the test data, test environment, infrastructure and tools needed to run them.",
+      "whenWhere": "After test analysis has produced test conditions, though the activities often overlap. It is mainly part of the testing role. Work products: prioritized test cases, test charters, coverage items, test data requirements and test environment requirements.",
+      "how": "Elaborate each test condition into test cases, often by first identifying coverage items that guide the test case inputs. Use test techniques to help. Define test data requirements and design the test environment.",
+      "why": "A test condition says what to check, not how. Test design makes it concrete enough to build and run, and test techniques help produce a small but sufficient set of test cases in a systematic way.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 4.1."
+      }
+    },
+    {
+      "id": "test-implementation",
+      "term": "test implementation",
+      "aliases": [],
+      "simple": "The test activity that creates or acquires everything needed to run the tests, such as test data, test procedures, test scripts and the test environment.",
+      "example": "Before running checkout tests for a shop app, the tester creates test accounts and sample products, writes an automated script for the payment steps, puts the tests into a run order, and checks the test server is set up correctly.",
+      "purpose": "It gets testing ready to run: testware in place, tests organized and ordered, and a test environment verified as correctly set up.",
+      "whenWhere": "After test design and before test execution, though activities can overlap. It is mainly part of the testing role. Work products: test procedures, test scripts, test suites, test data, test execution schedule and test environment items such as stubs and drivers.",
+      "how": "Organize test cases into test procedures and assemble them into test suites. Create manual and automated test scripts. Prioritize the test procedures in a test execution schedule. Build the test environment and verify it.",
+      "why": "Designed tests cannot run without data, scripts and a working environment. A prioritized schedule makes test execution efficient, and verifying the environment means tests run on a correct setup.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 5.1.5."
+      }
+    },
+    {
+      "id": "test-execution",
+      "term": "test execution",
+      "aliases": [],
+      "simple": "The test activity of running the tests according to the test execution schedule, comparing actual results with expected results, and logging the results.",
+      "example": "On release day for a booking app, a tester runs the booking test suite. One test expects a confirmation email, but none arrives. The tester logs the failure, looks into its likely cause and raises a defect report.",
+      "purpose": "It runs the tests to see how the test object really behaves, and turns any anomalies into reports based on the failures observed.",
+      "whenWhere": "Once test implementation has the tests, data and environment ready. It can be manual or automated, and can take forms such as continuous testing or pair testing sessions. It is mainly part of the testing role.",
+      "how": "Run the tests (test runs), compare actual results with expected results, and log the results. Analyse anomalies to find their likely causes, then report them. Work products: test logs and defect reports.",
+      "why": "This is where failures actually show up. Logging the results keeps a record of what happened, and analysing anomalies lets them be reported clearly to those who must resolve them.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 5.5."
+      }
+    },
+    {
+      "id": "test-completion",
+      "term": "test completion",
+      "aliases": [],
+      "simple": "The test activity that wraps up testing at a milestone. It collects data from finished test activities to consolidate experience, testware and other useful information.",
+      "example": "When version 2.0 of a shop app is released, the team turns open defects into backlog items, archives reusable regression tests, resets the test server, holds a retrospective, and sends a test completion report to stakeholders.",
+      "purpose": "It closes a stage of testing properly, keeps what will be useful later, and captures lessons learned to improve future iterations, releases or projects.",
+      "whenWhere": "At project milestones: a release, the end of an iteration, the completion of a test level or maintenance release, or when a test project finishes or is cancelled. It is mainly part of the test management role.",
+      "how": "Create change requests or product backlog items for unresolved defects. Archive or hand over useful testware. Shut down the test environment to an agreed state. Analyse the activities for lessons learned. Create and share the test completion report.",
+      "why": "It makes sure open defects stay tracked, useful testware is kept, and lessons are recorded, so later testing can build on them.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.6"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.5, 2.1.6, 5.3, 5.3.2."
+      }
+    },
+    {
+      "id": "test-condition",
+      "term": "test condition",
+      "aliases": [],
+      "simple": "A statement of what to test, defined during test analysis for a testable feature. Acceptance criteria, for example, can be seen as test conditions that the tests should exercise.",
+      "example": "For a coffee shop app's loyalty card, test conditions could be: \"the 10th coffee is free\", \"stamps reset after a free coffee\" and \"refunded orders earn no stamps\".",
+      "purpose": "It captures what needs testing before deciding how, so test design has clear targets and coverage can be checked against them.",
+      "whenWhere": "Created in test analysis, then elaborated into test cases in test design. In exploratory testing, test objectives may act as high-level test conditions. Checklist-based testing covers test conditions taken from a checklist.",
+      "how": "Analyse the test basis, identify testable features, write test conditions for them and prioritize them by risk. Test techniques can help define them. Keep them traced to the test basis and to their test cases.",
+      "why": "It is the bridge between the test basis and the test cases. Prioritizing test conditions by risk points the test effort at the areas that matter most.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.4.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.4, 4.1, 4.4.2, 4.4.3, 4.5.2, 5.3."
+      }
+    },
+    {
+      "id": "test-basis",
+      "term": "test basis",
+      "aliases": [],
+      "simple": "The material that tests are based on, such as requirements, user stories and their acceptance criteria, or specifications. Test analysis studies it to decide what to test.",
+      "example": "A travel site's user story says: \"As a traveller, I can cancel a booking free of charge up to 48 hours before departure.\" This story and its acceptance criteria are the test basis for the cancellation tests.",
+      "purpose": "It tells testers what the test object should do, so test conditions and test cases can be derived from it and traced back to it.",
+      "whenWhere": "In test analysis, and in the test plan's context of testing. Its availability can be an entry criterion. Each test level has its own test basis. Static testing can find gaps in its coverage, such as an acceptance criterion with no tests.",
+      "how": "Testers analyse it to find testable features, evaluate it for defects and testability, and keep traceability from its elements to test conditions, test cases, results and defects. Measurable coverage criteria in it help evaluate coverage.",
+      "why": "Tests need a reference to check against. A clear test basis provides it, and traceability to it shows what is covered and what a change will affect.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "3.1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.4, 2.2.1, 3.1.3, 5.1.1, 5.1.3. The syllabus gives no single definition of test basis; the simple part is built from its examples (requirements, user stories, acceptance criteria, specifications for system testing)."
+      }
+    },
+    {
+      "id": "testware",
+      "term": "testware",
+      "aliases": [],
+      "simple": "All the work products created by the test activities, from test plans and test cases to test data, test logs and test completion reports.",
+      "example": "For a food delivery app, the testware includes the test plan, a risk register, a list of test cases, automated ordering scripts, fake restaurant data, a stub for the payment service, test logs and defect reports.",
+      "purpose": "It records and supports the work of each test activity, so that work can be traced, reused and handed over.",
+      "whenWhere": "Every test activity produces its own testware: planning, monitoring and control, analysis, design, implementation, execution and completion. Organizations produce, name and organize it in very different ways.",
+      "how": "Create it as each activity runs. Manage it with configuration management so it stays consistent. Trace it to the test basis. At test completion, archive or hand over what will be useful in future.",
+      "why": "Testing produces a lot of material. Proper management keeps it consistent and traceable, and keeping the useful parts lets later testing reuse them.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.4, 5.4."
+      }
+    },
+    {
+      "id": "test-plan",
+      "term": "test plan",
+      "aliases": [],
+      "simple": "A document that describes the test objectives, resources and processes for a test project, including the means and schedule for achieving the objectives.",
+      "example": "The test plan for a bank's new mobile cheque deposit feature lists the scope and objectives, who tests what, the risk register, test levels and techniques, entry and exit criteria, the budget and a two-week schedule.",
+      "purpose": "It documents how the test objectives will be met, helps ensure test activities meet agreed criteria, serves to communicate with the team and stakeholders, and shows testing follows the test policy and test strategy or explains why not.",
+      "whenWhere": "Produced in test planning. In iterative SDLCs, release planning provides its basis across all iterations. Test progress reports may lead to changes in it, and the test completion report evaluates testing against it.",
+      "how": "Typical content: context of testing, assumptions and constraints, stakeholders, communication, risk register, test approach (test levels, test types, test techniques, entry and exit criteria, independence of testing, metrics and more), budget and schedule.",
+      "why": "Writing it makes testers think through the effort needed and confront future challenges with risks, schedules, people, tools, costs and effort before they arrive.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.3, 5.1.1, 5.1.2, 5.3.2."
+      }
+    },
+    {
+      "id": "risk-register",
+      "term": "risk register",
+      "aliases": [],
+      "simple": "A list of risks, each with its risk likelihood, risk impact and information about risk mitigation.",
+      "example": "A ticket booking app's risk register lists \"payment service times out at peak sales\" (likelihood high, impact high, mitigation: performance testing) and \"key tester leaves mid-project\" (likelihood low, impact medium).",
+      "purpose": "It keeps identified product risks and project risks in one place, with their levels and planned mitigation, so they can guide testing.",
+      "whenWhere": "It is a test planning work product and is often part of the test plan. It covers product risks, about the product's quality, and project risks, about managing the project.",
+      "how": "Identify risks, for example in brainstorming or workshops. Assess each one: risk likelihood and risk impact together give its risk level. Record the risks with that information and the proposed mitigation.",
+      "why": "The higher the risk level, the more important its treatment. A recorded list of assessed risks lets testing set its scope, choose test techniques and coverage, and prioritize by risk.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.3"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.3, 5.1.1, 5.2, 5.2.1, 5.2.2, 5.2.3."
+      }
+    },
+    {
+      "id": "test-case",
+      "term": "test case",
+      "aliases": [],
+      "simple": "A single designed test, created in test design by elaborating a test condition. Coverage items guide its inputs, and when it runs its actual results are compared with expected results.",
+      "example": "Test case for a shop app's discount code: put a 50 dollar item in the basket, apply the code SAVE10, and expect the total to show 45 dollars.",
+      "purpose": "It makes a test condition concrete enough to run and check. Traced to requirements, test cases show which requirements are covered.",
+      "whenWhere": "Designed in test design, organized into test procedures and test suites in test implementation, then prioritized and run in test execution. In ATDD and TDD, test cases are written before the code.",
+      "how": "Derive test cases with test techniques such as equivalence partitioning or boundary value analysis. Prioritize them by risk, coverage or requirements, but respect dependencies: a lower-priority test case may have to run first.",
+      "why": "Testing everything is not possible. Test techniques help produce a relatively small but sufficient set of test cases in a systematic way.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.3, 1.4.1, 1.4.3, 1.4.4, 2.1.3, 4.1, 4.5.3, 5.1.5. Thin: the syllabus has no formal definition of a test case or its parts. The simple part combines 1.4.1 (elaborated from test conditions, coverage items guide inputs, actual vs expected results)."
+      }
+    },
+    {
+      "id": "test-procedure",
+      "term": "test procedure",
+      "aliases": [],
+      "simple": "An organized set of test cases, prepared in test implementation so they can be run. Test procedures are often assembled into test suites.",
+      "example": "In a banking app, the test cases \"log in\", \"open a savings account\" and \"transfer 100 dollars\" are arranged into one test procedure and run in that order, because each step needs the one before.",
+      "purpose": "It puts test cases into a runnable arrangement, so they can be prioritized and placed in the test execution schedule.",
+      "whenWhere": "Created in test implementation and listed among its work products, then run in test execution. Test design and test implementation tools can help generate test procedures.",
+      "how": "Organize test cases into test procedures, assemble those into test suites, prioritize them, and arrange them in the test execution schedule.",
+      "why": "Separate test cases do not yet form an efficient run. Organizing and prioritizing them as test procedures makes test execution efficient.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "6.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 5.1.5, 6.1. Thin: the syllabus only says test cases are organized into test procedures, which are prioritized, scheduled and assembled into test suites. It gives no definition of a test procedure's content."
+      }
+    },
+    {
+      "id": "test-script",
+      "term": "test script",
+      "aliases": [],
+      "simple": "A testware item created in test implementation for running tests. It can be manual, followed by a person, or automated, run by a tool.",
+      "example": "For a shop app's checkout, the tester writes an automated test script that adds two items to the cart, pays with a test card and checks that the order confirmation page appears.",
+      "purpose": "It supports test execution, which can be manual or automated.",
+      "whenWhere": "Created in test implementation and used in test execution. It is a configuration item under configuration management. Like any document, it can contain defects.",
+      "how": "Create manual and automated test scripts during test implementation. Keep them under configuration management, uniquely identified and version controlled. With test automation, allow time to maintain them.",
+      "why": "Tests need a defined way to be run. Underestimating the effort to maintain test scripts is a known risk of test automation.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "6.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.2.3, 1.4.1, 1.4.3, 5.4, 6.2. Thin: the syllabus never defines a test script. \"Followed by a person\" and \"run by a tool\" are inferred from 1.4.1 (test execution may be manual or automated)."
+      }
+    },
+    {
+      "id": "test-log",
+      "term": "test log",
+      "aliases": [],
+      "simple": "The record of test results produced during test execution.",
+      "example": "The overnight test run for a banking app produces a test log showing 212 tests passed and 3 failed, with the time and error message for each failure.",
+      "purpose": "It keeps a record of what was run and what happened, which can back up defect reports.",
+      "whenWhere": "Produced in test execution, attached to defect reports when relevant, and managed as a configuration item under configuration management.",
+      "how": "Log the test results as tests run. When reporting a defect, include the relevant test logs, along with any screenshots or recordings, to help others reproduce and resolve it.",
+      "why": "Logged results show what testing actually did and found, and help those fixing a defect reproduce the failure.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.5"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 5.4, 5.5. Thin: the syllabus only says test results are logged, lists test logs as test execution work products and configuration items, and lists them as possible defect report content."
+      }
+    },
+    {
+      "id": "traceability",
+      "term": "traceability",
+      "aliases": [],
+      "simple": "Links kept between test basis elements, the testware for them (such as test conditions, risks and test cases), test results and defects.",
+      "example": "A hotel app requirement, \"guests can cancel free up to 48 hours before check-in\", is linked to two test conditions, five test cases, their latest results and one open defect. When the rule changes to 24 hours, the team sees exactly which tests to update.",
+      "purpose": "It enables effective test monitoring and test control and supports coverage evaluation, for example showing that requirements are covered by test cases or how much residual risk remains.",
+      "whenWhere": "Throughout the test process, from test analysis to test completion. Configuration management supports it by uniquely identifying and relating configuration items.",
+      "how": "Link each test basis element to its test conditions, test cases, results and defects, and maintain the links as things change. Measurable coverage criteria in the test basis make coverage easier to evaluate.",
+      "why": "It shows the impact of changes, makes audits easier, helps meet IT governance criteria and makes test reports understandable. It informs judgments of product quality, process capability and project progress.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.4, 5.4."
+      }
+    },
+    {
+      "id": "coverage",
+      "term": "coverage",
+      "aliases": [],
+      "simple": "The degree to which coverage items, such as partitions, boundary values, statements or branches, have been exercised by tests. It is measured as items exercised divided by the total, often as a percentage.",
+      "example": "A loan app's age field has three partitions: under 18, 18 to 65, and over 65. Tests so far use ages 30 and 70, so partition coverage is 2 of 3, about 67%.",
+      "purpose": "It measures how thoroughly a test object has been tested against chosen criteria. Ensuring required coverage is one of the typical test objectives.",
+      "whenWhere": "Coverage items are identified in test design. Coverage is tracked as a metric in test monitoring, often appears in exit criteria, and can drive test case prioritization. Product risk analysis helps decide how much is needed.",
+      "how": "Count the coverage items your tests exercise and divide by the total: partitions, boundary values, decision table columns, transitions, statements or branches. Traceability of test cases to requirements gives requirements coverage.",
+      "why": "It gives an objective measure of thoroughness and shows where more tests are needed. Even 100% coverage does not guarantee that all defects are detected.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.2.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.2.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.3.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.3.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.3.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.1.1, 1.4.1, 1.4.4, 4.2.1, 4.2.2, 4.2.3, 4.2.4, 4.3.1, 4.3.2, 4.3.3, 5.1.3, 5.1.5, 5.2.3, 5.3.1. The syllabus has no general definition of coverage; the simple part generalizes the per-technique measures in 4.2 and 4.3."
+      }
+    },
+    {
+      "id": "test-management",
+      "term": "test management",
+      "aliases": [
+        "test management role"
+      ],
+      "simple": "The role that takes overall responsibility for the test process, the test team and leading the test activities. It focuses mainly on test planning, test monitoring, test control and test completion.",
+      "example": "At a company building a hotel booking site, the team leader writes the test plan, tracks progress each week, moves testers onto the payment flow when it falls behind, and signs off the test completion report.",
+      "purpose": "It leads and steers testing as a whole. The testing role, by contrast, handles the engineering (technical) side: test analysis, test design, test implementation and test execution.",
+      "whenWhere": "Across the whole test process, mostly in planning, monitoring, control and completion. In Agile, the team may handle some of its tasks. Tasks spanning several teams may fall to test managers outside the team.",
+      "how": "A test manager, team leader, development manager or others can take it on, and one person can hold both the testing and test management roles. Test management tools help by managing requirements, tests, defects and configuration.",
+      "why": "Testing needs leadership as well as technical work. A defined role with overall responsibility makes clear who plans, steers and closes testing, whoever fills it in a given context.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "6.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.5, 6.1. Thin: the syllabus describes test management only as a role (1.4.5) and via test management tools (6.1); the why part is a plain reading of the role's responsibilities."
+      }
+    },
+    {
+      "id": "test-completion-report",
+      "term": "test completion report",
+      "aliases": [],
+      "simple": "A report prepared during test completion that summarizes a specific test activity, such as a test level, test cycle or iteration, and can give information for later testing.",
+      "example": "After a shop app's release 3.1, the test manager reports: 480 of 500 planned tests run, two minor defects left open, testing finished three days late because of a delayed environment, and a lesson to automate the checkout regression tests.",
+      "purpose": "It tells stakeholders how testing went and what quality was reached, judged against the original test plan, and passes on information for subsequent testing.",
+      "whenWhere": "At test completion, when a project, test level or test type is complete and, ideally, its exit criteria are met. It follows a set template, is produced once, and goes to stakeholders. Retrospective results are normally part of it.",
+      "how": "Build it from test progress reports and other data. Typical content: test summary, testing and product quality evaluation, deviations from the plan, impediments and workarounds, test metrics, unmitigated risks, defects not fixed, and lessons learned.",
+      "why": "It gives stakeholders one final account of the testing and records what the next testing effort should know. Traceability makes it easier to understand by showing the status of test basis elements.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.4.4"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.6"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.3.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.4.1, 1.4.3, 1.4.4, 2.1.6, 5.3.2."
+      }
+    },
+    {
+      "id": "confirmation-bias",
+      "term": "confirmation bias",
+      "aliases": [],
+      "simple": "A human tendency that makes it hard to accept information that disagrees with what a person already believes.",
+      "example": "A developer is sure the new search filter in a shop app works because it passed their own checks. When a tester reports that it hides items that are in stock, the developer at first dismisses the report.",
+      "purpose": "Knowing about it helps testers expect resistance to bad news and present information about defects and failures in a constructive way.",
+      "whenWhere": "When test results are communicated. Testers often bring bad news, results can feel like criticism of the product and its author, and confirmation bias can make people reluctant to accept them.",
+      "how": "Testers counter it with good communication skills: they report defects and failures constructively, so the information is easier to accept.",
+      "why": "It explains why accurate test results can still be rejected, which is one reason communication skills are crucial for testers.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.1"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.5.1. Thin: the syllabus mentions confirmation bias in one sentence in 1.5.1; purpose and how are drawn from the surrounding advice on constructive communication."
+      }
+    },
+    {
+      "id": "whole-team-approach",
+      "term": "whole team approach",
+      "aliases": [
+        "whole-team approach"
+      ],
+      "simple": "A practice from Extreme Programming in which any team member with the right knowledge and skills can do any task, and everyone is responsible for quality.",
+      "example": "On a team building a grocery delivery app, the tester helps the product owner write acceptance tests and agrees the automation approach with developers, and a developer picks up testing tasks when the tester is away.",
+      "purpose": "It improves team dynamics, communication and collaboration, and creates synergy by putting the team's different skill sets to work for the project.",
+      "whenWhere": "In teams that share a workspace, physical or virtual, since co-location helps communication. It does not suit every context: safety-critical work, for example, may need a high level of test independence.",
+      "how": "Testers work closely with others: helping business representatives create suitable acceptance tests, and agreeing the test strategy and test automation approaches with developers.",
+      "why": "When everyone owns quality, testing knowledge spreads through the team and testers can influence how the product is developed.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.5.2."
+      }
+    },
+    {
+      "id": "independence-of-testing",
+      "term": "independence of testing",
+      "aliases": [
+        "test independence"
+      ],
+      "simple": "How separate the person testing a work product is from its author. It ranges from none, when authors test their own work, to very high, when testers come from outside the organization.",
+      "example": "A bank's new loan calculator is tested by its developer, then by a teammate, then by the bank's own test team, and finally by an outside firm. Each one spots different problems.",
+      "purpose": "Independent testers tend to recognize different kinds of failures and defects than developers, thanks to different backgrounds, perspectives and biases, and can challenge or disprove assumptions made by stakeholders.",
+      "whenWhere": "Chosen as part of the test approach in the test plan, and used to mitigate product risks. Most projects mix levels: developers do component testing, a test team does system testing, business representatives do acceptance testing.",
+      "how": "Choose levels to suit the context: the author (no independence), peers in the same team (some), testers outside the team but inside the organization (high), or testers from outside the organization (very high).",
+      "why": "Authors and testers have different cognitive biases, so some independence finds more defects. It does not replace familiarity, and has drawbacks: isolation from developers, developers losing responsibility for quality, testers blamed for delays.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.2.4"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.5.2, 1.5.3, 5.1.1, 5.2.4."
+      }
+    },
+    {
+      "id": "acceptance-testing",
+      "term": "acceptance testing",
+      "aliases": [],
+      "simple": "A test level that focuses on validation: checking that the system fulfills the user's business needs and is ready for deployment.",
+      "example": "Before a dental clinic switches to a new online booking system, its receptionists and a few patients use it to book, move and cancel appointments, to confirm it fits how the clinic really works.",
+      "purpose": "It demonstrates readiness for deployment by showing that the system meets users' business needs.",
+      "whenWhere": "Ideally done by the intended users or business representatives. Main forms: user acceptance testing (UAT), operational, contractual and regulatory acceptance testing, and alpha and beta testing.",
+      "how": "Intended users test against their business needs. For user stories, acceptance criteria are the basis for acceptance testing, and in ATDD the acceptance tests are written before the story is built. Testers can help business representatives create them.",
+      "why": "A system needs to be shown to meet its users' business needs before it is deployed. Acceptance testing gives that evidence, from the people who will use it.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.5.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "4.5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.7"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.5.2, 1.5.3, 2.2.1, 4.5.2, 4.5.3, 5.1.7."
+      }
+    },
+    {
+      "id": "component-testing",
+      "term": "component testing",
+      "aliases": [
+        "unit testing"
+      ],
+      "simple": "A test level that focuses on testing components in isolation. It is also known as unit testing.",
+      "example": "A developer of a shopping app writes automated unit tests for the function that adds sales tax, checking it on its own with several prices before it is connected to the checkout.",
+      "purpose": "It checks each component on its own, separate from the rest of the system.",
+      "whenWhere": "Normally done by developers in their development environments. Common test pyramid models put unit (component) tests in the bottom layer, and testing quadrant Q1 holds component tests, which should be automated and run in CI.",
+      "how": "Developers test components in isolation, often with specific support such as test harnesses or unit test frameworks. Non-functional testing can also start at this level where possible.",
+      "why": "It lets testing start early, without waiting for components to be integrated (shift left). Bottom-layer tests are small, isolated and fast, so many of them can be used to reach reasonable coverage.",
+      "sourceRefs": [
+        {
+          "doc": "ctfl-syllabus",
+          "section": "1.5.3"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.1.5"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.1"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "2.2.2"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.6"
+        },
+        {
+          "doc": "ctfl-syllabus",
+          "section": "5.1.7"
+        }
+      ],
+      "verification": {
+        "status": "source-checked",
+        "revision": 1,
+        "checkedBy": "Claude (AI)",
+        "checkedOn": "2026-12-13",
+        "notes": "Compared with CTFL v4.0.1 sections 1.5.3, 2.1.5, 2.2.1, 2.2.2, 5.1.6, 5.1.7. The syllabus says little on why component testing matters; the why part relies on 2.1.5 (shift left) and 5.1.6 (test pyramid)."
+      }
+    }
+  ]
+}

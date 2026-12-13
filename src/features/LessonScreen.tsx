@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useGame } from "../app/store.tsx";
 import { Companion } from "../components/Avatar.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
+import { glossaryId, useGlossary } from "../components/Glossary.tsx";
 import { Badge, Blocks, Button, Eyebrow, LinkButton, PageTitle, Panel, ProgressBar } from "../components/ui.tsx";
 import { findLesson } from "../content/load.ts";
 import type { ContentKind } from "../schemas/content.ts";
@@ -23,6 +24,7 @@ const STATUS_LABEL = {
 export function LessonScreen({ lessonId }: { lessonId: string }) {
   const found = findLesson(lessonId);
   const { player } = useGame();
+  const glossary = useGlossary();
   const [step, setStep] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -88,22 +90,31 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         </PageTitle>
         {lesson.glossaryTerms.length > 0 && (
           <Panel className="mb-6">
-            <h2 className="text-2xl text-ink">Look up in the ISTQB® Glossary</h2>
+            <h2 className="text-2xl text-ink">Words from this lesson</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {lesson.glossaryTerms.map((t) => (
-                <li key={t}>
-                  <a
-                    href={`https://glossary.istqb.org/en_US/search?term=${encodeURIComponent(t)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center rounded-full bg-raised px-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-panel"
-                  >
-                    {t}
-                    <span className="sr-only"> (opens the official glossary in a new tab)</span>
-                  </a>
-                </li>
-              ))}
+              {lesson.glossaryTerms.map((t) => {
+                const id = glossaryId(t);
+                return (
+                  <li key={t}>
+                    <button
+                      type="button"
+                      onClick={() => id && glossary.open(id)}
+                      className="inline-flex min-h-11 items-center rounded-full bg-raised px-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-panel"
+                    >
+                      {t}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
+            <p className="mt-4 text-sm text-ink-muted">
+              For the formal wording, see the{" "}
+              <a href="https://glossary.istqb.org/" target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                official ISTQB® Glossary
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              .
+            </p>
           </Panel>
         )}
         <div className="flex flex-wrap gap-3">

@@ -2,6 +2,7 @@
 // rewards, persistence across reloads, and save export -> reset -> import.
 /// <reference types="cypress" />
 import { answerItem, quest11Items as items } from "../support/answers";
+import { createPlayer, resetStorage } from "../support/helpers";
 
 const LESSON = "ctfl-1.1-what-is-testing";
 
@@ -26,6 +27,8 @@ describe("QA Ascension journey", () => {
 
     cy.contains("h1", "Choose a campaign");
     cy.contains("a", "Realm of Foundations").click();
+    // Areas start closed: open Area 1 to reach its quests.
+    cy.contains("h2 button", "Area 1").should("have.attr", "aria-expanded", "false").click();
     cy.contains("The Lantern of Purpose").click();
 
     // Walk the lesson: intro, each part, then the ready screen.
@@ -90,6 +93,7 @@ describe("QA Ascension journey", () => {
     cy.contains("button", "Replace and import").click();
     cy.contains("Save restored. Welcome back, Ada.");
     cy.visit(`/#/campaign/ctfl`);
+    cy.contains("h2 button", "Area 1").should("contain.text", "1 of 6 quests completed");
     cy.contains("Completed · best 7/8");
     // The chosen adventurer and crest survive the export/reset/import round trip.
     cy.visit("/#/profile/appearance");
@@ -100,4 +104,23 @@ describe("QA Ascension journey", () => {
     cy.contains("label", "Crest").find("select").should("have.value", "crest-tower");
   });
 
+});
+
+describe("campaign map areas", () => {
+  it("start closed, open and close from their heading, and stay open coming back from a lesson", () => {
+    resetStorage("light");
+    createPlayer();
+    cy.window().then((win) => win.sessionStorage.clear());
+    cy.visit("/#/campaign/ctfl");
+    cy.get("h2 button[aria-expanded]").should("have.length.greaterThan", 1).each(($b) => expect($b).to.have.attr("aria-expanded", "false"));
+    cy.contains("The Lantern of Purpose").should("not.be.visible");
+    cy.contains("h2 button", "Area 1").click().should("have.attr", "aria-expanded", "true");
+    cy.contains("The Lantern of Purpose").should("be.visible").click();
+    cy.contains("Learning objectives");
+    cy.go("back");
+    cy.contains("h2 button", "Area 1").should("have.attr", "aria-expanded", "true");
+    cy.contains("The Lantern of Purpose").should("be.visible");
+    cy.contains("h2 button", "Area 1").click().should("have.attr", "aria-expanded", "false");
+    cy.contains("The Lantern of Purpose").should("not.be.visible");
+  });
 });
