@@ -1,0 +1,14 @@
+{
+  "name": "qa-ascension",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "references:restore": "node scripts/istqb-references.mjs restore",
+    "references:verify": "node scripts/istqb-references.mjs verify",
+    "references:check-updates": "node scripts/istqb-references.mjs check-updates"
+  }
+}

@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+
+# ISTQB reference documents: copyrighted, no public-redistribution licence.
+# Restore locally with `npm run references:restore`. Keep the manifest and README tracked.
+references/istqb/**/*.pdf
+references/istqb/**/*.part
+references/istqb/.quarantine/

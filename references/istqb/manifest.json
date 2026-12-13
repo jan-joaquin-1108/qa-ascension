@@ -1,0 +1,2369 @@
+{
+  "schemaVersion": 1,
+  "publisher": "ISTQB (International Software Testing Qualifications Board)",
+  "description": "Pinned official ISTQB reference documents for QA Ascension. PDFs are not committed; restore them with `npm run references:restore`.",
+  "certifications": [
+    {
+      "id": "ctfl",
+      "name": "Certified Tester Foundation Level (CTFL)",
+      "targetSyllabusVersion": "v4.0.1",
+      "directory": "ctfl/v4.0.1",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "latestOfficialVersion": "v4.0.1",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current. v4.0.1 is the errata release of v4.0 (2024-09-15).",
+        "Sample exams C and D state compatibility with syllabus v4.0; A and B state v4.0.1. Map questions to v4.0.1 learning objectives before use.",
+        "Release notes cover v4.0 only."
+      ],
+      "contentStatus": "ready",
+      "updateWatch": {
+        "indexPattern": "foundation-level-ctfl",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+        ]
+      }
+    },
+    {
+      "id": "ct-ai",
+      "name": "Certified Tester AI Testing (CT-AI)",
+      "targetSyllabusVersion": "v2.0",
+      "directory": "ct-ai/v2.0",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "latestOfficialVersion": "v2.0",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current. CT-AI v1.0 is retiring (English exams until 2027-04-21); its page is separate and not acquired.",
+        "Accreditation guidelines on the v2.0 page are the 2021 v1.0 document."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "ai-testing-ct-ai",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+          "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai-retiring/"
+        ]
+      }
+    },
+    {
+      "id": "ct-genai",
+      "name": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "targetSyllabusVersion": "v1.1",
+      "directory": "ct-genai/v1.1",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "latestOfficialVersion": "v1.1",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current. Accreditation guidelines are for syllabus v1.0."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "gen-?ai|generative-ai",
+        "knownPages": [
+          "https://istqb.org/certifications/gen-ai/"
+        ]
+      }
+    },
+    {
+      "id": "ctal-tae",
+      "name": "Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "targetSyllabusVersion": "v2.0",
+      "directory": "ctal-tae/v2.0",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "latestOfficialVersion": "v2.0",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "test-automation-engineering",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/"
+        ]
+      }
+    },
+    {
+      "id": "ctal-tm",
+      "name": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "targetSyllabusVersion": "v3.0",
+      "directory": "ctal-tm/v3.0",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "latestOfficialVersion": "v3.0",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current. Two sample exam sets (A v1.3.3, B v1.1)."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "advanced-level-test-management",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/"
+        ]
+      }
+    },
+    {
+      "id": "ct-qdo",
+      "name": "Certified Tester Quality in DevOps (CT-QDO)",
+      "targetSyllabusVersion": "v1.0",
+      "directory": "ct-qdo/v1.0",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "latestOfficialVersion": "v1.0",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "devops|ct-qdo",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/"
+        ]
+      }
+    },
+    {
+      "id": "ct-tas",
+      "name": "Certified Tester Test Automation Strategy (CT-TAS)",
+      "targetSyllabusVersion": "v1.0",
+      "directory": "ct-tas/v1.0",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "latestOfficialVersion": "v1.0",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "test-automation-strategy",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/"
+        ]
+      }
+    },
+    {
+      "id": "ct-mat",
+      "name": "Certified Tester Mobile Application Testing (CT-MAT)",
+      "targetSyllabusVersion": "v1.0 (2019)",
+      "directory": "ct-mat/v1.0-2019",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "latestOfficialVersion": "v1.0 (2019)",
+      "versionCheckedOn": "2026-12-13",
+      "status": "acquired",
+      "notes": [
+        "Pinned version is current. Document version label is '2019', not 'v1.0'. Only sample exam set A is published."
+      ],
+      "contentStatus": "not-started (roadmap)",
+      "updateWatch": {
+        "indexPattern": "mobile-application-testing",
+        "knownPages": [
+          "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/"
+        ]
+      }
+    }
+  ],
+  "glossary": {
+    "name": "ISTQB Glossary",
+    "status": "referenced-not-downloaded",
+    "url": "https://glossary.istqb.org/",
+    "termSearchUrlTemplate": "https://glossary.istqb.org/en_US/search?term={term}",
+    "language": "en",
+    "checkedOn": "2026-12-13",
+    "reason": "ISTQB publishes the glossary only as an interactive web application; no official bulk download (PDF/CSV/export) is offered on the site. The app's internal API is not an offered download channel, so it is not scraped. Terms are cited by link.",
+    "blocks": []
+  },
+  "documents": [
+    {
+      "key": "ctfl-syllabus",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CTFL Syllabus v4.0.1",
+      "actualVersion": "v4.0.1",
+      "publicationDate": "2024-09-15",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3345",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 1061189,
+      "sha256": "3b072f81db5c7671aadacc42553e726faa93913a969cc7a89e9dc28c2318d1f1",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Foundation Level",
+          "v4.0.1"
+        ],
+        "notes": [
+          "Revision history: CTFL v4.0.1 (15.09.2024) 'Errata' release of v4.0 (21.04.2023)."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-a-questions",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam A - Questions v1.7",
+      "actualVersion": "1.7",
+      "publicationDate": "2025-04-01",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3352",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 370689,
+      "sha256": "f2996eec47914c04ea5b94422a5d98018ef3b04e44d27900b76a68050a64efb3",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.7",
+          "4.0.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-a-answers",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam A - Answers v1.7",
+      "actualVersion": "1.7",
+      "publicationDate": "2025-04-01",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3357",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-A-Answers_v1.7.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-A-Answers_v1.7.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 395640,
+      "sha256": "cd7724806a645a128be41b426782570998fa1694ef5eff4a3239756cc2b579da",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.7",
+          "4.0.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-b-questions",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam B - Questions v1.7",
+      "actualVersion": "1.7",
+      "publicationDate": "2025-04-01",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3359",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 306975,
+      "sha256": "861ae3a9658aca04b61b841bf9f53d68dc9b5e0c780aa6fb68c2fb2760f3982d",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set B",
+          "Version 1.7",
+          "4.0.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-b-answers",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam B - Answers v1.7",
+      "actualVersion": "1.7",
+      "publicationDate": "2025-04-01",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3365",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 409156,
+      "sha256": "d4b616a7927216767e1aae3f1240a7fa8e124c0a423f58ad218228e32814b335",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set B",
+          "Version 1.7",
+          "4.0.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-c-questions",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam C - Questions v1.6",
+      "actualVersion": "1.6",
+      "publicationDate": "2025-03-25",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3369",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 331623,
+      "sha256": "0ae653c7704674267674ed6cfd2f84b3b7a89b7e8017563b8c8aaa0e132c3141",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set C",
+          "Version 1.6"
+        ],
+        "notes": [
+          "VERSION NOTE: states compatibility with syllabus version 4.0, not 4.0.1. Official page lists it for CTFL v4.0.x."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-c-answers",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam C - Answers v1.6",
+      "actualVersion": "1.6",
+      "publicationDate": "2025-03-25",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3372",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 386312,
+      "sha256": "dd85bff947aadb22b724ecb1a1104a9ee1d9e059e14390c2ee92c91d8fd65683",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set C",
+          "Version 1.6"
+        ],
+        "notes": [
+          "VERSION NOTE: states compatibility with syllabus version 4.0, not 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-d-questions",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam D - Questions v1.5",
+      "actualVersion": "1.5",
+      "publicationDate": "2025-05-02",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3376",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-D-Questions_v1.5.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-D-Questions_v1.5.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 265597,
+      "sha256": "fe11bffb1c823a4addb57bfedd9a88f56e8abf8f87d6716976ab53d5b14dc720",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set D",
+          "Version 1.5"
+        ],
+        "notes": [
+          "VERSION NOTE: states compatibility with syllabus version 4.0, not 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-sample-exam-d-answers",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTFL v4.0 Sample Exam D - Answers v1.5",
+      "actualVersion": "1.5",
+      "publicationDate": "2025-05-02",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3380",
+      "directUrl": null,
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_v4.0_Sample-Exam-D-Answers_v1.5.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_v4.0_Sample-Exam-D-Answers_v1.5.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 364383,
+      "sha256": "aa55a690e819755f42cde11b2340b823353a3bbcec48bbcab5c7b42744f4144e",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set D",
+          "Version 1.5"
+        ],
+        "notes": [
+          "VERSION NOTE: states compatibility with syllabus version 4.0, not 4.0.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctfl-release-notes",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "release-notes",
+      "officialTitle": "Release Notes Certified Tester Foundation Level Syllabus",
+      "actualVersion": "v4.0",
+      "publicationDate": "2023-04-26",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3336",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Release-Notes_v4.0_CHzRtzh.pdf",
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_Release-Notes_v4.0_CHzRtzh.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_Release-Notes_v4.0_CHzRtzh.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 110690,
+      "sha256": "1d106d8d56302872c2b56e61d278f57b77ee60259cf7bb7f7c509adc15b14474",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Release Notes",
+          "v4.0"
+        ],
+        "notes": [
+          "VERSION NOTE: release notes cover syllabus v4.0 only; no separate v4.0.1 release notes are published (v4.0.1 is recorded as 'Errata' in the syllabus revision history)."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "No conditions-of-use text in the document; ISTQB copyright applies (all rights reserved by default)."
+      }
+    },
+    {
+      "key": "ctfl-accreditation-guidelines",
+      "certificationId": "ctfl",
+      "certificationName": "Certified Tester Foundation Level (CTFL)",
+      "appliesTo": [
+        "ctfl"
+      ],
+      "targetSyllabusVersion": "v4.0.1",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "ISTQB CTFL Accreditation Guidelines v4.0",
+      "actualVersion": "0.3",
+      "publicationDate": "2023-04-21",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3340",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Accreditation-Guidelines_v4.0.pdf",
+      "directory": "ctfl/v4.0.1",
+      "filename": "ISTQB_CTFL_Accreditation-Guidelines_v4.0.pdf",
+      "localPath": "references/istqb/ctfl/v4.0.1/ISTQB_CTFL_Accreditation-Guidelines_v4.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 195602,
+      "sha256": "af7eda71b029e446319c7b32329ab41f2b759f128fd2947971411b69c41f4694",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "Foundation Level"
+        ],
+        "notes": [
+          "Guidelines for training providers; written for the v4.0 syllabus."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "Copyright notice states the document 'may be copied in its entirety, or extracts made, if the source is acknowledged'. No explicit public-redistribution licence; kept out of git as a conservative default."
+      }
+    },
+    {
+      "key": "ct-ai-syllabus",
+      "certificationId": "ct-ai",
+      "certificationName": "Certified Tester AI Testing (CT-AI)",
+      "appliesTo": [
+        "ct-ai"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CT-AI Syllabus v2.0",
+      "actualVersion": "v2.0",
+      "publicationDate": "2026-04-17",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9558",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+      "directory": "ct-ai/v2.0",
+      "filename": "ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+      "localPath": "references/istqb/ct-ai/v2.0/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 1117361,
+      "sha256": "02160246f3d243aee76af79d7c1c0394c35d10ccc44484f24960e0229302fa83",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "AI Testing",
+          "Version 2.0"
+        ],
+        "notes": [
+          "Replaces CT-AI v1.0 (English v1.0 exams available until 2027-04-21)."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-ai-sample-exam-questions",
+      "certificationId": "ct-ai",
+      "certificationName": "Certified Tester AI Testing (CT-AI)",
+      "appliesTo": [
+        "ct-ai"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CT-AI Sample Exam Questions v2.2",
+      "actualVersion": "2.2",
+      "publicationDate": "2026-07-20",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9561",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/07/ISTQB_CTAI_V2.0_SampleExam-Questions-v2.2-1.pdf",
+      "directory": "ct-ai/v2.0",
+      "filename": "ISTQB_CTAI_V2.0_SampleExam-Questions-v2.2-1.pdf",
+      "localPath": "references/istqb/ct-ai/v2.0/ISTQB_CTAI_V2.0_SampleExam-Questions-v2.2-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 530882,
+      "sha256": "01caacc2a7ee10bc45f33bf0d3547a322c6bf8998e38674a255f16d810918f5e",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 2.2"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-ai-sample-exam-answers",
+      "certificationId": "ct-ai",
+      "certificationName": "Certified Tester AI Testing (CT-AI)",
+      "appliesTo": [
+        "ct-ai"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CT-AI Sample Exam Answers v2.2",
+      "actualVersion": "2.2",
+      "publicationDate": "2026-07-20",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9564",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/07/ISTQB_CTAI_v2.0_SampleExam-Answers-v2.2.pdf",
+      "directory": "ct-ai/v2.0",
+      "filename": "ISTQB_CTAI_v2.0_SampleExam-Answers-v2.2.pdf",
+      "localPath": "references/istqb/ct-ai/v2.0/ISTQB_CTAI_v2.0_SampleExam-Answers-v2.2.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 564195,
+      "sha256": "da2cd751eeb62ddf8e1e136167af59715764c4069584b72c53cee5c5dc927290",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 2.2"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-ai-accreditation-guidelines",
+      "certificationId": "ct-ai",
+      "certificationName": "Certified Tester AI Testing (CT-AI)",
+      "appliesTo": [
+        "ct-ai"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "ISTQB CT-AI Accreditation Guidelines v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2021-10-01",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3516",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-AI_Accreditation-Guidelines_v1.0.pdf",
+      "directory": "ct-ai/v2.0",
+      "filename": "ISTQB_CT-AI_Accreditation-Guidelines_v1.0.pdf",
+      "localPath": "references/istqb/ct-ai/v2.0/ISTQB_CT-AI_Accreditation-Guidelines_v1.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 105095,
+      "sha256": "9ab95f13809abc1ec4a8c4a608feaeace3e4d932512cda3a26673c930c275f13",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "AI Testing"
+        ],
+        "notes": [
+          "VERSION NOTE: dated 2021 and written for CT-AI v1.0; ISTQB still links it from the v2.0 page. Not a source for v2.0 content."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-genai-syllabus",
+      "certificationId": "ct-genai",
+      "certificationName": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "appliesTo": [
+        "ct-genai"
+      ],
+      "targetSyllabusVersion": "v1.1",
+      "documentType": "syllabus",
+      "officialTitle": "CT-GenAI - Syllabus v1.1",
+      "actualVersion": "v1.1",
+      "publicationDate": "2026-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=6295",
+      "directUrl": null,
+      "directory": "ct-genai/v1.1",
+      "filename": "ISTQB-CT-GenAI-Syllabus-v1.1.pdf",
+      "localPath": "references/istqb/ct-genai/v1.1/ISTQB-CT-GenAI-Syllabus-v1.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 939799,
+      "sha256": "b507d433eee2bcb9914321785e22cbf201ab215df003dbeb7f75ec93e9945b86",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Generative AI",
+          "V1.1"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-genai-sample-exam-a-questions",
+      "certificationId": "ct-genai",
+      "certificationName": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "appliesTo": [
+        "ct-genai"
+      ],
+      "targetSyllabusVersion": "v1.1",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "CT-GenAI Sample Exam A Questions v1.1",
+      "actualVersion": "1.1",
+      "publicationDate": "2026-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=6309",
+      "directUrl": null,
+      "directory": "ct-genai/v1.1",
+      "filename": "ISTQB-CT-GenAI_Sample-Exam-A-Questions_v1.1.pdf",
+      "localPath": "references/istqb/ct-genai/v1.1/ISTQB-CT-GenAI_Sample-Exam-A-Questions_v1.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 375715,
+      "sha256": "4e4c0d1fd5528c394f93dc48779f8690cebe989447f86a405fe815d14a17ae7e",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 1.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-genai-sample-exam-a-answers",
+      "certificationId": "ct-genai",
+      "certificationName": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "appliesTo": [
+        "ct-genai"
+      ],
+      "targetSyllabusVersion": "v1.1",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "CT-GenAI Sample Exam A Answers v1.1",
+      "actualVersion": "1.1",
+      "publicationDate": "2026-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=6301",
+      "directUrl": null,
+      "directory": "ct-genai/v1.1",
+      "filename": "ISTQB-CT-GenAI_Sample-Exam-A-Answers_v1.1.pdf",
+      "localPath": "references/istqb/ct-genai/v1.1/ISTQB-CT-GenAI_Sample-Exam-A-Answers_v1.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 580046,
+      "sha256": "df97bdcaa378b483a66ebba0fb4f4e5846557a7fc493746ca6289d072f10fd2f",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 1.1."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-genai-release-notes",
+      "certificationId": "ct-genai",
+      "certificationName": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "appliesTo": [
+        "ct-genai"
+      ],
+      "targetSyllabusVersion": "v1.1",
+      "documentType": "release-notes",
+      "officialTitle": "CT-GenAI Release Notes v1.1",
+      "actualVersion": "1.1",
+      "publicationDate": "2026-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9550",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-GenAI_v1.1_Release_Notes.pdf",
+      "directory": "ct-genai/v1.1",
+      "filename": "ISTQB-CT-GenAI_v1.1_Release_Notes.pdf",
+      "localPath": "references/istqb/ct-genai/v1.1/ISTQB-CT-GenAI_v1.1_Release_Notes.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 79041,
+      "sha256": "37a52ba8adb70a768ed9dac671485ae41d1a9360c387a58c6b8d7424ed30dc88",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Release Notes",
+          "Version 1.1"
+        ],
+        "notes": [
+          "Describes the v1.0 -> v1.1 changes."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "No conditions-of-use text in the document; ISTQB copyright applies (all rights reserved by default)."
+      }
+    },
+    {
+      "key": "ct-genai-accreditation-guidelines",
+      "certificationId": "ct-genai",
+      "certificationName": "Certified Tester Specialist Level - Testing with Generative AI (CT-GenAI)",
+      "appliesTo": [
+        "ct-genai"
+      ],
+      "targetSyllabusVersion": "v1.1",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "CT-GenAI - Accredition Guidelines v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2025-06-10",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=6305",
+      "directUrl": null,
+      "directory": "ct-genai/v1.1",
+      "filename": "CT-GenAI-Accredition-Guidelines-v1.0-1.pdf",
+      "localPath": "references/istqb/ct-genai/v1.1/CT-GenAI-Accredition-Guidelines-v1.0-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 208566,
+      "sha256": "a79040a858261381c5179652a06198bb8f94e8073b045911583c8185d61db53c",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "CT-GenAI"
+        ],
+        "notes": [
+          "VERSION NOTE: written for syllabus v1.0; no v1.1 guidelines published."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "Copyright notice states the document 'may be copied in its entirety, or extracts made, if the source is acknowledged'. No explicit public-redistribution licence; kept out of git as a conservative default."
+      }
+    },
+    {
+      "key": "ctal-tae-syllabus",
+      "certificationId": "ctal-tae",
+      "certificationName": "Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "appliesTo": [
+        "ctal-tae"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CTAL-TAE Syllabus v2.0",
+      "actualVersion": "v2.0",
+      "publicationDate": "2024-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3435",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "directory": "ctal-tae/v2.0",
+      "filename": "ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "localPath": "references/istqb/ctal-tae/v2.0/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 761643,
+      "sha256": "b6cce409fafd779fd5a854da2f3521a8273724214c5a4f92af89483f8c5d0809",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Test Automation Engineering",
+          "Version 2.0"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ctal-tae-sample-exam-questions",
+      "certificationId": "ctal-tae",
+      "certificationName": "Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "appliesTo": [
+        "ctal-tae"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTAL-TAE Sample Exam Questions v2.4",
+      "actualVersion": "2.4",
+      "publicationDate": "2026-05-12",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3437",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB_CTAL-TAE_Sample_Exam_Questions_v2.4-1.pdf",
+      "directory": "ctal-tae/v2.0",
+      "filename": "ISTQB_CTAL-TAE_Sample_Exam_Questions_v2.4-1.pdf",
+      "localPath": "references/istqb/ctal-tae/v2.0/ISTQB_CTAL-TAE_Sample_Exam_Questions_v2.4-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 395286,
+      "sha256": "f0b9409aa7ddd08924834e7098150c6b7c942fb7db43b0bc15d84d151bd8322a",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 2.4"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tae-sample-exam-answers",
+      "certificationId": "ctal-tae",
+      "certificationName": "Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "appliesTo": [
+        "ctal-tae"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTAL-TAE Sample Exam Answers v2.4",
+      "actualVersion": "2.4",
+      "publicationDate": "2026-05-12",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3438",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB_CTAL-TAE_Sample_Exam_Answers_v2.4-1.pdf",
+      "directory": "ctal-tae/v2.0",
+      "filename": "ISTQB_CTAL-TAE_Sample_Exam_Answers_v2.4-1.pdf",
+      "localPath": "references/istqb/ctal-tae/v2.0/ISTQB_CTAL-TAE_Sample_Exam_Answers_v2.4-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 497743,
+      "sha256": "66fd41b3f7238da3963208b6fa86de4eac2a36bbd651cbc5d912a978a2ef7543",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 2.4"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tae-accreditation-guidelines",
+      "certificationId": "ctal-tae",
+      "certificationName": "Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "appliesTo": [
+        "ctal-tae"
+      ],
+      "targetSyllabusVersion": "v2.0",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "ISTQB CTAL-TAE Accreditation Guidelines v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2024-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3443",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Accreditation_Guidelines_v1.0.pdf",
+      "directory": "ctal-tae/v2.0",
+      "filename": "ISTQB_CTAL-TAE_Accreditation_Guidelines_v1.0.pdf",
+      "localPath": "references/istqb/ctal-tae/v2.0/ISTQB_CTAL-TAE_Accreditation_Guidelines_v1.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 149629,
+      "sha256": "1d6bece5e63f41d2669277c3abf0b0e441b7536ac5215d0cffabb699d45af680",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "Test Automation Engineering"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ctal-tm-syllabus",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CTAL-TM Syllabus v3.0",
+      "actualVersion": "v3.0",
+      "publicationDate": "2024-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3445",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/08/ISTQB_CTAL-TM_Syllabus_v3.0.pdf",
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB_CTAL-TM_Syllabus_v3.0.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB_CTAL-TM_Syllabus_v3.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 623953,
+      "sha256": "f785b904e52df7a3617600fe58359f94a7fb791a0d1baecfe0e6db8d646cefa5",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Test Management",
+          "Version 3.0"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ctal-tm-sample-exam-a-questions",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTAL-TM Sample Exam A - Questions v1.3.3",
+      "actualVersion": "1.3.3",
+      "publicationDate": "2026-01-09",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3449",
+      "directUrl": null,
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB_CTAL-TM_Sample-Exam-Questions_SETA_v1.3.3.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB_CTAL-TM_Sample-Exam-Questions_SETA_v1.3.3.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 441692,
+      "sha256": "7b1512baa9c34808d95be0f66060b9189e4eedcf215e5f9839f733929fd74111",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.3.3"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 3.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tm-sample-exam-a-answers",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTAL-TM Sample Exam A - Answers v1.3.3",
+      "actualVersion": "1.3.3",
+      "publicationDate": "2026-01-09",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3451",
+      "directUrl": null,
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB_CTAL-TM_Sample-Exam-Answers_SETA-v1.3.3.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB_CTAL-TM_Sample-Exam-Answers_SETA-v1.3.3.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 461871,
+      "sha256": "ccfc22895fc406d3ad43b8b29903ff23db4f3237575ede2bb949412cd35ebb8e",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.3.3"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 3.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tm-sample-exam-b-questions",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CTAL-TM Sample Exam B - Questions v1.1",
+      "actualVersion": "1.1",
+      "publicationDate": "2026-09-29",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9612",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/10/ISTQB-CTAL-TM-Sample-Exam-B-Questions-v1.1.pdf",
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB-CTAL-TM-Sample-Exam-B-Questions-v1.1.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB-CTAL-TM-Sample-Exam-B-Questions-v1.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 379658,
+      "sha256": "728d5b72a7db63836f77b6f4bf594bf65956427d520cafcf6cc4bfca8efed754",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set B",
+          "Version 1.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 3.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tm-sample-exam-b-answers",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CTAL-TM Sample Exam B - Answers v1.1",
+      "actualVersion": "1.1",
+      "publicationDate": "2026-09-29",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9614",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/10/ISTQB-CTAL-TM-Sample-Exam-B-Answers-v1.1.pdf",
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB-CTAL-TM-Sample-Exam-B-Answers-v1.1.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB-CTAL-TM-Sample-Exam-B-Answers-v1.1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 287479,
+      "sha256": "aa2967b9f600f355e446032c2b54dd30dedc6ead3fcd441fd989e9b0ff10d5f1",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set B",
+          "Version 1.1"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 3.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ctal-tm-accreditation-guidelines",
+      "certificationId": "ctal-tm",
+      "certificationName": "Certified Tester Advanced Level Test Management (CTAL-TM)",
+      "appliesTo": [
+        "ctal-tm"
+      ],
+      "targetSyllabusVersion": "v3.0",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "ISTQB CTAL-TM Accreditation Guidelines v3.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2023-12-13",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3459",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TM_Accreditation-Guidelines_v3.0.pdf",
+      "directory": "ctal-tm/v3.0",
+      "filename": "ISTQB_CTAL-TM_Accreditation-Guidelines_v3.0.pdf",
+      "localPath": "references/istqb/ctal-tm/v3.0/ISTQB_CTAL-TM_Accreditation-Guidelines_v3.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 221944,
+      "sha256": "bce94229b38061ca5da33969d17f80919f6dedc4da0614c0862a0ff9692179f2",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "Test Management"
+        ],
+        "notes": [
+          "Filename says v3.0 (the syllabus version); the document itself is version 1.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "Document is marked 'proprietary and confidential material of ISTQB' with unauthorized reproduction prohibited, although it also carries a copy-with-acknowledgement notice. Treated as restricted."
+      }
+    },
+    {
+      "key": "ct-qdo-syllabus",
+      "certificationId": "ct-qdo",
+      "certificationName": "Certified Tester Quality in DevOps (CT-QDO)",
+      "appliesTo": [
+        "ct-qdo"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "syllabus",
+      "officialTitle": "CT-QDO Syllabus v1.0",
+      "actualVersion": "v1.0",
+      "publicationDate": "2026-04-17",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9630",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-QDO-Syllabus-v1.0-EN-1.pdf",
+      "directory": "ct-qdo/v1.0",
+      "filename": "ISTQB-CT-QDO-Syllabus-v1.0-EN-1.pdf",
+      "localPath": "references/istqb/ct-qdo/v1.0/ISTQB-CT-QDO-Syllabus-v1.0-EN-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 347228,
+      "sha256": "45627f415af876f8be5608fa5b985f2520a0e1796e9b3f4de9c23e5883e62309",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Quality in DevOps",
+          "v1.0"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-qdo-sample-exam-questions",
+      "certificationId": "ct-qdo",
+      "certificationName": "Certified Tester Quality in DevOps (CT-QDO)",
+      "appliesTo": [
+        "ct-qdo"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "CT-QDO Sample Exam Questions v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2026-04-17",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9633",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-QDO-Sample-Exam-Questions-v1.0-EN-1.pdf",
+      "directory": "ct-qdo/v1.0",
+      "filename": "ISTQB-CT-QDO-Sample-Exam-Questions-v1.0-EN-1.pdf",
+      "localPath": "references/istqb/ct-qdo/v1.0/ISTQB-CT-QDO-Sample-Exam-Questions-v1.0-EN-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 128232,
+      "sha256": "8df9b7aff266d56c870cb73d326e78d51326a6f2e705159d054140f628bcd5d6",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Quality in DevOps",
+          "Questions"
+        ],
+        "notes": [
+          "States compatibility with syllabus v1.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-qdo-sample-exam-answers",
+      "certificationId": "ct-qdo",
+      "certificationName": "Certified Tester Quality in DevOps (CT-QDO)",
+      "appliesTo": [
+        "ct-qdo"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "CT-QDO Sample Exam Answers v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2026-04-17",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9636",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-QDO-Sample-Exam-Answers-v1.0-EN-1.pdf",
+      "directory": "ct-qdo/v1.0",
+      "filename": "ISTQB-CT-QDO-Sample-Exam-Answers-v1.0-EN-1.pdf",
+      "localPath": "references/istqb/ct-qdo/v1.0/ISTQB-CT-QDO-Sample-Exam-Answers-v1.0-EN-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 163632,
+      "sha256": "b3e26535157790be6db5d025831443e926cb8c8e59ffada49c0d4291b1ee87e4",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Quality in DevOps",
+          "Answers"
+        ],
+        "notes": [
+          "States compatibility with syllabus v1.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-qdo-accreditation-guidelines",
+      "certificationId": "ct-qdo",
+      "certificationName": "Certified Tester Quality in DevOps (CT-QDO)",
+      "appliesTo": [
+        "ct-qdo"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "CT-QDO Accreditation Guidelines v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2026-04-17",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=9639",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/05/ISTQB-CT-QDO-Accreditation-Guidelines-v1.0-EN-1.pdf",
+      "directory": "ct-qdo/v1.0",
+      "filename": "ISTQB-CT-QDO-Accreditation-Guidelines-v1.0-EN-1.pdf",
+      "localPath": "references/istqb/ct-qdo/v1.0/ISTQB-CT-QDO-Accreditation-Guidelines-v1.0-EN-1.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 155995,
+      "sha256": "cb93a4a68bdfd9d3f90302db904cc0ca45ec6509dcc3651e75ac4d62ecd10504",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Quality in DevOps",
+          "Accreditation Guidelines"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "No conditions-of-use text in the document; ISTQB copyright applies (all rights reserved by default)."
+      }
+    },
+    {
+      "key": "ct-tas-syllabus",
+      "certificationId": "ct-tas",
+      "certificationName": "Certified Tester Test Automation Strategy (CT-TAS)",
+      "appliesTo": [
+        "ct-tas"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CT-TAS Syllabus v1.0",
+      "actualVersion": "v1.0",
+      "publicationDate": "2024-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3571",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-TAS_Syllabus_v1.0.pdf",
+      "directory": "ct-tas/v1.0",
+      "filename": "ISTQB_CT-TAS_Syllabus_v1.0.pdf",
+      "localPath": "references/istqb/ct-tas/v1.0/ISTQB_CT-TAS_Syllabus_v1.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 809051,
+      "sha256": "252899112b216f7aa892b920ad0fe873cc17ed573ae5aa3509680a6c8271bb22",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Test Automation Strategy",
+          "Version 1.0"
+        ],
+        "notes": []
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-tas-sample-exam-questions",
+      "certificationId": "ct-tas",
+      "certificationName": "Certified Tester Test Automation Strategy (CT-TAS)",
+      "appliesTo": [
+        "ct-tas"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CT-TAS Sample Exam Questions v1.2",
+      "actualVersion": "1.2",
+      "publicationDate": "2024-10-15",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3572",
+      "directUrl": "https://istqb.org/wp-content/uploads/2025/01/ISTQB_CT-TAS_Sample_Exam_Questions_v1.2.pdf",
+      "directory": "ct-tas/v1.0",
+      "filename": "ISTQB_CT-TAS_Sample_Exam_Questions_v1.2.pdf",
+      "localPath": "references/istqb/ct-tas/v1.0/ISTQB_CT-TAS_Sample_Exam_Questions_v1.2.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 317067,
+      "sha256": "293885ed262af8db01a2d7df0ff245d90ace7f93283b4de31061b1d34b6e5f2a",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.2"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 1.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-tas-sample-exam-answers",
+      "certificationId": "ct-tas",
+      "certificationName": "Certified Tester Test Automation Strategy (CT-TAS)",
+      "appliesTo": [
+        "ct-tas"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CT-TAS Sample Exam Answers v1.2",
+      "actualVersion": "1.2",
+      "publicationDate": "2024-10-15",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3573",
+      "directUrl": "https://istqb.org/wp-content/uploads/2025/01/ISTQB_CT-TAS_Sample_Exam_Answers_v1.2.pdf",
+      "directory": "ct-tas/v1.0",
+      "filename": "ISTQB_CT-TAS_Sample_Exam_Answers_v1.2.pdf",
+      "localPath": "references/istqb/ct-tas/v1.0/ISTQB_CT-TAS_Sample_Exam_Answers_v1.2.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 388218,
+      "sha256": "acbe8ec43d3c3d493c31a17608dbc37b78ebce002c0ed52fdee84873c440e365",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.2"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 1.0."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-tas-accreditation-guidelines",
+      "certificationId": "ct-tas",
+      "certificationName": "Certified Tester Test Automation Strategy (CT-TAS)",
+      "appliesTo": [
+        "ct-tas"
+      ],
+      "targetSyllabusVersion": "v1.0",
+      "documentType": "accreditation-guidelines",
+      "officialTitle": "ISTQB CT-TAS Accreditation Guidelines v1.0",
+      "actualVersion": "1.0",
+      "publicationDate": "2024-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3576",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-TAS_Accreditation_Guidelines_v1.0.pdf",
+      "directory": "ct-tas/v1.0",
+      "filename": "ISTQB_CT-TAS_Accreditation_Guidelines_v1.0.pdf",
+      "localPath": "references/istqb/ct-tas/v1.0/ISTQB_CT-TAS_Accreditation_Guidelines_v1.0.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 170987,
+      "sha256": "9e88786ec330ec1f10152e053a4770f49f884abc76ecc65b880b9cf346df0900",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Accreditation Guidelines",
+          "Test Automation Strategy"
+        ],
+        "notes": [
+          "Source defect: body heading reads 'Test Automation Engineering Accreditation Guidelines' although the title and scope are CT-TAS."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "ct-mat-syllabus",
+      "certificationId": "ct-mat",
+      "certificationName": "Certified Tester Mobile Application Testing (CT-MAT)",
+      "appliesTo": [
+        "ct-mat"
+      ],
+      "targetSyllabusVersion": "v1.0 (2019)",
+      "documentType": "syllabus",
+      "officialTitle": "ISTQB CT-MAT Syllabus v1.0 2019",
+      "actualVersion": "2019",
+      "publicationDate": "2019-05-03",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3551",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-MAT_Syllabus_v1.0_2019.pdf",
+      "directory": "ct-mat/v1.0-2019",
+      "filename": "ISTQB-CT-MAT_Syllabus_v1.0_2019.pdf",
+      "localPath": "references/istqb/ct-mat/v1.0-2019/ISTQB-CT-MAT_Syllabus_v1.0_2019.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 461528,
+      "sha256": "b640ca59f0f38132228ba7d62e70113b0fcb4234a1d9b633cfef7c2932e6fec3",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Mobile Application Testing",
+          "Version 2019"
+        ],
+        "notes": [
+          "VERSION NOTE: the document calls itself 'Version 2019'; it carries no 'v1.0' label. The ISTQB page lists it as 'Syllabus v1.0 2019'."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "Copyright notice states the document 'may be copied in its entirety, or extracts made, if the source is acknowledged'. No explicit public-redistribution licence; kept out of git as a conservative default."
+      }
+    },
+    {
+      "key": "ct-mat-sample-exam-a-questions",
+      "certificationId": "ct-mat",
+      "certificationName": "Certified Tester Mobile Application Testing (CT-MAT)",
+      "appliesTo": [
+        "ct-mat"
+      ],
+      "targetSyllabusVersion": "v1.0 (2019)",
+      "documentType": "sample-exam-questions",
+      "officialTitle": "ISTQB CT-MAT Sample Exam A - Questions v1.3",
+      "actualVersion": "1.3",
+      "publicationDate": "2023-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3553",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-MAT_Sample-Exam-A-Questions_v1.3.pdf",
+      "directory": "ct-mat/v1.0-2019",
+      "filename": "ISTQB_CT-MAT_Sample-Exam-A-Questions_v1.3.pdf",
+      "localPath": "references/istqb/ct-mat/v1.0-2019/ISTQB_CT-MAT_Sample-Exam-A-Questions_v1.3.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 373657,
+      "sha256": "c90fb5366ea4f544bdf6c78b2e795ffecd3a0f5d23360bad13fada514ee162d7",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.3"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2019."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "ct-mat-sample-exam-a-answers",
+      "certificationId": "ct-mat",
+      "certificationName": "Certified Tester Mobile Application Testing (CT-MAT)",
+      "appliesTo": [
+        "ct-mat"
+      ],
+      "targetSyllabusVersion": "v1.0 (2019)",
+      "documentType": "sample-exam-answers",
+      "officialTitle": "ISTQB CT-MAT Sample Exam A - Answers v1.3",
+      "actualVersion": "1.3",
+      "publicationDate": "2023-04-27",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3554",
+      "directUrl": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-MAT_Sample-Exam-A-Answers_v1.3.pdf",
+      "directory": "ct-mat/v1.0-2019",
+      "filename": "ISTQB_CT-MAT_Sample-Exam-A-Answers_v1.3.pdf",
+      "localPath": "references/istqb/ct-mat/v1.0-2019/ISTQB_CT-MAT_Sample-Exam-A-Answers_v1.3.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 388958,
+      "sha256": "d6dafdd14784f6a064a98e0b888f39814989be1d72534eee128e09481f0580b0",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Sample Exam set A",
+          "Version 1.3"
+        ],
+        "notes": [
+          "States compatibility with syllabus version 2019."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB.",
+        "note": "Do not reproduce these questions or explanations verbatim in the app's question bank; write original, source-grounded items."
+      }
+    },
+    {
+      "key": "shared-exam-structures-and-rules",
+      "certificationId": "shared",
+      "certificationName": null,
+      "appliesTo": [
+        "ctfl",
+        "ct-ai",
+        "ct-genai",
+        "ctal-tae",
+        "ctal-tm",
+        "ct-qdo",
+        "ct-tas",
+        "ct-mat"
+      ],
+      "targetSyllabusVersion": null,
+      "documentType": "exam-structures-and-rules",
+      "officialTitle": "ISTQB Exam Structures and Rules v1.2",
+      "actualVersion": "1.2",
+      "publicationDate": "2025-05-02",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3829",
+      "directUrl": null,
+      "directory": "shared",
+      "filename": "ISTQB_Exam-Structures-and-Rules_v1.2.pdf",
+      "localPath": "references/istqb/shared/ISTQB_Exam-Structures-and-Rules_v1.2.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 113883,
+      "sha256": "caca1b3aa513e93637f20145fabfc18cc666880c522239dbcc5b3a0d0a5f80fa",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Exam Structures and Rules",
+          "Version 1.2"
+        ],
+        "notes": [
+          "Applies to Foundation, Advanced and Specialist syllabi."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    },
+    {
+      "key": "shared-exam-structure-tables",
+      "certificationId": "shared",
+      "certificationName": null,
+      "appliesTo": [
+        "ctfl",
+        "ct-ai",
+        "ct-genai",
+        "ctal-tae",
+        "ctal-tm",
+        "ct-qdo",
+        "ct-tas",
+        "ct-mat"
+      ],
+      "targetSyllabusVersion": null,
+      "documentType": "exam-structure-tables",
+      "officialTitle": "ISTQB Exam Structures & Rules Tables v1.21",
+      "actualVersion": "1.21",
+      "publicationDate": "2026-11-09",
+      "language": "en",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "downloadUrl": "https://istqb.org/?sdm_process_download=1&download_id=3832",
+      "directUrl": "https://istqb.org/wp-content/uploads/2026/11/ISTQB_Exam-Structure-Tables_v1.21.pdf",
+      "directory": "shared",
+      "filename": "ISTQB_Exam-Structure-Tables_v1.21.pdf",
+      "localPath": "references/istqb/shared/ISTQB_Exam-Structure-Tables_v1.21.pdf",
+      "downloadDate": "2026-12-13",
+      "sizeBytes": 252273,
+      "sha256": "be64bc55e7f98757fcdc3201d9403cb15776b1b518d2af2f3d9a290f17f7257a",
+      "validation": {
+        "status": "validated",
+        "checkedOn": "2026-12-13",
+        "checks": [
+          "official host istqb.org (download link taken from the official certification page)",
+          "valid PDF header and %%EOF trailer; size equals Content-Length",
+          "pdfinfo parses the file; page count > 0",
+          "title, version, language, date and copyright read from the document text (pages 1-4)",
+          "sha256 recorded"
+        ],
+        "expectText": [
+          "Exam Structures",
+          "tables"
+        ],
+        "notes": [
+          "Per-syllabus exam tables (question counts, K-level distribution, duration, pass mark)."
+        ]
+      },
+      "redistribution": {
+        "publicRedistributionPermitted": false,
+        "committedToGit": false,
+        "includeInProductionBuild": false,
+        "terms": "ISTQB copyright notice: extracts for non-commercial use may be copied if the source is acknowledged; individuals may use the document as the basis for articles and books with acknowledgement of ISTQB and the authors; accredited training providers may use it for courses; any other use is prohibited without prior written approval of ISTQB."
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "certificationId": "ctfl",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page. Corrections are folded into syllabus v4.0.1 (revision history: 'Errata').",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-ai",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-genai",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/gen-ai/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ctal-tae",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ctal-tm",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-qdo",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-tas",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-mat",
+      "documentType": "errata",
+      "reason": "No separate errata document is published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-ai",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ctal-tae",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ctal-tm",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-advanced-level-test-management-ctal-tm-v3-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-qdo",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-quality-in-devops-ct-qdo/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-tas",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-test-automation-strategy-ct-tas/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ct-mat",
+      "documentType": "release-notes",
+      "reason": "No release notes are published on the official page.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-mobile-application-testing-ct-mat/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "ctfl",
+      "documentType": "release-notes (v4.0.1)",
+      "reason": "Only v4.0 release notes are published; v4.0.1 changes are listed only as 'Errata' in the syllabus revision history.",
+      "sourcePage": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    },
+    {
+      "certificationId": "shared",
+      "documentType": "glossary download",
+      "reason": "No official downloadable glossary; referenced by URL instead (see glossary).",
+      "sourcePage": "https://glossary.istqb.org/",
+      "checkedOn": "2026-12-13",
+      "blocks": []
+    }
+  ],
+  "acquisition": {
+    "completedOn": "2026-12-13",
+    "documents": 43,
+    "syllabiValidated": 8,
+    "summary": "All 8 target syllabi and all officially published supporting documents acquired and validated. No newer official versions than the pinned targets."
+  },
+  "certificationIndex": "https://istqb.org/certifications/"
+}
