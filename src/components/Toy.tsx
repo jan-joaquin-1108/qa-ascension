@@ -7,7 +7,7 @@ import { motionReduced } from "../app/motion.ts";
 import { body as newBody, isSettled, poke, step, type Bounds } from "../app/toy-physics.ts";
 import { play, vary } from "../app/sound.ts";
 import type { Avatar as AvatarData } from "../schemas/save.ts";
-import { Avatar, type Expression, type Pose } from "./Avatar.tsx";
+import { Avatar, type Expression } from "./Avatar.tsx";
 import { ToyContext, type ToyApi } from "./toy-context.ts";
 
 const H = 150; // the toy's size on screen, px
@@ -37,7 +37,6 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
   const [out, setOut] = useState(false);
   const [returned, setReturned] = useState(0);
   const [expression, setExpression] = useState<Expression | undefined>();
-  const [pose, setPose] = useState<Pose>("idle");
   const wrap = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLDivElement>(null);
   const sim = useRef({
@@ -126,8 +125,9 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
       }
       // Hands trail behind the movement and the face shifts against it, each on its own spring.
       const v = s.mode === "drag" ? s.dragV : { x: s.body.vx, y: s.body.vy };
-      const hx = clamp(-v.x * 0.022, 36);
-      const hy = clamp(-v.y * 0.022, 36);
+      // Hands hang back from the direction of travel: flung up-left, they trail down-right.
+      const hx = clamp(-v.x * 0.03, 48);
+      const hy = clamp(-v.y * 0.03, 48);
       follow(s.handL, hx, hy, 150, 10, dt);
       follow(s.handR, hx * 0.85, hy * 0.85, 110, 9, dt);
       follow(s.face, clamp(-v.x * 0.007, 10), clamp(-v.y * 0.007, 10), 220, 15, dt);
@@ -136,7 +136,6 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
       const now = performance.now();
       if (s.exprUntil && now > s.exprUntil) showExpression(undefined);
       const flying = s.mode === "free" && Math.hypot(s.body.vx, s.body.vy) > 600;
-      setPose(flying ? "cheer" : "idle");
       if (flying && !s.expr) showExpression("fly", 250);
       render();
       const still = [s.handL, s.handR, s.face].every((t) => Math.abs(t.x) + Math.abs(t.y) + Math.abs(t.vx) + Math.abs(t.vy) < 0.5);
@@ -305,7 +304,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
             style={{ width: W, height: H }}
           >
             <div ref={figure} className="toy-figure size-full drop-shadow-[0_12px_14px_rgb(0_0_0/0.18)]">
-              <Avatar avatar={avatar} pose={pose} expression={expression} toy={false} className={`h-full ${expression === "dizzy" ? "is-dizzy" : ""}`} />
+              <Avatar avatar={avatar} expression={expression} toy={false} className={`h-full ${expression === "dizzy" ? "is-dizzy" : ""}`} />
             </div>
           </div>
         </div>

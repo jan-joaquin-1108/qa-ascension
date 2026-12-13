@@ -89,6 +89,27 @@ describe("squish toy", () => {
     pointer("pointerup", 0, 0);
   });
 
+  it("flung up-left, its hands trail down-right while it flies (hands stay at its sides, not raised)", () => {
+    cy.get("main svg.peek").then(($el) => {
+      const r = $el[0]!.getBoundingClientRect();
+      const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+      pointer("pointerdown", x, y, $el[0]);
+      for (let i = 1; i <= 6; i++) {
+        pointer("pointermove", x + 60 - i * 30, y + 300 - i * 30);
+        cy.wait(16);
+      }
+      pointer("pointerup", x + 60 - 180, y + 300 - 180);
+    });
+    cy.get(".toy-figure").should(($f) => {
+      const v = (n: string) => parseFloat(getComputedStyle($f[0]!).getPropertyValue(n));
+      for (const hand of ["l", "r"]) {
+        expect(v(`--hand-${hand}-x`), `${hand} hand trails right`).to.be.greaterThan(5);
+        expect(v(`--hand-${hand}-y`), `${hand} hand trails down`).to.be.greaterThan(5);
+      }
+    });
+    cy.get("[data-toy] image[href*='-hand-open']").should("have.length", 2);
+  });
+
   it("a thrown toy keeps moving after it is let go, and stays on screen", () => {
     cy.get("main svg.peek").then(($el) => {
       const r = $el[0]!.getBoundingClientRect();
