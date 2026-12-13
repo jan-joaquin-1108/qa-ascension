@@ -36,8 +36,13 @@ export function makeLookup(names: TermName[]): (text: string) => string | undefi
 
 /** Every term in `text`, skipping terms already in `seen` and adding the ones it finds (first
  *  appearance only). `skip` is a term never to match, e.g. the one a sheet is about. */
+/** Names that contain a term but aren't one: the app's own name ("QA" in it isn't quality assurance). */
+const NOT_TERMS = /QA Ascension/gu;
+
 export function findTerms(text: string, matcher: RegExp, lookup: (t: string) => string | undefined, seen: Set<string>, skip?: string): Match[] {
   const out: Match[] = [];
+  // Blank out names first, keeping every other character at its offset.
+  text = text.replace(NOT_TERMS, (n) => " ".repeat(n.length));
   matcher.lastIndex = 0;
   for (const m of text.matchAll(matcher)) {
     const id = lookup(m[0]);

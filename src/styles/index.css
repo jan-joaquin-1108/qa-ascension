@@ -18,6 +18,7 @@
   --color-reward: #ffd6b8; /* XP, levels, achievements (fills) */
   --color-on-reward: #202020;
   --color-reward-ink: #985535; /* reward-coloured text and icons (soft brown) */
+  --color-term: #3f6fa6; /* glossary words (muted slate blue): 4.5:1 on surround/panel/inset, 3:1 against ink */
   --color-success: #17744b; /* correct answers, mastery */
   --color-on-success: #ffffff;
   --color-danger: #b3243d; /* wrong answers, warnings */
@@ -44,6 +45,7 @@
   --color-reward: #ffd3b3;
   --color-on-reward: #1f1f1f;
   --color-reward-ink: #eda382;
+  --color-term: #6491c4; /* 4.5:1 on surround/panel/inset; 2.9:1 against ink (3:1 isn't reachable on inset) */
   --color-success: #5fcf98;
   --color-on-success: #0b2117;
   --color-danger: #ff8a9c;
@@ -157,11 +159,9 @@ html[data-motion="reduce"] *::after {
 .coin-fly { opacity: 0; animation: coin-fly 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 /* Glossary terms (src/components/Glossary.tsx): a dotted underline and a faint wash, drawn as a
    highlight so the text itself is untouched. */
+/* Glossary words: blue text only, no underline or wash (the owner's choice). */
 ::highlight(glossary-term) {
-  background-color: color-mix(in srgb, var(--color-reward) 45%, transparent);
-  text-decoration: underline dotted 2px;
-  text-decoration-color: var(--color-reward-ink);
-  text-underline-offset: 4px;
+  color: var(--color-term);
 }
 html.on-term, html.on-term * { cursor: pointer !important; }
 /* Collapsible areas on the campaign map: the body grows from 0 to its height. */
@@ -223,6 +223,7 @@ html.on-term, html.on-term * { cursor: pointer !important; }
    phones, from the right on wider screens. */
 .drawer { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
 .drawer::backdrop { background: transparent; }
+.drawer:focus-visible { outline: none; } /* focused on open; it covers the screen, so no ring */
 .drawer-veil { position: absolute; inset: 0; opacity: 0; background: rgb(30 30 30 / 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: opacity var(--slow) var(--ease-in); }
 .drawer-panel { position: absolute; inset: auto 0 0 0; max-height: 88dvh; overflow-y: auto; transform: translateY(100%); transition: transform var(--slow) var(--ease-in); }
 @media (min-width: 640px) {

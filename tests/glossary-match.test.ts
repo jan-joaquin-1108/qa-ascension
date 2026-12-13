@@ -19,6 +19,14 @@ const lookup = makeLookup(names);
 const ids = (text: string, seen = new Set<string>(), skip?: string) => findTerms(text, matcher, lookup, seen, skip).map((m) => m.id);
 
 describe("glossary matching", () => {
+  it("never marks the app's own name, but still marks the term elsewhere, at the right place", () => {
+    expect(ids("QA Ascension")).toEqual([]);
+    const text = "QA Ascension helps with QA.";
+    const [m] = findTerms(text, matcher, lookup, new Set());
+    expect(text.slice(m!.start, m!.end)).toBe("QA");
+    expect(m!.start).toBe(24);
+  });
+
   it("prefers the longer term at the same place", () => {
     expect(ids("A test objective is not a test object.")).toEqual(["test-objective", "test-object"]);
     expect(ids("Root cause analysis finds the root cause.")).toEqual(["rca", "root-cause"]);
