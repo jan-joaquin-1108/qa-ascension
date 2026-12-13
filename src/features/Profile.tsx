@@ -116,7 +116,7 @@ export function Profile() {
               {counts("mastered")} mastered · {counts("proficient")} proficient · {counts("learning")} learning ·{" "}
               {counts("not-started")} not started, of {studied.length} learning objectives ({withContent.size} have quests so far).
             </p>
-            <div className="mt-3 overflow-x-auto">
+            <div className="mt-3 overflow-x-auto rounded-lg" tabIndex={0} role="region" aria-label="Mastery by learning objective">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Mastery per learning objective</caption>
                 <thead className="text-mist-400">

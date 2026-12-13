@@ -13,7 +13,7 @@ A personal, offline-first learning game for ISTQB® syllabi: React + TypeScript 
 | `npm run dev` | Dev server |
 | `npm run check` | Content validation, type check, unit tests, production build. Run before every commit. |
 | `npm test` | Vitest unit, integration and component tests |
-| `npm run test:e2e` | Builds, serves the build, and runs Cypress (`-- --no-build` to reuse `dist/`) |
+| `npm run test:e2e` | Builds, serves the build, and runs Cypress: journey, accessibility/layout audits (iPhone 15, 320px, desktop), offline (`-- --no-build` to reuse `dist/`) |
 | `npm run content:validate` | Schema, integrity and traceability checks; fails if `coverage.json` is stale |
 | `npm run content:coverage` | Regenerate each package's `coverage.json` after content changes |
 | `npm run references:restore` | Download the pinned ISTQB PDFs (git-ignored) |
@@ -48,6 +48,7 @@ Node 22.18 or later (scripts use Node's built-in TypeScript type stripping).
 - Game progression (XP) and knowledge mastery stay independent. XP must never raise mastery.
 - Persisted shapes are versioned. Changing one needs a new Dexie version and a save-file migration (`src/persistence/save.ts`). Never lose player progress.
 - Add dependencies only when native code is clearly worse (see `docs/decisions/0002-minimal-dependencies.md`).
-- Accessibility is required: keyboard use, visible focus, contrast, reduced motion, 44px touch targets, and a usable game without audio, animation or art.
+- Accessibility is required: keyboard use, visible focus, contrast, reduced motion, 44px touch targets, and a usable game without audio, animation or art. `cypress/e2e/accessibility.cy.ts` enforces axe, overflow and touch-target checks on every screen; a new screen or state gets added there.
+- iPhone is a primary target: respect safe areas (`env(safe-area-inset-*)`), keep form text at 16px or more (stops iOS zooming in), and do not rely on hover.
 - Don't weaken or delete tests to get green. Don't claim a test result you didn't run.
 - Never commit secrets or the reference PDFs. Don't push or deploy without the owner's approval.

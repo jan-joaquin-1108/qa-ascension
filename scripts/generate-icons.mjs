@@ -41,12 +41,14 @@ function inStar(x, y, cx, cy, r) {
   return inPoly(x, y, pts);
 }
 
-function colorAt(x, y) {
+function colorAt(x, y, opaque = false) {
   const dx = x - 0.5;
   const dy = y - 0.5;
   const d = Math.hypot(dx, dy);
-  if (d > 0.5) return null; // transparent outside the disc (maskable safe zone keeps the art inside 80%)
-  if (d > 0.46) return RING;
+  if (!opaque) {
+    if (d > 0.5) return null; // transparent outside the disc
+    if (d > 0.46) return RING;
+  }
   if (inStar(x, y, 0.5, 0.15, 0.075)) return STAR;
   if (inPoly(x, y, snow)) return STAR;
   if (inPoly(x, y, peakShadow)) return GOLD_DARK;
@@ -56,7 +58,8 @@ function colorAt(x, y) {
   return BG.map((c, i) => Math.round(c + t * ([44, 30, 58][i] - c)));
 }
 
-function render(size) {
+// `scale` < 1 shrinks the artwork toward the centre (maskable icons must keep it in the inner 80%).
+function render(size, opaque = false, scale = 1) {
   const SS = 4; // supersampling for smooth edges
   const raw = Buffer.alloc(size * (size * 4 + 1));
   for (let py = 0; py < size; py++) {
@@ -65,7 +68,9 @@ function render(size) {
       let r = 0, g = 0, b = 0, a = 0;
       for (let sy = 0; sy < SS; sy++)
         for (let sx = 0; sx < SS; sx++) {
-          const c = colorAt((px + (sx + 0.5) / SS) / size, (py + (sy + 0.5) / SS) / size);
+          const u = 0.5 + ((px + (sx + 0.5) / SS) / size - 0.5) / scale;
+          const v = 0.5 + ((py + (sy + 0.5) / SS) / size - 0.5) / scale;
+          const c = colorAt(u, v, opaque);
           if (c) { r += c[0]; g += c[1]; b += c[2]; a += 255; }
         }
       const n = SS * SS;
@@ -133,5 +138,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 
 mkdirSync(OUT, { recursive: true });
 for (const size of [192, 512]) writeFileSync(path.join(OUT, `icon-${size}.png`), render(size));
+// iOS home-screen icon: full-bleed and opaque; iOS rounds the corners itself.
+writeFileSync(path.join(OUT, "apple-touch-icon.png"), render(180, true));
+// Maskable icon for Android: opaque background, art kept inside the central safe zone.
+writeFileSync(path.join(OUT, "icon-maskable-512.png"), render(512, true, 0.75));
 writeFileSync(path.join(OUT, "icon.svg"), svg);
 console.log(`icons written to ${path.relative(process.cwd(), OUT)}`);

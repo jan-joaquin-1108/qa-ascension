@@ -41,12 +41,24 @@ npm run dev                  # http://localhost:5173
 | `npm run preview` | Serve the production build |
 | `npm run check` | Content validation, type check, unit/integration/component tests, build |
 | `npm test` | Vitest suite |
-| `npm run test:e2e` | Build, serve and run the Cypress journeys (`-- --no-build` reuses `dist/`) |
+| `npm run test:e2e` | Build, serve and run Cypress: the player journey, accessibility and layout audits, and offline/install checks (`-- --no-build` reuses `dist/`) |
 | `npm run content:validate` | Content schema, integrity, traceability and coverage freshness |
 | `npm run content:coverage` | Regenerate coverage matrices after editing content |
 | `npm run references:restore` / `:verify` / `:check-updates` | Manage the pinned ISTQB documents ([details](references/istqb/README.md)) |
 
 For GitHub Pages, build with `BASE_PATH=/qa-ascension/ npm run build`. Nothing deploys automatically.
+
+## Quality checks
+
+- **Accessibility:** axe-core (WCAG 2.2 AA plus best practices) runs on every screen and every challenge state.
+- **Layout:** each screen is checked for sideways scrolling and for touch targets under 44×44 px. Checked sizes:
+  - iPhone 15 portrait (393×852) and landscape (852×393)
+  - a 320px small phone
+  - desktop (1280×900)
+- **Offline:** after a first visit, the test shuts the server down, then reloads, navigates, answers and saves through the service worker alone.
+- **Installable:** the web manifest, icons (including the iOS home-screen icon) and the iPhone viewport settings are checked.
+
+On iPhone, open the site in Safari, tap Share, then Add to Home Screen. The app then opens full screen and keeps working offline.
 
 ## Using the app
 

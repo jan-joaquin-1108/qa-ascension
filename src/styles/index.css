@@ -29,11 +29,34 @@
     color: var(--color-mist-200);
     font-family: var(--font-sans);
     line-height: 1.6;
+    background: var(--color-night-950);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Atmosphere on a fixed layer: iOS Safari ignores background-attachment: fixed. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
       radial-gradient(ellipse 120% 60% at 50% -10%, rgb(108 76 150 / 0.35), transparent 60%),
-      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(232 182 84 / 0.08), transparent 70%),
-      var(--color-night-950);
-    background-attachment: fixed;
+      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(232 182 84 / 0.08), transparent 70%);
+  }
+  /* iOS zooms into form fields with text smaller than 16px; keep them at 16px or more. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  button,
+  a,
+  label,
+  select {
+    touch-action: manipulation;
+  }
+  #root {
+    isolation: isolate;
   }
   h1, h2, h3 {
     font-family: var(--font-display);
