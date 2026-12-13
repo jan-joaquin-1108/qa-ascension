@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FlagButton } from "../components/FlagButton.tsx";
-import { Badge, Blocks, Button, LinkButton, PageTitle, Panel, ProgressBar } from "../components/ui.tsx";
+import { Badge, Blocks, Button, Eyebrow, LinkButton, PageTitle, Panel, ProgressBar } from "../components/ui.tsx";
 import { findLesson } from "../content/load.ts";
 import type { ContentKind } from "../schemas/content.ts";
 
@@ -38,50 +38,96 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       </Panel>
     );
   const { pkg, lesson } = found;
-  const unit = lesson.units[step]!;
-  const last = step === lesson.units.length - 1;
+  // Steps: 0 = intro (what you will learn), 1..n = one unit each, n + 1 = ready for the challenge.
+  const n = lesson.units.length;
   const los = pkg.syllabus.learningObjectives.filter((lo) => lesson.learningObjectives.includes(lo.id));
-  const kind = KIND_LABEL[unit.kind];
+  const eyebrow = `Quest · ${pkg.syllabus.shortName} §${lesson.section}`;
 
-  return (
-    <>
-      <PageTitle eyebrow={`Quest · ${pkg.syllabus.shortName} §${lesson.section}`} title={lesson.questName}>
-        {lesson.title}
-      </PageTitle>
-
-      {step === 0 && (
-        <Panel className="mb-5">
-          <h2 className="text-lg text-ink">Learning objectives</h2>
-          <ul className="mt-2 space-y-1">
+  if (step === 0)
+    return (
+      <>
+        <PageTitle eyebrow={eyebrow} title={lesson.questName}>
+          {lesson.title}
+        </PageTitle>
+        <Panel>
+          <h2 className="text-2xl text-ink">Learning objectives</h2>
+          <p className="mt-1 text-ink-muted">What this quest teaches, from the official syllabus.</p>
+          <ul className="mt-5 space-y-4">
             {los.map((lo) => (
-              <li key={lo.id} className="flex gap-2">
-                <span className="shrink-0 font-mono text-sm text-ink-muted">
+              <li key={lo.id}>
+                <span className="block font-mono text-sm text-ink-muted">
                   {lo.id} ({lo.kLevel})
                 </span>
-                <span>{lo.text}</span>
+                <span className="text-lg text-ink">{lo.text}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-ink-muted">{STATUS_LABEL[lesson.verification.status]}</p>
-          <p className="mt-3 text-sm text-ink-soft">
-            Already know this?{" "}
-            <a className="font-semibold text-ink underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
-              Skip straight to the challenge
-            </a>
-            .
+          <p className="mt-6 text-sm text-ink-muted">
+            {n} short parts · {lesson.minutes} min · {STATUS_LABEL[lesson.verification.status]}
           </p>
         </Panel>
-      )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button onClick={() => setStep(1)} className="grow sm:grow-0">
+            Begin the lesson
+          </Button>
+          <LinkButton to={`challenge/${lesson.id}`} variant="secondary">
+            Skip to the challenge
+          </LinkButton>
+        </div>
+      </>
+    );
 
-      <div className="mb-3 flex items-center gap-3">
-        <ProgressBar value={step + 1} max={lesson.units.length} label="Lesson progress" />
+  if (step > n)
+    return (
+      <>
+        <PageTitle eyebrow={eyebrow} title="Ready for the challenge?" focus>
+          You've finished the lesson. The challenge checks what stuck; anything you miss comes back once at the end.
+        </PageTitle>
+        {lesson.glossaryTerms.length > 0 && (
+          <Panel className="mb-6">
+            <h2 className="text-2xl text-ink">Look up in the ISTQB® Glossary</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {lesson.glossaryTerms.map((t) => (
+                <li key={t}>
+                  <a
+                    href={`https://glossary.istqb.org/en_US/search?term=${encodeURIComponent(t)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full bg-raised px-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-panel"
+                  >
+                    {t}
+                    <span className="sr-only"> (opens the official glossary in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+        <div className="flex flex-wrap gap-3">
+          <LinkButton to={`challenge/${lesson.id}`} className="grow animate-glow sm:grow-0">
+            Face the challenge
+          </LinkButton>
+          <Button variant="secondary" onClick={() => setStep(n)}>
+            Back
+          </Button>
+        </div>
+      </>
+    );
+
+  const unit = lesson.units[step - 1]!;
+  const kind = KIND_LABEL[unit.kind];
+  return (
+    <>
+      <Eyebrow className="mb-3">{lesson.questName}</Eyebrow>
+      <div className="mb-6 flex items-center gap-3">
+        <ProgressBar value={step} max={n} label="Lesson progress" />
         <span className="shrink-0 text-sm text-ink-muted">
-          {step + 1} / {lesson.units.length}
+          {step} / {n}
         </span>
       </div>
 
       <Panel as="article" className="animate-rise" key={unit.id}>
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge tone={kind.tone}>{kind.label}</Badge>
           {unit.sourceRefs.length > 0 && (
             <span className="text-xs text-ink-muted">
@@ -89,48 +135,21 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
             </span>
           )}
         </div>
-        <h2 ref={headingRef} tabIndex={-1} className="mb-4 text-2xl text-ink">
+        <h1 ref={headingRef} tabIndex={-1} className="mb-5 text-3xl leading-tight text-ink sm:text-4xl">
           {unit.title}
-        </h2>
+        </h1>
         <Blocks blocks={unit.body} />
-        <div className="mt-6 border-t border-line pt-3">
+        <div className="mt-8 border-t border-line pt-3">
           <FlagButton target={{ kind: "lesson-unit", id: `${lesson.id}/${unit.id}`, revision: lesson.verification.revision }} />
         </div>
       </Panel>
 
-      <div className="mt-5 flex flex-wrap justify-between gap-3">
-        <Button variant="secondary" disabled={step === 0} onClick={() => setStep((s) => s - 1)}>
+      <div className="mt-6 flex flex-wrap justify-between gap-3">
+        <Button variant="secondary" onClick={() => setStep((s) => s - 1)}>
           Back
         </Button>
-        {last ? (
-          <LinkButton to={`challenge/${lesson.id}`} className="animate-glow">
-            Face the challenge
-          </LinkButton>
-        ) : (
-          <Button onClick={() => setStep((s) => s + 1)}>Continue</Button>
-        )}
+        <Button onClick={() => setStep((s) => s + 1)}>{step === n ? "Finish the lesson" : "Continue"}</Button>
       </div>
-
-      {last && lesson.glossaryTerms.length > 0 && (
-        <Panel className="mt-6">
-          <h2 className="text-lg text-ink">Look up in the ISTQB® Glossary</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {lesson.glossaryTerms.map((t) => (
-              <li key={t}>
-                <a
-                  href={`https://glossary.istqb.org/en_US/search?term=${encodeURIComponent(t)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full bg-raised px-3 text-sm text-ink ring-1 ring-line hover:ring-ink"
-                >
-                  {t}
-                  <span className="sr-only"> (opens the official glossary in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
     </>
   );
 }

@@ -7,7 +7,9 @@ import { ACHIEVEMENTS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game
 import { MASTERY_RULES, objectiveMastery } from "../learning/mastery.ts";
 import { MASTERY_LABEL } from "./mastery-ui.tsx";
 
-export function Profile() {
+export type ProfileSection = "appearance" | "achievements" | "mastery";
+
+export function Profile({ section }: { section?: ProfileSection }) {
   const { player, attempts, updatePlayer } = useGame();
   if (!player)
     return (
@@ -21,39 +23,15 @@ export function Profile() {
   const lv = levelFromXp(player.xp);
   const equipped = UNLOCKABLE_COSMETICS.find((c) => c.id === player.equippedCosmetic);
 
-  return (
-    <>
-      <PageTitle eyebrow="Adventurer" title={player.name}>
-        <span className="text-ink-soft">{player.title}</span>
-      </PageTitle>
+  const masteredCount = content.packages.reduce((n, pkg) => n + pkg.syllabus.learningObjectives.filter((lo) => objectiveMastery(lo, attempts).level === "mastered").length, 0);
+  const objectiveCount = content.packages.reduce((n, pkg) => n + pkg.syllabus.learningObjectives.length, 0);
 
+  if (section === "appearance")
+    return (
+      <>
+        <PageTitle eyebrow={player.name} title="Appearance" />
       <Panel className="mb-5">
-        <div className="flex items-center gap-4">
-          <div aria-hidden="true" className="relative shrink-0 rounded-xl bg-inset px-2 pt-2">
-            <Avatar avatar={player.avatar} className="h-24" />
-            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-ink ring-2 ring-ink">
-              <Emblem id={player.crest} className="size-6" />
-            </span>
-            {equipped && (
-              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-ink ring-2 ring-ink">
-                <Emblem id={equipped.id} className="size-6" />
-              </span>
-            )}
-          </div>
-          <div className="flex-1">
-            <p className="font-display text-2xl text-ink">Level {lv.level}</p>
-            <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
-            <p className="mt-1 text-sm text-ink-muted">
-              {player.xp} XP total · {lv.toNext} XP to level {lv.level + 1}
-            </p>
-          </div>
-        </div>
-        <p className="mt-4 text-xs text-ink-muted">Experience reflects time and effort spent, not knowledge. See knowledge mastery below.</p>
-      </Panel>
-
-      <Panel className="mb-5">
-        <h2 className="text-xl text-ink">Appearance</h2>
-        <div className="mt-3">
+        <div>
           <AvatarPicker value={player.avatar} onChange={(avatar) => updatePlayer({ avatar })} />
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -89,10 +67,17 @@ export function Profile() {
           </Field>
         </div>
       </Panel>
+      </>
+    );
 
+  if (section === "achievements")
+    return (
+      <>
+        <PageTitle eyebrow={player.name} title="Achievements">
+          {Object.keys(player.achievements).length} of {ACHIEVEMENTS.length} earned
+        </PageTitle>
       <Panel className="mb-5">
-        <h2 className="text-xl text-ink">Achievements</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {ACHIEVEMENTS.map((a) => {
             const earned = player.achievements[a.id];
             return (
@@ -111,15 +96,23 @@ export function Profile() {
           })}
         </ul>
       </Panel>
+      </>
+    );
 
+  if (section === "mastery")
+    return (
+      <>
+        <PageTitle eyebrow={player.name} title="Knowledge mastery">
+          How well you know each official learning objective.
+        </PageTitle>
       {content.packages.map((pkg) => {
         const studied = pkg.syllabus.learningObjectives.map((lo) => ({ lo, m: objectiveMastery(lo, attempts) }));
         const withContent = new Set(pkg.lessons.flatMap((l) => l.learningObjectives));
         const counts = (level: string) => studied.filter((s) => s.m.level === level).length;
         return (
           <Panel key={pkg.syllabus.id} className="mb-5">
-            <h2 className="text-xl text-ink">Knowledge mastery · {pkg.syllabus.shortName} {pkg.syllabus.version}</h2>
-            <p className="mt-1 text-sm text-ink-soft">
+            <h2 className="text-2xl text-ink">{pkg.syllabus.shortName} {pkg.syllabus.version}</h2>
+            <p className="mt-1 text-ink-soft">
               {counts("mastered")} mastered · {counts("proficient")} proficient · {counts("learning")} learning ·{" "}
               {counts("not-started")} not started, of {studied.length} learning objectives ({withContent.size} have quests so far).
             </p>
@@ -164,6 +157,57 @@ export function Profile() {
           </Panel>
         );
       })}
+      </>
+    );
+
+  // The hub: who you are and how far you've come, with one door to each detail.
+  return (
+    <>
+      <div className="mb-8 flex flex-col items-center text-center sm:mb-10">
+        <Avatar avatar={player.avatar} peek="loop" className="h-40 sm:h-48" />
+        <h1 className="mt-4 text-4xl leading-[1.1] text-ink sm:text-6xl">{player.name}</h1>
+        <p className="mt-3 flex items-center gap-3 text-lg text-ink-soft sm:text-xl">
+          <span className="grid size-10 place-items-center rounded-full bg-panel text-ink">
+            <Emblem id={player.crest} className="size-6" title={`Crest: ${CRESTS.find((c) => c.id === player.crest)?.name ?? ""}`} />
+          </span>
+          {player.title}
+          {equipped && (
+            <span className="grid size-10 place-items-center rounded-full bg-panel text-ink">
+              <Emblem id={equipped.id} className="size-6" title={`Item: ${equipped.name}`} />
+            </span>
+          )}
+        </p>
+      </div>
+
+      <Panel className="mb-5">
+        <p className="font-display text-3xl text-ink">Level {lv.level}</p>
+        <div className="mt-3">
+          <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
+        </div>
+        <p className="mt-2 text-ink-muted">
+          {player.xp} XP total · {lv.toNext} XP to level {lv.level + 1}
+        </p>
+        <p className="mt-4 text-sm text-ink-muted">Experience reflects time and effort spent, not knowledge. Knowledge mastery is tracked separately.</p>
+      </Panel>
+
+      <nav aria-label="Profile" className="grid gap-3">
+        <Tile to="profile/mastery" className="p-5">
+          <span className="block font-display text-2xl text-ink">Knowledge mastery</span>
+          <span className="mt-1 block text-ink-soft">
+            {masteredCount} of {objectiveCount} learning objectives mastered
+          </span>
+        </Tile>
+        <Tile to="profile/achievements" className="p-5">
+          <span className="block font-display text-2xl text-ink">Achievements</span>
+          <span className="mt-1 block text-ink-soft">
+            {Object.keys(player.achievements).length} of {ACHIEVEMENTS.length} earned
+          </span>
+        </Tile>
+        <Tile to="profile/appearance" className="p-5">
+          <span className="block font-display text-2xl text-ink">Appearance</span>
+          <span className="mt-1 block text-ink-soft">Your adventurer, crest, title and item</span>
+        </Tile>
+      </nav>
     </>
   );
 }

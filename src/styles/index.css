@@ -84,7 +84,7 @@
   h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.01em;
     line-height: 1.15;
   }
   :focus-visible {
@@ -118,8 +118,20 @@ html[data-motion="reduce"] *::after {
   transition-duration: 0.001ms !important;
 }
 
+/* ---- Motion ---------------------------------------------------------------------------------
+   After panko.dk's motion language: things arrive fast and settle softly (--ease-in), leave by
+   gathering speed (--ease-out), over a slow 0.8 s; hovers are gentle 0.3 s fades. Our own values.
+   Everything here is switched off by the reduced-motion rules above. */
+:root {
+  --ease-in: cubic-bezier(0.2, 1, 0.35, 1);
+  --ease-out: cubic-bezier(0.8, 0, 0.2, 1);
+  --ease-roll: cubic-bezier(0.68, 0, 0.22, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.62, 1);
+  --slow: 0.8s;
+}
+
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes glow-pulse {
@@ -130,6 +142,69 @@ html[data-motion="reduce"] *::after {
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }
 }
-.animate-rise { animation: rise-in 0.35s ease-out both; }
+.animate-rise { animation: rise-in var(--slow) var(--ease-in) both; }
 .animate-glow { animation: glow-pulse 2.4s ease-in-out 2; }
 .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+
+/* Screen changes cross-fade, the new screen rising slightly (View Transitions, where supported). */
+::view-transition-old(root) { animation: 0.25s var(--ease-out) both vt-out; }
+::view-transition-new(root) { animation: 0.6s var(--ease-in) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Button label roll: on hover the label slides up and an identical copy rolls in from below. */
+.roll { display: inline-grid; overflow: hidden; }
+.roll > * { grid-area: 1 / 1; transition: transform 0.7s var(--ease-roll); }
+.roll > :last-child { transform: translateY(110%); }
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover > .roll > :first-child { transform: translateY(-110%); }
+  :is(a, button):hover > .roll > :last-child { transform: none; }
+}
+
+/* The peeking avatar (see src/components/Avatar.tsx). The head waits below the bottom edge of its
+   own box, pops up with a bounce when it comes into view, and its hands spring up after it.
+   In a loop it ducks down now and then and pops back. Tilt follows the pointer (or looks around
+   on touch screens) through --tilt-x and --tilt-r, set from script in small steps. */
+.av-head,
+.av-hands,
+.av-tilt {
+  transform-box: fill-box;
+}
+.av-tilt {
+  transform-origin: 50% 100%;
+  transform: translateX(var(--tilt-x, 0%)) rotate(var(--tilt-r, 0deg));
+}
+.peek .av-head { transform: translateY(105%); }
+.peek .av-hands { opacity: 0; transform: translateY(16%); transition: transform 0.35s var(--ease-spring), opacity 0.2s; }
+.peek.is-up .av-head { transform: none; animation: peek-pop 0.9s 0.15s both; }
+.peek.is-up .av-hands { opacity: 1; transform: none; transition-delay: 0.55s, 0.55s; }
+.peek.is-up.is-ducked .av-head { animation: peek-duck 0.75s 0.05s both; }
+.peek.is-up.is-ducked .av-hands { opacity: 0; transform: translateY(-8%); transition: transform 0.2s ease-out, opacity 0.15s 0.05s; transition-delay: 0s; }
+@keyframes peek-pop {
+  0% { transform: translateY(105%); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  44% { transform: translateY(-10%); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4); }
+  62% { transform: translateY(3%); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  78% { transform: translateY(-2%); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4); }
+  90% { transform: translateY(0.5%); animation-timing-function: ease-out; }
+  to { transform: none; }
+}
+@keyframes peek-duck {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  14% { transform: translateY(2%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  40% { transform: translateY(-12%); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.35); }
+  to { transform: translateY(105%); }
+}
+
+/* Slide-in panel over a blurred veil (Drawer in src/components/ui.tsx): a sheet from the bottom on
+   phones, from the right on wider screens. */
+.drawer { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.drawer::backdrop { background: transparent; }
+.drawer-veil { position: absolute; inset: 0; opacity: 0; background: rgb(30 30 30 / 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: opacity var(--slow) var(--ease-in); }
+.drawer-panel { position: absolute; inset: auto 0 0 0; max-height: 88dvh; overflow-y: auto; transform: translateY(100%); transition: transform var(--slow) var(--ease-in); }
+@media (min-width: 640px) {
+  .drawer-panel { inset: 0 0 0 auto; width: min(28rem, 100%); max-height: none; transform: translateX(100%); }
+}
+.drawer.is-open .drawer-veil { opacity: 1; }
+.drawer.is-open .drawer-panel { transform: none; }
+.drawer.is-closing .drawer-veil { transition: opacity var(--slow) var(--ease-out); }
+.drawer.is-closing .drawer-panel { transition: transform var(--slow) var(--ease-out); }

@@ -17,7 +17,7 @@ export function MainMenu() {
         <span className="absolute -left-8 top-2 animate-twinkle text-reward-ink">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
         {player ? (
-          <Avatar avatar={player.avatar} pose="cheer" className="h-32" />
+          <Avatar avatar={player.avatar} pose="cheer" peek="loop" className="h-36" />
         ) : (
           <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
         )}

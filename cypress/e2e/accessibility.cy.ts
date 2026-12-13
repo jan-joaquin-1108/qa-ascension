@@ -60,29 +60,48 @@ for (const [viewport, theme] of RUNS) {
       cy.contains("Begin your journey");
       auditPage(`${viewport} ${theme} menu (new player)`);
       cy.visit("/#/new");
-      auditPage(`${viewport} ${theme} new game`);
-      createPlayer();
+      auditPage(`${viewport} ${theme} new game: name`);
+      cy.get("#player-name").type("Ada");
+      cy.contains("button", "Next").click();
+      cy.contains("h1", "Build your adventurer");
+      auditPage(`${viewport} ${theme} new game: adventurer`);
+      cy.contains("button", "Next").click();
+      cy.contains("h1", "Choose your crest");
+      auditPage(`${viewport} ${theme} new game: crest`);
+      cy.contains("button", "Set out").click();
+      cy.contains("h1", "Choose a campaign");
       auditPage(`${viewport} ${theme} campaigns`);
       cy.visit("/#/campaign/ctfl");
       cy.contains("h1", "Realm of Foundations");
       auditPage(`${viewport} ${theme} campaign map`);
       cy.visit(`/#/lesson/${LESSON}`);
       cy.contains("Learning objectives");
-      auditPage(`${viewport} ${theme} lesson start`);
-      // Last unit shows the glossary links.
+      auditPage(`${viewport} ${theme} lesson intro`);
+      cy.contains("button", "Begin the lesson").click();
+      cy.get("article h1");
+      auditPage(`${viewport} ${theme} lesson part`);
+      cy.contains("button", "Report a problem").click();
+      cy.get("dialog.drawer.is-open");
+      auditPage(`${viewport} ${theme} report panel`);
+      cy.get("dialog.drawer").contains("button", "Cancel").click();
+      cy.get("dialog.drawer").should("not.have.attr", "open");
+      // The ready screen after the last part shows the glossary links.
       const toEnd = () =>
         cy.get("body").then(($b) => {
           if ($b.find("a:contains('Face the challenge')").length) return;
-          cy.contains("button", "Continue").click();
+          cy.contains("button", /Continue|Finish the lesson/).click();
           toEnd();
         });
       toEnd();
-      auditPage(`${viewport} ${theme} lesson end`);
-      cy.contains("button", "Report a problem").click();
-      auditPage(`${viewport} ${theme} report form`);
+      auditPage(`${viewport} ${theme} lesson ready`);
       cy.visit("/#/profile");
       cy.contains("Knowledge mastery");
       auditPage(`${viewport} ${theme} profile`);
+      for (const section of ["appearance", "achievements", "mastery"]) {
+        cy.visit(`/#/profile/${section}`);
+        cy.get("h1");
+        auditPage(`${viewport} ${theme} profile ${section}`);
+      }
       cy.visit("/#/settings");
       cy.contains("Your save");
       auditPage(`${viewport} ${theme} settings`);

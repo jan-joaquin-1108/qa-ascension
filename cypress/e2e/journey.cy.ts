@@ -48,9 +48,11 @@ describe("QA Ascension journey", () => {
     cy.visit("/");
     cy.contains("Begin your journey").click();
     cy.get("#player-name").type("Ada");
+    cy.contains("button", "Next").click();
     cy.contains("label", "Green").click();
     cy.contains("label", "Diamond").click();
     cy.contains("label", "Relaxed").click();
+    cy.contains("button", "Next").click();
     cy.contains("label", "Tower").click();
     cy.contains("button", "Set out").click();
 
@@ -58,13 +60,14 @@ describe("QA Ascension journey", () => {
     cy.contains("a", "Realm of Foundations").click();
     cy.contains("The Lantern of Purpose").click();
 
-    // Walk the lesson.
+    // Walk the lesson: intro, each part, then the ready screen.
     cy.contains("FL-1.1.1 (K1)");
-    cy.get("article h2").then(() => {
+    cy.contains("button", "Begin the lesson").click();
+    cy.get("article h1").then(() => {
       const walk = () =>
         cy.get("body").then(($b) => {
           if ($b.find("a:contains('Face the challenge')").length) return;
-          cy.contains("button", "Continue").click();
+          cy.contains("button", /Continue|Finish the lesson/).click();
           walk();
         });
       walk();
@@ -99,6 +102,7 @@ describe("QA Ascension journey", () => {
     cy.visit("/#/profile");
     cy.contains("Level 2");
     cy.contains("125 XP total");
+    cy.contains("a", "Appearance").click();
     cy.contains("label", "Title").find("select").select("Seeker of Purpose");
     cy.contains("Seeker of Purpose");
 
@@ -120,7 +124,7 @@ describe("QA Ascension journey", () => {
     cy.visit(`/#/campaign/ctfl`);
     cy.contains("Completed · best 7/8");
     // The chosen adventurer and crest survive the export/reset/import round trip.
-    cy.visit("/#/profile");
+    cy.visit("/#/profile/appearance");
     cy.get('input[name="avatar-color"][value="green"]').should("be.checked");
     cy.get('input[name="avatar-shape"][value="rhombus"]').should("be.checked");
     cy.get('input[name="avatar-face"][value="h"]').should("be.checked");

@@ -100,10 +100,14 @@ describe("App flow (real CTFL content, IndexedDB)", () => {
   it("creates a profile, completes the 1.1 quest with mistakes, and persists everything", async () => {
     const user = userEvent.setup();
     renderApp();
-    await screen.findByText("Begin your journey");
+    await screen.findByRole("link", { name: "Begin your journey" });
     go("#/new");
     await user.type(await screen.findByLabelText("Adventurer name"), "Ada");
-    await user.click(screen.getByText("Set out"));
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    await screen.findByRole("heading", { name: "Build your adventurer" });
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    await screen.findByRole("heading", { name: "Choose your crest" });
+    await user.click(screen.getByRole("button", { name: "Set out" }));
     await screen.findByText("Choose a campaign");
     expect(screen.getAllByText("Not yet built")).toHaveLength(7);
 

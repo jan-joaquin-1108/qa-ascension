@@ -1,5 +1,6 @@
 // Small shared UI building blocks.
-import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { motionReduced } from "../app/motion.ts";
 import { href } from "../app/router.ts";
 import type { Block } from "../schemas/content.ts";
 
@@ -13,23 +14,39 @@ const VARIANTS: Record<Variant, string> = {
   danger: "bg-danger text-on-danger hover:brightness-110 disabled:opacity-50",
 };
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 font-display text-lg font-bold transition disabled:cursor-not-allowed";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 font-display text-lg font-bold transition-colors duration-300 disabled:cursor-not-allowed";
 
-export function Button({ variant = "primary", className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
-  return <button type="button" className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest} />;
+/** The label twice: on hover the first rolls up and the copy (hidden from screen readers) rolls in. */
+function Roll({ children }: { children: ReactNode }) {
+  return (
+    <span className="roll">
+      <span className="inline-flex items-center gap-2">{children}</span>
+      <span className="inline-flex items-center gap-2" aria-hidden="true">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+export function Button({ variant = "primary", className = "", children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+  return (
+    <button type="button" className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest}>
+      <Roll>{children}</Roll>
+    </button>
+  );
 }
 
 export function LinkButton({ to, variant = "primary", className = "", children }: { to: string; variant?: Variant; className?: string; children: ReactNode }) {
   return (
     <a href={href(to)} className={`${BASE} ${VARIANTS[variant]} no-underline ${className}`}>
-      {children}
+      <Roll>{children}</Roll>
     </a>
   );
 }
 
 export function Panel({ children, className = "", as: Tag = "section" }: { children: ReactNode; className?: string; as?: "section" | "div" | "article" }) {
   return (
-    <Tag className={`rounded-xl border border-line bg-panel p-5 shadow-[var(--shadow-panel)] sm:p-6 ${className}`}>
+    <Tag className={`rounded-lg bg-panel p-5 sm:p-8 ${className}`}>
       {children}
     </Tag>
   );
@@ -55,7 +72,7 @@ export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?
     success: "bg-success text-on-success",
     danger: "bg-danger text-on-danger",
   };
-  return <span className={`inline-flex items-center rounded-md px-2 py-0.5 font-display text-sm font-bold leading-tight ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded px-2 py-0.5 font-display text-sm font-bold leading-tight ${tones[tone]}`}>{children}</span>;
 }
 
 /** Renders `**term**` emphasis inside content strings, with no HTML injection. */
@@ -78,7 +95,7 @@ export function RichText({ text }: { text: string }) {
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="max-w-prose space-y-4 text-[1.0625rem] leading-relaxed text-ink">
+    <div className="max-w-prose space-y-5 text-lg leading-relaxed text-ink">
       {blocks.map((b, i) =>
         typeof b === "string" ? (
           <p key={i}>
@@ -98,12 +115,20 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
+/** The page heading, in the large display size. With `focus`, the heading takes focus when shown,
+ *  so screen readers announce a new step of a multi-step screen. */
+export function PageTitle({ eyebrow, title, children, focus = false }: { eyebrow?: string; title: string; children?: ReactNode; focus?: boolean }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (focus) ref.current?.focus();
+  }, [focus, title]);
   return (
-    <header className="mb-6 animate-rise">
-      {eyebrow && <Eyebrow className="mb-1">{eyebrow}</Eyebrow>}
-      <h1 className="text-3xl text-ink sm:text-4xl">{title}</h1>
-      {children && <div className="mt-2 text-ink-soft">{children}</div>}
+    <header className="mb-8 animate-rise sm:mb-10">
+      {eyebrow && <Eyebrow className="mb-2">{eyebrow}</Eyebrow>}
+      <h1 ref={ref} tabIndex={focus ? -1 : undefined} className="text-4xl leading-[1.1] text-ink sm:text-6xl">
+        {title}
+      </h1>
+      {children && <div className="mt-3 text-lg text-ink-soft sm:text-xl">{children}</div>}
     </header>
   );
 }
@@ -125,7 +150,7 @@ const TILE_TONES: Record<TileTone, string> = {
   locked: "border-transparent bg-inset/70 text-ink-soft",
   uncharted: "border-dashed border-ink-muted/60 text-ink-soft",
 };
-const TILE_BASE = "block rounded-xl border px-4 py-3";
+const TILE_BASE = "block rounded-lg border px-4 py-3 transition-colors duration-300";
 
 /** A card inside a panel: a link when `to` is given, otherwise a plain block. */
 export function Tile({ to, tone = to ? "link" : "plain", className = "", children }: { to?: string; tone?: TileTone; className?: string; children: ReactNode }) {
@@ -146,7 +171,7 @@ export function Tile({ to, tone = to ? "link" : "plain", className = "", childre
 /** A radio button shown as a selectable card (the radio itself is visually hidden but keyboard-usable). */
 export function ChoiceTile({ name, value, checked, onChange, children, className = "" }: { name: string; value: string; checked: boolean; onChange: () => void; children: ReactNode; className?: string }) {
   return (
-    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink ${checked ? "border-ink bg-panel" : "border-line hover:border-ink-muted"} ${className}`}>
+    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 transition-colors duration-300 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink ${checked ? "border-ink bg-panel" : "border-line hover:border-ink-muted"} ${className}`}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
       {children}
     </label>
@@ -155,11 +180,11 @@ export function ChoiceTile({ name, value, checked, onChange, children, className
 
 type CalloutTone = "plain" | "strong" | "quote" | "success" | "warning";
 const CALLOUT_TONES: Record<CalloutTone, string> = {
-  plain: "rounded-xl bg-inset",
-  strong: "rounded-xl border-2 border-ink bg-inset",
-  quote: "rounded-xl border-l-4 border-ink-muted bg-inset text-ink",
-  success: "rounded-xl border-2 border-success bg-inset",
-  warning: "rounded-xl border-2 border-danger bg-inset",
+  plain: "rounded-lg bg-inset",
+  strong: "rounded-lg border-2 border-ink bg-inset",
+  quote: "rounded-lg border-l-4 border-ink-muted bg-inset text-ink",
+  success: "rounded-lg border-2 border-success bg-inset",
+  warning: "rounded-lg border-2 border-danger bg-inset",
 };
 
 /** A boxed note: scenario text, confirmations, feedback. Pass role/aria props through `attrs`. */
@@ -213,5 +238,62 @@ export function FileButton({ accept, onFile, children }: { accept: string; onFil
         }}
       />
     </label>
+  );
+}
+
+// ---- Drawer -----------------------------------------------------------------------------------
+
+/** A panel that slides in over a blurred veil: from the bottom on phones, from the right on wider
+ *  screens. A native modal <dialog>, so focus stays inside and Escape closes it. Clicking the veil
+ *  closes it too. The slide-out finishes before the dialog closes. */
+export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [shown, setShown] = useState(open);
+  const titleId = useId();
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open) {
+      setShown(true);
+      if (!d.open) d.showModal();
+      d.classList.remove("is-closing");
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
+      return;
+    }
+    if (!d.open) return;
+    d.classList.remove("is-open");
+    d.classList.add("is-closing");
+    const done = () => {
+      d.classList.remove("is-closing");
+      d.close();
+      setShown(false);
+    };
+    if (motionReduced()) return done();
+    const t = window.setTimeout(done, 800);
+    return () => clearTimeout(t);
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      className="drawer"
+      aria-labelledby={titleId}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+    >
+      <div className="drawer-veil" onClick={onClose} />
+      <div className="drawer-panel rounded-t-2xl bg-panel p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-none sm:p-8">
+        <div className="mb-4 flex items-start justify-between gap-4">
+          <h2 id={titleId} className="text-2xl text-ink">
+            {title}
+          </h2>
+          <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full bg-raised text-xl text-ink transition-colors duration-300 hover:bg-ink hover:text-panel" aria-label="Close">
+            ×
+          </button>
+        </div>
+        {shown && children}
+      </div>
+    </dialog>
   );
 }

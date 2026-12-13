@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useGame } from "../app/store.tsx";
 import type { ContentFlag } from "../schemas/save.ts";
-import { Button, Field, Select, TextArea } from "./ui.tsx";
+import { Button, Drawer, Field, Select, TextArea } from "./ui.tsx";
 
 const REASONS: { value: ContentFlag["reason"]; label: string }[] = [
   { value: "wrong-answer", label: "The answer looks wrong" },
@@ -20,40 +20,45 @@ export function FlagButton({ target }: { target: ContentFlag["target"] }) {
   const [note, setNote] = useState("");
   const already = flags.some((f) => !f.resolved && f.target.id === target.id && f.target.revision === target.revision);
 
-  if (already) return <p className="text-xs text-ink-muted">Reported. Thank you, this will be reviewed.</p>;
-  if (!open)
-    return (
-      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-ink">
-        Report a problem with this content
-      </button>
-    );
   return (
-    <form
-      className="mt-2 space-y-3 rounded-xl border border-line bg-inset/70 p-4" /* same look as Callout tone="plain"; a form needs its own element */
-      onSubmit={async (e) => {
-        e.preventDefault();
-        await flagContent({ target, reason, note: note.trim() });
-        setOpen(false);
-      }}
-    >
-      <Field label="What's wrong?">
-        <Select value={reason} onChange={(e) => setReason(e.target.value as ContentFlag["reason"])}>
-          {REASONS.map((r) => (
-            <option key={r.value} value={r.value}>
-              {r.label}
-            </option>
-          ))}
-        </Select>
-      </Field>
-      <Field label="Details (optional)">
-        <TextArea value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} rows={3} />
-      </Field>
-      <div className="flex gap-2">
-        <Button type="submit">Send report</Button>
-        <Button variant="ghost" onClick={() => setOpen(false)}>
-          Cancel
-        </Button>
-      </div>
-    </form>
+    <>
+      {already ? (
+        <p className="text-xs text-ink-muted">Reported. Thank you, this will be reviewed.</p>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-ink">
+          Report a problem with this content
+        </button>
+      )}
+      <Drawer open={open} onClose={() => setOpen(false)} title="Report a problem">
+        <form
+          className="space-y-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setOpen(false);
+            await flagContent({ target, reason, note: note.trim() });
+          }}
+        >
+          <p className="text-ink-soft">Reports stay on this device and are listed in Settings, so the content can be corrected.</p>
+          <Field label="What's wrong?">
+            <Select value={reason} onChange={(e) => setReason(e.target.value as ContentFlag["reason"])}>
+              {REASONS.map((r) => (
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label="Details (optional)">
+            <TextArea value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} rows={4} />
+          </Field>
+          <div className="flex flex-wrap gap-3">
+            <Button type="submit">Send report</Button>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </Drawer>
+    </>
   );
 }

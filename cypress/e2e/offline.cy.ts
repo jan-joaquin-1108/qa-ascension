@@ -43,6 +43,8 @@ describe("offline play", () => {
     cy.window().its("navigator.serviceWorker.controller").should("not.be.null");
     cy.visit(`${origin}/#/new`);
     cy.get("#player-name").type("Offline Ada");
+    cy.contains("button", "Next").click();
+    cy.contains("button", "Next").click();
     cy.contains("button", "Set out").click();
     cy.contains("h1", "Choose a campaign");
 
@@ -58,7 +60,7 @@ describe("offline play", () => {
     cy.window().then((win) => (win.location.hash = "#/campaign/ctfl"));
     cy.contains("The Lantern of Purpose").click();
     cy.contains("Learning objectives");
-    cy.contains("a", "Skip straight to the challenge").click();
+    cy.contains("a", "Skip to the challenge").click();
     // Answer whatever is first; correctness doesn't matter here, saving does.
     cy.get("article label:has(input)").first().click();
     cy.get("article").then(($a) => {
@@ -71,7 +73,7 @@ describe("offline play", () => {
     cy.reload();
     cy.window().then((win) => (win.location.hash = "#/profile"));
     cy.contains("Offline Ada");
-    cy.contains("Knowledge mastery");
+    cy.contains("a", "Knowledge mastery").click();
     cy.contains("td", /% of 1 question/);
   });
 });

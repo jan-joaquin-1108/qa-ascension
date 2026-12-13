@@ -70,7 +70,7 @@ export function App() {
     case "challenge":
       return <Layout back={{ to: `lesson/${route.lessonId}`, label: "Lesson" }}><ChallengeScreen key={route.lessonId} lessonId={route.lessonId} /></Layout>;
     case "profile":
-      return <Layout back={{ to: "", label: "Menu" }}><Profile /></Layout>;
+      return <Layout back={route.section ? { to: "profile", label: "Profile" } : { to: "", label: "Menu" }}><Profile key={route.section ?? "hub"} section={route.section} /></Layout>;
     case "settings":
       return <Layout back={{ to: "", label: "Menu" }}><Settings /></Layout>;
     case "not-found":

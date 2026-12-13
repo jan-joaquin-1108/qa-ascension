@@ -108,13 +108,13 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
           {!askedFirst && <Badge tone="info">Second chance</Badge>}
         </div>
         {item.scenario && (
-          <Callout tone="quote" className="mb-4">
+          <Callout tone="quote" className="mb-5 text-lg">
             <p>
               <RichText text={item.scenario} />
             </p>
           </Callout>
         )}
-        <h2 ref={questionRef} tabIndex={-1} className="mb-5 text-xl text-ink sm:text-2xl">
+        <h2 ref={questionRef} tabIndex={-1} className="mb-6 text-2xl leading-snug text-ink sm:text-3xl">
           <RichText text={item.stem} />
         </h2>
         <ItemView item={item} response={response} onChange={setResponse} evaluation={evaluation} />
@@ -152,7 +152,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
   return (
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
-        {player && <Avatar avatar={player.avatar} pose="cheer" className="mx-auto h-32 animate-rise" />}
+        {player && <Avatar avatar={player.avatar} pose="cheer" peek="peek" className="mx-auto h-36" />}
         <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-ink">
           Quest complete!
         </h1>

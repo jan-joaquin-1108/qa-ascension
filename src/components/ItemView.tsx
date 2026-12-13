@@ -32,7 +32,7 @@ interface Props {
 }
 
 const optionBase =
-  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink";
+  "flex min-h-14 w-full cursor-pointer items-start gap-3 rounded-lg border-2 bg-inset px-4 py-4 text-left text-lg transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink";
 
 function optionTone(selected: boolean, mark: "correct" | "wrong" | "missed" | null) {
   if (mark === "correct") return "border-success bg-success/8";
@@ -249,7 +249,7 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef, 
         <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-success" : "text-danger"}`}>
           {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
         </h3>
-        {avatar && <Avatar avatar={avatar} pose={evaluation.correct ? "cheer" : "think"} className="-my-2 h-16" />}
+        {avatar && <Avatar avatar={avatar} pose={evaluation.correct ? "cheer" : "think"} peek="peek" className="-my-2 h-20" />}
       </div>
       <p className="mt-2 text-ink">
         <RichText text={item.explanation} />

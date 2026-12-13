@@ -33,6 +33,10 @@ export function resetStorage(theme: Theme = "light") {
 export function createPlayer(name = "Ada") {
   cy.visit("/#/new");
   cy.get("#player-name").type(name);
+  cy.contains("button", "Next").click();
+  cy.contains("h1", "Build your adventurer");
+  cy.contains("button", "Next").click();
+  cy.contains("h1", "Choose your crest");
   cy.contains("button", "Set out").click();
   cy.contains("h1", "Choose a campaign");
 }
@@ -47,15 +51,25 @@ function describeViolations(violations: Result[]) {
 
 /** Waits for finite animations (fade-ins), so contrast is measured on final colours, not mid-fade. */
 export function waitForEntranceAnimations() {
-  cy.document({ log: false }).then((doc) =>
+  // Screen changes start their cross-fade a frame or two after the hash changes, so keep looking
+  // until no finite animation has been running for three frames in a row (or 10 s pass).
+  cy.window({ log: false }).then((win) =>
     cy.wrap(
-      Promise.all(
-        doc
-          .getAnimations()
-          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
-          .map((a) => a.finished.catch(() => undefined)),
-      ),
-      { log: false, timeout: 10000 },
+      new Cypress.Promise<void>((resolve) => {
+        const deadline = Date.now() + 10000;
+        let still = 0;
+        const check = () => {
+          const running = win.document
+            .getAnimations()
+            .filter((a) => a.playState !== "finished" && a.effect?.getComputedTiming().iterations !== Infinity);
+          still = running.length ? 0 : still + 1;
+          if (still >= 3 || Date.now() > deadline) return resolve();
+          if (running.length) Promise.all(running.map((a) => a.finished.catch(() => undefined))).then(() => win.requestAnimationFrame(check));
+          else win.requestAnimationFrame(check);
+        };
+        win.requestAnimationFrame(check);
+      }),
+      { log: false, timeout: 12000 },
     ),
   );
 }
