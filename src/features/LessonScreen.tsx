@@ -65,7 +65,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           <p className="mt-3 text-xs text-ink-muted">{STATUS_LABEL[lesson.verification.status]}</p>
           <p className="mt-3 text-sm text-ink-soft">
             Already know this?{" "}
-            <a className="text-accent-ink underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
+            <a className="font-semibold text-ink underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
               Skip straight to the challenge
             </a>
             .

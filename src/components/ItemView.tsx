@@ -32,7 +32,7 @@ interface Props {
 }
 
 const optionBase =
-  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink";
+  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink";
 
 function optionTone(selected: boolean, mark: "correct" | "wrong" | "missed" | null) {
   if (mark === "correct") return "border-success bg-success/8";

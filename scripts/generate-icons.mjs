@@ -11,9 +11,9 @@ import { fileURLToPath } from "node:url";
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "icons");
 
 const BG = [48, 48, 46]; // charcoal (top of the sky)
-const RING = [246, 96, 42]; // accent orange
-const GOLD = [246, 96, 42];
-const GOLD_DARK = [178, 60, 14];
+const RING = [255, 214, 177]; // reward peach
+const GOLD = [255, 214, 177];
+const GOLD_DARK = [214, 160, 120];
 const STAR = [255, 255, 255];
 const SKY_END = [22, 22, 22]; // near-black (bottom of the sky)
 

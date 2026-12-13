@@ -8,12 +8,12 @@ export function Layout({ children, back }: { children: ReactNode; back?: { to: s
   const { player } = useGame();
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pt-[max(1rem,env(safe-area-inset-top))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-panel">
         Skip to content
       </a>
       <nav aria-label="Main" className="mb-6 flex min-h-12 items-center justify-between gap-3">
         {back ? (
-          <a href={href(back.to)} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-accent-ink">
+          <a href={href(back.to)} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-ink">
             <span aria-hidden="true">←</span> {back.label}
           </a>
         ) : (

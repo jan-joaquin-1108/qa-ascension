@@ -152,7 +152,7 @@ export function Profile() {
               </table>
             </div>
             <details className="mt-4 text-sm text-ink-soft">
-              <summary className="min-h-11 cursor-pointer py-2 text-accent-ink">How mastery is calculated</summary>
+              <summary className="min-h-11 cursor-pointer py-2 font-semibold text-ink underline underline-offset-4">How mastery is calculated</summary>
               <p className="mt-2">
                 Each question counts once: by your most recent first answer to it. Second tries and repeats of the same question don't add
                 evidence. <strong>Proficient</strong> needs at least {MASTERY_RULES.proficientMinItems} different questions with

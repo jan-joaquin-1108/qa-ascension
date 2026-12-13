@@ -14,7 +14,7 @@ export function MainMenu() {
   return (
     <div className="flex flex-col items-center pt-6 text-center sm:pt-12">
       <div aria-hidden="true" className="relative mb-6">
-        <span className="absolute -left-8 top-2 animate-twinkle text-accent-ink">✦</span>
+        <span className="absolute -left-8 top-2 animate-twinkle text-reward-ink">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
         {player ? (
           <Avatar avatar={player.avatar} pose="cheer" className="h-32" />

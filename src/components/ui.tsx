@@ -6,8 +6,9 @@ import type { Block } from "../schemas/content.ts";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-accent text-on-accent hover:bg-accent-hover active:translate-y-px disabled:bg-raised disabled:text-ink-muted",
-  secondary: "border-2 border-ink bg-panel text-ink hover:bg-inset disabled:opacity-50",
+    "bg-ink text-panel hover:bg-ink-soft active:translate-y-px disabled:bg-raised disabled:text-ink-muted",
+  // Grey until touched, then charcoal: the main action is the only dark button at rest.
+  secondary: "bg-raised text-ink hover:bg-ink hover:text-panel disabled:opacity-50",
   ghost: "text-ink-soft hover:bg-inset hover:text-ink",
   danger: "bg-danger text-on-danger hover:brightness-110 disabled:opacity-50",
 };
@@ -45,7 +46,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
   );
 }
 
-/** Solid fills for states; `info` is a charcoal tag, so only the main button is orange. */
+/** Solid fills for states; `info` is a charcoal tag. */
 export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "info" | "reward" | "success" | "danger" }) {
   const tones = {
     muted: "bg-raised text-ink-soft",
@@ -111,7 +112,7 @@ export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; titl
 
 /** Small uppercase gold label above a heading or inside a tile ("AREA 1", "QUEST · 12 MIN"). */
 export function Eyebrow({ children, size = "sm", className = "" }: { children: ReactNode; size?: "sm" | "xs"; className?: string }) {
-  return <span className={`block font-display font-bold uppercase tracking-[0.12em] text-accent-ink ${size === "sm" ? "text-base" : "text-sm"} ${className}`}>{children}</span>;
+  return <span className={`block font-display font-bold uppercase tracking-[0.12em] text-ink-soft ${size === "sm" ? "text-base" : "text-sm"} ${className}`}>{children}</span>;
 }
 
 // ---- Tiles and callouts -----------------------------------------------------------------------
@@ -145,17 +146,17 @@ export function Tile({ to, tone = to ? "link" : "plain", className = "", childre
 /** A radio button shown as a selectable card (the radio itself is visually hidden but keyboard-usable). */
 export function ChoiceTile({ name, value, checked, onChange, children, className = "" }: { name: string; value: string; checked: boolean; onChange: () => void; children: ReactNode; className?: string }) {
   return (
-    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink ${checked ? "border-ink bg-panel" : "border-line hover:border-ink-muted"} ${className}`}>
+    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink ${checked ? "border-ink bg-panel" : "border-line hover:border-ink-muted"} ${className}`}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
       {children}
     </label>
   );
 }
 
-type CalloutTone = "plain" | "accent" | "quote" | "success" | "warning";
+type CalloutTone = "plain" | "strong" | "quote" | "success" | "warning";
 const CALLOUT_TONES: Record<CalloutTone, string> = {
   plain: "rounded-xl bg-inset",
-  accent: "rounded-xl border-2 border-ink bg-inset",
+  strong: "rounded-xl border-2 border-ink bg-inset",
   quote: "rounded-xl border-l-4 border-ink-muted bg-inset text-ink",
   success: "rounded-xl border-2 border-success bg-inset",
   warning: "rounded-xl border-2 border-danger bg-inset",
@@ -200,7 +201,7 @@ export function TextArea({ className = "", ...rest }: TextareaHTMLAttributes<HTM
 /** A file picker styled as a secondary button. */
 export function FileButton({ accept, onFile, children }: { accept: string; onFile: (file: File | undefined) => void; children: ReactNode }) {
   return (
-    <label className={`${BASE} ${VARIANTS.secondary} cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink`}>
+    <label className={`${BASE} ${VARIANTS.secondary} cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink`}>
       {children}
       <input
         type="file"

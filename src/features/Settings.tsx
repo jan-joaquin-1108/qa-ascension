@@ -98,7 +98,7 @@ export function Settings() {
         </div>
 
         {pendingImport && (
-          <Callout tone="accent" role="alertdialog" aria-labelledby="import-title" className="mt-4">
+          <Callout tone="strong" role="alertdialog" aria-labelledby="import-title" className="mt-4">
             <h3 id="import-title" className="text-lg text-ink">
               Replace current progress?
             </h3>
