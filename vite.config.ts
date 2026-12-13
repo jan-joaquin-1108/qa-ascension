@@ -13,7 +13,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icons/icon.svg", "icons/apple-touch-icon.png"],
+      includeAssets: ["icons/favicon-48.png", "icons/apple-touch-icon.png"],
       manifest: {
         name: "QA Ascension",
         short_name: "QA Ascension",

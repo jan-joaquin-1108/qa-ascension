@@ -17,6 +17,7 @@ describe("installable PWA", () => {
       });
     });
     cy.get('link[rel="apple-touch-icon"]').invoke("attr", "href").then((href) => cy.request(href as string).its("status").should("eq", 200));
+    cy.get('link[rel="icon"]').invoke("attr", "href").then((href) => cy.request(href as string).its("headers.content-type").should("include", "image/png"));
     cy.get('meta[name="viewport"]').should("have.attr", "content").and("include", "viewport-fit=cover");
     cy.get('meta[name="apple-mobile-web-app-capable"]').should("have.attr", "content", "yes");
   });

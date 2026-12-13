@@ -37,4 +37,4 @@ Pick colours for reading first and decoration second:
 
 - Every text role is checked at 4.5:1 or better on every surface in both themes; the Cypress
   accessibility audit runs both themes on a phone and on desktop.
-- The icon is charcoal and peach; the manifest uses the light page colour.
+- The icon is the owner's white JM mark on black (a placeholder, replacing the earlier charcoal-and-peach icon); the manifest uses the light page colour.
