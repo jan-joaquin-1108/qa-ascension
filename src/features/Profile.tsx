@@ -1,5 +1,5 @@
 import { useGame } from "../app/store.tsx";
-import { Badge, LinkButton, PageTitle, Panel, ProgressBar } from "../components/ui.tsx";
+import { Badge, Field, LinkButton, PageTitle, Panel, ProgressBar, Select, Tile } from "../components/ui.tsx";
 import { Emblem } from "../components/Emblem.tsx";
 import { content } from "../content/load.ts";
 import { ACHIEVEMENTS, CRESTS, levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
@@ -50,30 +50,26 @@ export function Profile() {
       <Panel className="mb-5">
         <h2 className="text-xl text-mist-200">Appearance</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-3">
-          <label className="block text-sm">
-            <span className="mb-1 block font-semibold">Crest</span>
-            <select value={player.crest} onChange={(e) => updatePlayer({ crest: e.target.value })} className="min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3">
+          <Field label="Crest">
+            <Select value={player.crest} onChange={(e) => updatePlayer({ crest: e.target.value })}>
               {CRESTS.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block font-semibold">Title</span>
-            <select value={player.title} onChange={(e) => updatePlayer({ title: e.target.value })} className="min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3">
+            </Select>
+          </Field>
+          <Field label="Title">
+            <Select value={player.title} onChange={(e) => updatePlayer({ title: e.target.value })}>
               {player.unlockedTitles.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block font-semibold">Equipped item</span>
-            <select
+            </Select>
+          </Field>
+          <Field label="Equipped item">
+            <Select
               value={player.equippedCosmetic ?? ""}
               onChange={(e) => updatePlayer({ equippedCosmetic: e.target.value || null })}
-              className="min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3"
               disabled={player.unlockedCosmetics.length === 0}
             >
               <option value="">None</option>
@@ -82,8 +78,8 @@ export function Profile() {
                   {c.name}
                 </option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </Field>
         </div>
       </Panel>
 
@@ -93,12 +89,14 @@ export function Profile() {
           {ACHIEVEMENTS.map((a) => {
             const earned = player.achievements[a.id];
             return (
-              <li key={a.id} className={`rounded-xl border p-4 ${earned ? "border-gold-400/60 bg-gold-400/5" : "border-night-600 opacity-70"}`}>
+              <li key={a.id}>
+                <Tile tone={earned ? "earned" : "locked"} className="h-full p-4">
                 <p className="flex items-center justify-between gap-2 font-display text-lg">
                   {a.name} {earned ? <Badge tone="gold">Earned</Badge> : <Badge>Locked</Badge>}
                 </p>
                 <p className="text-sm text-mist-300">{a.description}</p>
                 {earned && <p className="mt-1 text-xs text-mist-400">Earned {new Date(earned).toLocaleDateString()}</p>}
+                </Tile>
               </li>
             );
           })}

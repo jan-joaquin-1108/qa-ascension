@@ -1,5 +1,4 @@
-import { href } from "../app/router.ts";
-import { Badge, PageTitle } from "../components/ui.tsx";
+import { Badge, PageTitle, Tile } from "../components/ui.tsx";
 import { content } from "../content/load.ts";
 import { CAMPAIGNS } from "../game/campaigns.ts";
 
@@ -32,13 +31,13 @@ export function Campaigns() {
           return (
             <li key={c.syllabus} className="animate-rise" style={{ animationDelay: `${i * 40}ms` }}>
               {pkg ? (
-                <a href={href(`campaign/${c.syllabus}`)} className="block h-full rounded-2xl border border-gold-400/50 bg-night-800/80 p-5 no-underline transition-colors hover:border-gold-300 hover:bg-night-700/80">
+                <Tile to={`campaign/${c.syllabus}`} className="h-full p-5">
                   {body}
-                </a>
+                </Tile>
               ) : (
-                <div aria-disabled="true" className="h-full rounded-2xl border border-night-600/60 bg-night-900/60 p-5 opacity-75">
+                <Tile tone="locked" className="h-full p-5">
                   {body}
-                </div>
+                </Tile>
               )}
             </li>
           );

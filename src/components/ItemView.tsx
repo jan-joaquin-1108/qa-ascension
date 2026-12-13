@@ -2,7 +2,7 @@
 import { useId, useMemo, type Ref } from "react";
 import { scrambledOrder, shuffle, type Evaluation, type Response } from "../learning/evaluate.ts";
 import type { AssessmentItem } from "../schemas/content.ts";
-import { RichText } from "./ui.tsx";
+import { Callout, RichText, Select, TextInput } from "./ui.tsx";
 
 export function emptyResponse(item: AssessmentItem, random: () => number = Math.random): Response {
   switch (item.format) {
@@ -145,9 +145,9 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
                 <label htmlFor={`${name}-${p.id}`} className="block">
                   {p.text}
                 </label>
-                <select
+                <Select
                   id={`${name}-${p.id}`}
-                  className="mt-2 min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3 text-mist-200"
+                  className="mt-2"
                   value={chosen}
                   disabled={locked}
                   onChange={(e) => onChange({ format: "matching", pairs: { ...r.pairs, [p.id]: e.target.value } })}
@@ -158,7 +158,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
                       {c.text}
                     </option>
                   ))}
-                </select>
+                </Select>
                 {mark === "wrong" && <span className="mt-1 block text-sm text-emerald-glow">Correct match: {correctText}</span>}
                 <MarkLabel mark={mark === "correct" ? "correct" : null} />
               </div>
@@ -215,12 +215,13 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
           <label htmlFor={`${name}-num`} className="mb-2 block text-sm text-mist-400">
             Your answer{item.unit ? ` (${item.unit})` : ""}
           </label>
-          <input
+          <TextInput
+            size="lg"
             id={`${name}-num`}
             type="number"
             inputMode="decimal"
             step="any"
-            className="min-h-12 w-48 rounded-xl border border-night-600 bg-night-950 px-4 text-lg text-mist-200"
+            className="w-48"
             value={r.value ?? ""}
             disabled={locked}
             onChange={(e) => onChange({ format: "numeric", value: e.target.value === "" ? null : Number(e.target.value) })}
@@ -241,7 +242,7 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef }
       : [];
   const optionText = (id: string) => ("options" in item ? item.options.find((o) => o.id === id)?.text : id);
   return (
-    <div role="status" className={`mt-5 animate-rise rounded-2xl border p-5 ${evaluation.correct ? "border-emerald-glow/50 bg-emerald-glow/5" : "border-ember/50 bg-ember/5"}`}>
+    <Callout role="status" tone={evaluation.correct ? "success" : "warning"} className="mt-5 animate-rise p-5">
       <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-emerald-glow" : "text-ember"}`}>
         {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
       </h3>
@@ -260,6 +261,6 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef }
       <p className="mt-3 text-xs text-mist-400">
         {item.learningObjectives.join(", ")} · {item.kLevel} · Source: {sourceLabel} {item.sourceRefs.map((s) => `§${s.section}`).join(", ")}
       </p>
-    </div>
+    </Callout>
   );
 }

@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { navigate } from "../app/router.ts";
 import { useGame } from "../app/store.tsx";
-import { Button, PageTitle, Panel } from "../components/ui.tsx";
+import { Button, Callout, Field, FileButton, PageTitle, Panel, Select, TextInput } from "../components/ui.tsx";
 import { parseSave, saveFileName } from "../persistence/save.ts";
 import type { SaveFile } from "../schemas/save.ts";
 
@@ -20,7 +20,6 @@ export function Settings() {
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [pendingImport, setPendingImport] = useState<SaveFile | null>(null);
   const [confirmReset, setConfirmReset] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const onExport = async () => {
     try {
@@ -35,7 +34,6 @@ export function Settings() {
   const onFile = async (file: File | undefined) => {
     if (!file) return;
     const result = parseSave(await file.text());
-    if (fileRef.current) fileRef.current.value = "";
     if (!result.ok) return setMessage({ tone: "error", text: result.error });
     setMessage(null);
     setPendingImport(result.save);
@@ -54,18 +52,13 @@ export function Settings() {
       {player && (
         <Panel className="mb-5">
           <h2 className="text-xl text-mist-200">Comfort</h2>
-          <label className="mt-3 block max-w-xs text-sm">
-            <span className="mb-1 block font-semibold">Animations</span>
-            <select
-              value={player.settings.reducedMotion}
-              onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}
-              className="min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3"
-            >
+          <Field label="Animations" className="mt-3 max-w-xs">
+            <Select value={player.settings.reducedMotion} onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}>
               <option value="system">Follow my device setting</option>
               <option value="on">Reduce motion</option>
               <option value="off">Show animations</option>
-            </select>
-          </label>
+            </Select>
+          </Field>
         </Panel>
       )}
 
@@ -80,14 +73,13 @@ export function Settings() {
           <Button onClick={onExport} disabled={!player}>
             Export save file
           </Button>
-          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-night-700 px-5 font-semibold ring-1 ring-night-600 hover:bg-night-600 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-gold-300">
+          <FileButton accept="application/json,.json" onFile={onFile}>
             Import save file
-            <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
-          </label>
+          </FileButton>
         </div>
 
         {pendingImport && (
-          <div role="alertdialog" aria-labelledby="import-title" className="mt-4 rounded-xl border border-gold-400/60 bg-night-900/80 p-4">
+          <Callout tone="gold" role="alertdialog" aria-labelledby="import-title" className="mt-4">
             <h3 id="import-title" className="text-lg text-gold-300">
               Replace current progress?
             </h3>
@@ -110,7 +102,7 @@ export function Settings() {
                 Cancel
               </Button>
             </div>
-          </div>
+          </Callout>
         )}
       </Panel>
 
@@ -146,7 +138,7 @@ export function Settings() {
             <span className="mb-1 block">
               Type <strong>RESET</strong> to confirm
             </span>
-            <input value={confirmReset} onChange={(e) => setConfirmReset(e.target.value)} className="min-h-11 w-full rounded-lg border border-night-600 bg-night-950 px-3" />
+            <TextInput value={confirmReset} onChange={(e) => setConfirmReset(e.target.value)} />
           </label>
           <Button
             variant="danger"

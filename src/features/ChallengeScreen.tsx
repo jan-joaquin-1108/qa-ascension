@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useGame, type QuestResult } from "../app/store.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { emptyResponse, Feedback, ItemView } from "../components/ItemView.tsx";
-import { Badge, Button, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
+import { Badge, Button, Callout, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
 import { findLesson, nextLesson } from "../content/load.ts";
 import { levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
 import { evaluate, isAnswerComplete, type Evaluation, type Response } from "../learning/evaluate.ts";
@@ -107,9 +107,11 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
           {!askedFirst && <Badge tone="ember">Second chance</Badge>}
         </div>
         {item.scenario && (
-          <p className="mb-4 rounded-xl border-l-4 border-gold-600 bg-night-900/70 p-4 italic text-mist-300">
-            <RichText text={item.scenario} />
-          </p>
+          <Callout tone="quote" className="mb-4">
+            <p>
+              <RichText text={item.scenario} />
+            </p>
+          </Callout>
         )}
         <h2 ref={questionRef} tabIndex={-1} className="mb-5 text-xl text-mist-200 sm:text-2xl">
           <RichText text={item.stem} />

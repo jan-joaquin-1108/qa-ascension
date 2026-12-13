@@ -1,6 +1,5 @@
-import { href } from "../app/router.ts";
 import { useGame } from "../app/store.tsx";
-import { Badge, PageTitle, Panel } from "../components/ui.tsx";
+import { Badge, Eyebrow, PageTitle, Panel, Tile } from "../components/ui.tsx";
 import { content } from "../content/load.ts";
 import { objectiveMastery } from "../learning/mastery.ts";
 import { MasteryBadge } from "./mastery-ui.tsx";
@@ -25,7 +24,7 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
         {s.chapters.map((ch) => (
           <li key={ch.number}>
             <Panel>
-              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-gold-400">Area {ch.number}</p>
+              <Eyebrow>Area {ch.number}</Eyebrow>
               <h2 className="text-2xl text-mist-200">{ch.areaName}</h2>
               <p className="text-sm text-mist-400">
                 Chapter {ch.number}: {ch.title} · {ch.minutes} min of syllabus study time
@@ -37,11 +36,13 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                   const los = s.learningObjectives.filter((lo) => lo.section === sec.id);
                   if (!lessons.length)
                     return (
-                      <li key={sec.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-night-600 px-4 py-3 text-mist-400">
+                      <li key={sec.id}>
+                        <Tile tone="uncharted" className="flex flex-wrap items-center justify-between gap-2">
                         <span>
                           {sec.id} {sec.title}
                         </span>
                         <span className="text-xs">Uncharted · {los.length} objective{los.length === 1 ? "" : "s"}</span>
+                        </Tile>
                       </li>
                     );
                   return lessons.map((lesson) => {
@@ -49,10 +50,10 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                     const lessonLos = los.filter((lo) => lesson.learningObjectives.includes(lo.id));
                     return (
                     <li key={lesson.id}>
-                      <a href={href(`lesson/${lesson.id}`)} className="block rounded-xl border border-gold-400/50 bg-night-900/60 px-4 py-3 no-underline transition-colors hover:border-gold-300 hover:bg-night-700/70">
+                      <Tile to={`lesson/${lesson.id}`}>
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <span>
-                            <span className="block text-xs font-semibold uppercase tracking-wide text-gold-400">Quest · {lesson.minutes} min</span>
+                            <Eyebrow size="xs">Quest · {lesson.minutes} min</Eyebrow>
                             <span className="block font-display text-lg text-mist-200">{lesson.questName}</span>
                             <span className="block text-sm text-mist-300">
                               {sec.id} {lessons.length > 1 ? lesson.title : sec.title}
@@ -71,7 +72,7 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                             <MasteryBadge key={lo.id} id={lo.id} level={objectiveMastery(lo, attempts).level} />
                           ))}
                         </span>
-                      </a>
+                      </Tile>
                     </li>
                     );
                   });
