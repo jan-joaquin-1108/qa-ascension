@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { useGame } from "../app/store.tsx";
+import { Companion } from "../components/Avatar.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { Badge, Blocks, Button, Eyebrow, LinkButton, PageTitle, Panel, ProgressBar } from "../components/ui.tsx";
 import { findLesson } from "../content/load.ts";
@@ -20,6 +22,7 @@ const STATUS_LABEL = {
 
 export function LessonScreen({ lessonId }: { lessonId: string }) {
   const found = findLesson(lessonId);
+  const { player } = useGame();
   const [step, setStep] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -126,6 +129,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         </span>
       </div>
 
+      {player && <Companion key={`companion-${unit.id}`} avatar={player.avatar} />}
       <Panel as="article" className="animate-rise" key={unit.id}>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge tone={kind.tone}>{kind.label}</Badge>

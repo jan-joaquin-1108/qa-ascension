@@ -97,6 +97,36 @@ describe("App flow (real CTFL content, IndexedDB)", () => {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
 
+  it("shows the avatar once per screen: in the header badge only when the screen has none", async () => {
+    const user = userEvent.setup();
+    const { container } = renderApp();
+    await screen.findByRole("link", { name: "Begin your journey" });
+    go("#/new");
+    await user.type(await screen.findByLabelText("Adventurer name"), "Ada");
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    await user.click(await screen.findByRole("button", { name: "Next" }));
+    await user.click(await screen.findByRole("button", { name: "Set out" }));
+    await screen.findByText("Choose a campaign");
+    const bodies = (where: string) => container.querySelectorAll(`${where} image[href$="blue-squircle.png"]`).length;
+    // Campaigns: no avatar on the page, so the badge shows the head.
+    expect(bodies("nav")).toBe(1);
+    expect(bodies("main")).toBe(0);
+    // A lesson part: the avatar peeks over the panel, so the badge shows the crest.
+    go(`#/lesson/${content.packages.find((p) => p.syllabus.id === "ctfl")!.lessons[0]!.id}`);
+    await user.click(await screen.findByRole("button", { name: "Begin the lesson" }));
+    await waitFor(() => expect(bodies("main")).toBe(1));
+    expect(bodies("nav")).toBe(0);
+    // Every later part still shows just one (each part's avatar replaces the last one's).
+    for (let i = 0; i < 3; i++) {
+      await user.click(screen.getByRole("button", { name: "Continue" }));
+      await waitFor(() => expect(bodies("main")).toBe(1));
+    }
+    // Back on the map the head returns to the badge.
+    go("#/campaigns");
+    await screen.findByText("Choose a campaign");
+    await waitFor(() => expect(bodies("nav")).toBe(1));
+  });
+
   it("creates a profile, completes the 1.1 quest with mistakes, and persists everything", async () => {
     const user = userEvent.setup();
     renderApp();

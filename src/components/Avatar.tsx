@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motionReduced } from "../app/motion.ts";
 import { AvatarColor, AvatarFace, AvatarShape, type Avatar as AvatarData } from "../schemas/save.ts";
+import { useAvatarOnScreen } from "./AvatarPresence.tsx";
 import { ChoiceTile } from "./ui.tsx";
 
 export const COLOR_NAMES: Record<AvatarColor, string> = { blue: "Blue", green: "Green", yellow: "Yellow", pink: "Pink", purple: "Purple", red: "Red" };
@@ -106,7 +107,7 @@ export type Peek = "still" | "peek" | "loop";
 
 const UP_MS = 4200;
 const DOWN_MS = 1400;
-const STEP_MS = 80; // updates in small steps, for a hand-animated feel
+const WOBBLE_MS = 90; // how often each face part picks a new wobble target; it glides there every frame
 // Where the avatar glances on touch screens, which have no pointer to follow: [x, y], -1 … 1.
 const LOOKS: [number, number][] = [[0, -0.4], [-0.8, -0.1], [0.6, -0.8], [-0.3, 0.4], [0.9, -0.2], [0, -0.4]];
 
@@ -129,7 +130,7 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
     let currentY = 0;
     let shake = 0; // grows with pointer speed; makes the face parts wobble
     let lastStep = -1e9;
-    const wobblers = [...el.querySelectorAll<SVGGElement>("[data-wobble]")];
+    const wobblers = [...el.querySelectorAll<SVGGElement>("[data-wobble]")].map((node) => ({ node, x: 0, y: 0, tx: 0, ty: 0 }));
     const blink = () => {
       blinkTimer = window.setTimeout(() => {
         if (el.classList.contains("is-up")) {
@@ -149,16 +150,25 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
       current += (target - current) * 0.12;
       currentY += (targetY - currentY) * 0.12;
       shake *= 0.9;
-      if (t - lastStep >= STEP_MS) {
-        lastStep = t;
-        el.style.setProperty("--tilt-x", `${(current * 3).toFixed(1)}%`);
-        el.style.setProperty("--tilt-r", `${(current * 8).toFixed(1)}deg`);
-        el.style.setProperty("--look-x", current.toFixed(2));
-        el.style.setProperty("--look-y", currentY.toFixed(2));
-        const j = () => ((Math.random() - 0.5) * 2.4 * shake).toFixed(1);
-        for (const w of wobblers) w.setAttribute("transform", `translate(${j()} ${j()})`);
+      // Leaning and looking move smoothly, every frame.
+      el.style.setProperty("--tilt-x", `${(current * 3).toFixed(2)}%`);
+      el.style.setProperty("--tilt-r", `${(current * 8).toFixed(2)}deg`);
+      el.style.setProperty("--look-x", current.toFixed(3));
+      el.style.setProperty("--look-y", currentY.toFixed(3));
+      const pick = t - lastStep >= WOBBLE_MS;
+      if (pick) lastStep = t;
+      let settling = 0;
+      for (const w of wobblers) {
+        if (pick) {
+          w.tx = (Math.random() - 0.5) * 2.4 * shake;
+          w.ty = (Math.random() - 0.5) * 2.4 * shake;
+        }
+        w.x += (w.tx - w.x) * 0.25;
+        w.y += (w.ty - w.y) * 0.25;
+        settling += Math.abs(w.x) + Math.abs(w.y);
+        w.node.setAttribute("transform", `translate(${w.x.toFixed(2)} ${w.y.toFixed(2)})`);
       }
-      if (Math.abs(target - current) + Math.abs(targetY - currentY) + shake > 0.01) frame = requestAnimationFrame(tick);
+      if (Math.abs(target - current) + Math.abs(targetY - currentY) + shake + settling > 0.01) frame = requestAnimationFrame(tick);
     };
     const nudge = () => {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -209,6 +219,7 @@ function usePeek(ref: React.RefObject<SVGSVGElement | null>, mode: Peek) {
 /** A player character. Decorative unless `title` is given. With `hands={false}` only the head is drawn. */
 export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", className = "h-32", title }: { avatar: AvatarData; pose?: Pose; hands?: boolean; peek?: Peek; className?: string; title?: string }) {
   const ref = useRef<SVGSVGElement>(null);
+  useAvatarOnScreen(hands);
   const animated = hands && peek !== "still";
   usePeek(ref, animated ? peek : "still");
   const p = POSES[pose];
@@ -242,6 +253,7 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
 
 /** Colour, shape and face choosers; each option previews the result. */
 export function AvatarPicker({ value, onChange, name = "avatar" }: { value: AvatarData; onChange: (a: AvatarData) => void; name?: string }) {
+  useAvatarOnScreen();
   const group = (legend: string, cols: string, children: React.ReactNode) => (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold">{legend}</legend>
@@ -280,6 +292,17 @@ export function AvatarPicker({ value, onChange, name = "avatar" }: { value: Avat
           </ChoiceTile>
         )),
       )}
+    </div>
+  );
+}
+
+/** The avatar peeking over the top edge of the panel that follows it: it rises from the panel's
+ *  edge, centred on phones and at the right on wider screens. Give it a new `key` to make it pop
+ *  up again (each lesson part, each answer). */
+export function Companion({ avatar, pose = "idle" }: { avatar: AvatarData; pose?: Pose }) {
+  return (
+    <div className="flex justify-center sm:justify-end sm:pr-6">
+      <Avatar avatar={avatar} pose={pose} peek="peek" className="-mb-px h-24 sm:h-28" />
     </div>
   );
 }

@@ -1,12 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGame, type QuestResult } from "../app/store.tsx";
-import { Avatar } from "../components/Avatar.tsx";
+import { Companion } from "../components/Avatar.tsx";
 import { FlagButton } from "../components/FlagButton.tsx";
 import { emptyResponse, Feedback, ItemView } from "../components/ItemView.tsx";
-import { Badge, Button, Callout, LinkButton, PageTitle, Panel, ProgressBar, RichText } from "../components/ui.tsx";
+import {
+  Badge,
+  Button,
+  Callout,
+  LinkButton,
+  PageTitle,
+  Panel,
+  ProgressBar,
+  RichText,
+} from "../components/ui.tsx";
 import { findLesson, nextLesson } from "../content/load.ts";
 import { levelFromXp, UNLOCKABLE_COSMETICS } from "../game/progression.ts";
-import { evaluate, isAnswerComplete, type Evaluation, type Response } from "../learning/evaluate.ts";
+import {
+  evaluate,
+  isAnswerComplete,
+  type Evaluation,
+  type Response,
+} from "../learning/evaluate.ts";
 import { objectiveMastery } from "../learning/mastery.ts";
 import * as session from "../learning/session.ts";
 import { MasteryBadge } from "./mastery-ui.tsx";
@@ -25,12 +39,22 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
   const game = useGame();
   const items = useMemo(() => {
     const f = findLesson(lessonId);
-    return new Map(f ? f.pkg.items.filter((i) => f.lesson.challenge.includes(i.id)).map((i) => [i.id, i] as const) : []);
+    return new Map(
+      f
+        ? f.pkg.items
+            .filter((i) => f.lesson.challenge.includes(i.id))
+            .map((i) => [i.id, i] as const)
+        : [],
+    );
   }, [lessonId]);
-  const [state, setState] = useState(() => session.startSession(found?.lesson.challenge ?? []));
+  const [state, setState] = useState(() =>
+    session.startSession(found?.lesson.challenge ?? []),
+  );
   const itemId = session.currentItem(state);
   const item = itemId ? items.get(itemId) : undefined;
-  const [response, setResponse] = useState<Response | null>(() => (item ? emptyResponse(item) : null));
+  const [response, setResponse] = useState<Response | null>(() =>
+    item ? emptyResponse(item) : null,
+  );
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [xpEarned, setXpEarned] = useState(0);
   const [result, setResult] = useState<QuestResult | null>(null);
@@ -54,7 +78,15 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
   const { pkg, lesson } = found;
 
   if (result)
-    return <QuestComplete lessonId={lesson.id} result={result} questXp={xpEarned + result.xpGained} state={state} syllabus={pkg.syllabus.id} />;
+    return (
+      <QuestComplete
+        lessonId={lesson.id}
+        result={result}
+        questXp={xpEarned + result.xpGained}
+        state={state}
+        syllabus={pkg.syllabus.id}
+      />
+    );
   if (!item || !response) return null;
 
   const firstTry = askedFirst;
@@ -76,7 +108,11 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
     const advanced = session.advance(state);
     if (session.isDone(advanced)) {
       setSaving(true);
-      const r = await game.completeQuest({ lessonId: lesson.id, firstTryCorrect: session.firstTryCorrect(advanced), total: advanced.total });
+      const r = await game.completeQuest({
+        lessonId: lesson.id,
+        firstTryCorrect: session.firstTryCorrect(advanced),
+        total: advanced.total,
+      });
       setState(advanced);
       setResult(r);
       setSaving(false);
@@ -93,15 +129,33 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
   const answered = Object.keys(state.firstTry).length;
   return (
     <>
-      <PageTitle eyebrow={`Challenge · ${lesson.questName}`} title={lesson.title} />
+      <PageTitle
+        eyebrow={`Challenge · ${lesson.questName}`}
+        title={lesson.title}
+      />
       <div className="mb-4 flex items-center gap-3">
-        <ProgressBar value={answered} max={state.total} label="Challenge progress" />
+        <ProgressBar
+          value={answered}
+          max={state.total}
+          label="Challenge progress"
+        />
         <span className="shrink-0 text-sm text-ink-muted">
           {answered} / {state.total}
         </span>
       </div>
 
-      <Panel as="article" key={`${item.id}-${state.position}`} className="animate-rise">
+      {game.player && (
+        <Companion
+          key={`companion-${item.id}-${state.position}-${evaluation ? evaluation.correct : "asking"}`}
+          avatar={game.player.avatar}
+          pose={evaluation ? (evaluation.correct ? "cheer" : "think") : "idle"}
+        />
+      )}
+      <Panel
+        as="article"
+        key={`${item.id}-${state.position}`}
+        className="animate-rise"
+      >
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge tone="info">{FORMAT_LABEL[item.format]}</Badge>
           <Badge>{item.kLevel}</Badge>
@@ -114,36 +168,80 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
             </p>
           </Callout>
         )}
-        <h2 ref={questionRef} tabIndex={-1} className="mb-6 text-2xl leading-snug text-ink sm:text-3xl">
+        <h2
+          ref={questionRef}
+          tabIndex={-1}
+          className="mb-6 text-2xl leading-snug text-ink sm:text-3xl"
+        >
           <RichText text={item.stem} />
         </h2>
-        <ItemView item={item} response={response} onChange={setResponse} evaluation={evaluation} />
-        {evaluation && <Feedback item={item} evaluation={evaluation} response={response} sourceLabel={`${pkg.syllabus.shortName} syllabus`} headingRef={feedbackRef} avatar={game.player?.avatar} />}
+        <ItemView
+          item={item}
+          response={response}
+          onChange={setResponse}
+          evaluation={evaluation}
+        />
+        {evaluation && (
+          <Feedback
+            item={item}
+            evaluation={evaluation}
+            response={response}
+            sourceLabel={`${pkg.syllabus.shortName} syllabus`}
+            headingRef={feedbackRef}
+          />
+        )}
         {evaluation && !evaluation.correct && firstTry && (
-          <p className="mt-3 text-sm text-ink-soft">This one will come back once at the end of the quest.</p>
+          <p className="mt-3 text-sm text-ink-soft">
+            This one will come back once at the end of the quest.
+          </p>
         )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           {evaluation ? (
             <Button onClick={next} disabled={saving}>
-              {session.isDone(session.advance(state)) ? "Finish quest" : "Next challenge"}
+              {session.isDone(session.advance(state))
+                ? "Finish quest"
+                : "Next challenge"}
             </Button>
           ) : (
-            <Button onClick={submit} disabled={!isAnswerComplete(item, response) || saving}>
+            <Button
+              onClick={submit}
+              disabled={!isAnswerComplete(item, response) || saving}
+            >
               Check answer
             </Button>
           )}
-          <FlagButton target={{ kind: "item", id: item.id, revision: item.verification.revision }} />
+          <FlagButton
+            target={{
+              kind: "item",
+              id: item.id,
+              revision: item.verification.revision,
+            }}
+          />
         </div>
       </Panel>
     </>
   );
 }
 
-function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonId: string; result: QuestResult; questXp: number; state: session.QuestSession; syllabus: string }) {
+function QuestComplete({
+  lessonId,
+  result,
+  questXp,
+  state,
+  syllabus,
+}: {
+  lessonId: string;
+  result: QuestResult;
+  questXp: number;
+  state: session.QuestSession;
+  syllabus: string;
+}) {
   const next = nextLesson(lessonId);
   const { player, attempts } = useGame();
   const found = findLesson(lessonId)!;
-  const los = found.pkg.syllabus.learningObjectives.filter((lo) => found.lesson.learningObjectives.includes(lo.id));
+  const los = found.pkg.syllabus.learningObjectives.filter((lo) =>
+    found.lesson.learningObjectives.includes(lo.id),
+  );
   const lv = levelFromXp(player?.xp ?? 0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
@@ -151,35 +249,47 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
 
   return (
     <div className="space-y-5">
-      <Panel className="animate-rise text-center">
-        {player && <Avatar avatar={player.avatar} pose="cheer" peek="peek" className="mx-auto h-40" />}
-        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-ink">
-          Quest complete!
-        </h1>
-        <p className="mt-1 text-ink-soft">{found.lesson.questName}</p>
-        <p className="mt-4 text-lg">
-          {correct} of {state.total} correct on the first try
-        </p>
-        <p className="mt-2 text-2xl font-semibold text-reward-ink">+{questXp} XP</p>
-        {result.levelAfter > result.levelBefore && (
-          <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-reward px-4 py-1 font-display text-lg font-bold text-on-reward">
-            Level up! You reached level {result.levelAfter}.
+      <div>
+        {player && <Companion avatar={player.avatar} pose="cheer" />}
+        <Panel className="animate-rise text-center">
+          <h1 ref={headingRef} tabIndex={-1} className="text-3xl text-ink">
+            Quest complete!
+          </h1>
+          <p className="mt-1 text-ink-soft">{found.lesson.questName}</p>
+          <p className="mt-4 text-lg">
+            {correct} of {state.total} correct on the first try
           </p>
-        )}
-        <div className="mx-auto mt-4 max-w-sm">
-          <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
-          <p className="mt-1 text-xs text-ink-muted">
-            Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
+          <p className="mt-2 text-2xl font-semibold text-reward-ink">
+            +{questXp} XP
           </p>
-        </div>
-      </Panel>
+          {result.levelAfter > result.levelBefore && (
+            <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-reward px-4 py-1 font-display text-lg font-bold text-on-reward">
+              Level up! You reached level {result.levelAfter}.
+            </p>
+          )}
+          <div className="mx-auto mt-4 max-w-sm">
+            <ProgressBar
+              value={lv.intoLevel}
+              max={lv.levelSpan}
+              label={`Experience toward level ${lv.level + 1}`}
+            />
+            <p className="mt-1 text-xs text-ink-muted">
+              Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
+            </p>
+          </div>
+        </Panel>
+      </div>
 
       {result.achievements.length > 0 && (
         <Panel className="animate-rise">
-          <h2 className="text-xl text-reward-ink">Achievement{result.achievements.length > 1 ? "s" : ""} unlocked</h2>
+          <h2 className="text-xl text-reward-ink">
+            Achievement{result.achievements.length > 1 ? "s" : ""} unlocked
+          </h2>
           <ul className="mt-3 space-y-3">
             {result.achievements.map((a) => {
-              const cosmetic = UNLOCKABLE_COSMETICS.find((c) => c.id === a.rewardCosmetic);
+              const cosmetic = UNLOCKABLE_COSMETICS.find(
+                (c) => c.id === a.rewardCosmetic,
+              );
               return (
                 <li key={a.id} className="rounded-xl bg-inset/70 p-4">
                   <p className="font-display text-lg text-ink">{a.name}</p>
@@ -192,25 +302,41 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
               );
             })}
           </ul>
-          <p className="mt-3 text-sm text-ink-muted">Equip titles and items on your profile.</p>
+          <p className="mt-3 text-sm text-ink-muted">
+            Equip titles and items on your profile.
+          </p>
         </Panel>
       )}
 
       <Panel className="animate-rise">
         <h2 className="text-xl text-ink">Knowledge mastery</h2>
-        <p className="mt-1 text-sm text-ink-muted">Mastery grows from correct first answers across different questions, and from recall on a later day. Experience points don't count toward it.</p>
+        <p className="mt-1 text-sm text-ink-muted">
+          Mastery grows from correct first answers across different questions,
+          and from recall on a later day. Experience points don't count toward
+          it.
+        </p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {los.map((lo) => (
             <li key={lo.id}>
-              <MasteryBadge id={lo.id} level={objectiveMastery(lo, attempts).level} />
+              <MasteryBadge
+                id={lo.id}
+                level={objectiveMastery(lo, attempts).level}
+              />
             </li>
           ))}
         </ul>
       </Panel>
 
       <div className="flex flex-wrap gap-3">
-        {next && <LinkButton to={`lesson/${next.id}`}>Next quest: {next.questName}</LinkButton>}
-        <LinkButton to={`campaign/${syllabus}`} variant={next ? "secondary" : "primary"}>
+        {next && (
+          <LinkButton to={`lesson/${next.id}`}>
+            Next quest: {next.questName}
+          </LinkButton>
+        )}
+        <LinkButton
+          to={`campaign/${syllabus}`}
+          variant={next ? "secondary" : "primary"}
+        >
           Return to the map
         </LinkButton>
         <LinkButton to={`lesson/${lessonId}`} variant="secondary">
