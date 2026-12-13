@@ -8,6 +8,8 @@ let offlineServer: PreviewServer | undefined;
 
 export default defineConfig({
   e2e: {
+    // The top bar slides in pinned when the page scrolls up; centring keeps it off the element.
+    scrollBehavior: "center",
     baseUrl: "http://localhost:4173",
     specPattern: "cypress/e2e/**/*.cy.ts",
     supportFile: false,

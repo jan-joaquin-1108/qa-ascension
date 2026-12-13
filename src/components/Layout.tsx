@@ -1,10 +1,52 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { nextHeaderState, type HeaderState } from "../app/header-scroll.ts";
+import { motionReduced } from "../app/motion.ts";
 import { href } from "../app/router.ts";
 import { useGame } from "../app/store.tsx";
 import { levelFromXp } from "../game/progression.ts";
 import { Avatar } from "./Avatar.tsx";
 import { AvatarPresence } from "./AvatarPresence.tsx";
 import { Emblem } from "./Emblem.tsx";
+
+/** Scrolls the top bar away with the page on the way down; slides it back in, pinned to the top,
+ *  on the way up (see src/app/header-scroll.ts). Styles are set directly: no re-render per scroll. */
+function useHeaderScroll(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let state: HeaderState = { offset: 0, animate: false };
+    let lastY = window.scrollY;
+    let frame = 0;
+    const apply = () => {
+      el.style.transition = state.animate && !motionReduced() ? "transform 0.6s var(--ease-in)" : "none";
+      el.style.transform = state.offset ? `translateY(${state.offset}px)` : "";
+      // A line under the bar while it floats over the page.
+      el.classList.toggle("is-floating", window.scrollY > 0 && state.offset > -el.offsetHeight);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        state = nextHeaderState(state, y, y - lastY, el.offsetHeight);
+        lastY = y;
+        apply();
+      });
+    };
+    // Keyboard users tabbing into a hidden bar get it back.
+    const onFocus = () => {
+      state = { offset: 0, animate: true };
+      apply();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("focusin", onFocus);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      el.removeEventListener("focusin", onFocus);
+      cancelAnimationFrame(frame);
+    };
+  }, [ref]);
+}
 
 export function Layout({
   children,
@@ -17,18 +59,24 @@ export function Layout({
   // How many avatars the screen shows itself; the badge shows the avatar's head only when none.
   const [shown, setShown] = useState(0);
   const report = useCallback((delta: 1 | -1) => setShown((n) => n + delta), []);
+  const headerRef = useRef<HTMLElement>(null);
+  useHeaderScroll(headerRef);
   return (
     <AvatarPresence.Provider value={report}>
-      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pt-[max(1rem,env(safe-area-inset-top))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-panel"
         >
           Skip to content
         </a>
+        <header
+          ref={headerRef}
+          className="site-header sticky top-0 z-40 -mx-4 mb-3 bg-surround px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] sm:-mx-6 sm:px-6"
+        >
         <nav
           aria-label="Main"
-          className="mb-6 flex min-h-12 items-center justify-between gap-3"
+          className="flex min-h-12 items-center justify-between gap-3"
         >
           {back ? (
             <a
@@ -76,6 +124,7 @@ export function Layout({
             </a>
           )}
         </nav>
+        </header>
         <main id="main" className="flex-1">
           {children}
         </main>

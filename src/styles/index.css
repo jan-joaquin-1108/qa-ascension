@@ -206,3 +206,8 @@ html[data-motion="reduce"] *::after {
 .drawer.is-open .drawer-panel { transform: none; }
 .drawer.is-closing .drawer-veil { transition: opacity var(--slow) var(--ease-out); }
 .drawer.is-closing .drawer-panel { transition: transform var(--slow) var(--ease-out); }
+
+/* The top bar (src/components/Layout.tsx): a hairline under it while it floats over the page.
+   Keyboard focus and in-page jumps stop below it instead of underneath. */
+.site-header.is-floating { box-shadow: 0 1px 0 var(--color-line); }
+html { scroll-padding-top: 6rem; }
