@@ -88,6 +88,17 @@ const SOUNDS = {
   "toy-dizzy": "Digital Audio/Audio/phaserDown1.ogg",
   "toy-out": "Interface Sounds/Audio/minimize_006.ogg", // poofs out before going back
   "toy-in": "Interface Sounds/Audio/maximize_006.ogg", // pops back into its place
+  // Interface, across the whole app (src/app/ui-sounds.ts).
+  tap: "Interface Sounds/Audio/click_002.ogg", // buttons and links
+  back: "Interface Sounds/Audio/back_002.ogg", // back links
+  "page-1": "RPG Audio/Audio/bookFlip1.ogg", // next or previous lesson part (one at random)
+  "page-2": "RPG Audio/Audio/bookFlip2.ogg",
+  "page-3": "RPG Audio/Audio/bookFlip3.ogg",
+  "book-open": "RPG Audio/Audio/bookOpen.ogg", // begin a lesson
+  "book-close": "RPG Audio/Audio/bookClose.ogg", // finish a lesson
+  open: "Interface Sounds/Audio/open_002.ogg", // a panel slides in
+  close: "Interface Sounds/Audio/close_002.ogg", // a panel slides out
+  switch: "Interface Sounds/Audio/toggle_002.ogg", // a setting changes
 };
 const soundDir = path.join(repo, "public/sound");
 rmSync(soundDir, { recursive: true, force: true });

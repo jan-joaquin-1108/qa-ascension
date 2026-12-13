@@ -236,3 +236,10 @@ html { scroll-padding-top: 6rem; }
   75% { transform: translate(0, -4px); }
   100% { transform: translate(5px, 0); }
 }
+
+/* The toy in motion: each hand trails behind the body, and the face shifts against the movement
+   (variables set every frame from src/components/Toy.tsx; units are the avatar's own). */
+.toy-figure .av-hand-l { transform: translate(var(--hand-l-x, 0px), var(--hand-l-y, 0px)) rotate(var(--hand-l-r, 0deg)); transform-box: fill-box; transform-origin: 50% 50%; }
+.toy-figure .av-hand-r { transform: translate(var(--hand-r-x, 0px), var(--hand-r-y, 0px)) rotate(var(--hand-r-r, 0deg)); transform-box: fill-box; transform-origin: 50% 50%; }
+.toy-figure .av-look { transform: translate(var(--face-x, 0px), var(--face-y, 0px)); }
+.toy-figure .av-look-mouth { transform: translate(calc(var(--face-x, 0px) * 0.55), calc(var(--face-y, 0px) * 0.55)); }

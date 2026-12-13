@@ -25,7 +25,7 @@ export function FlagButton({ target }: { target: ContentFlag["target"] }) {
       {already ? (
         <p className="text-xs text-ink-muted">Reported. Thank you, this will be reviewed.</p>
       ) : (
-        <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-ink">
+        <button type="button" onClick={() => setOpen(true)} data-sound="none" className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-ink">
           Report a problem with this content
         </button>
       )}

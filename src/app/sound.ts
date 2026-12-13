@@ -3,29 +3,23 @@
 // they follow the ringer switch and mix with music instead of stopping it. Everything still works
 // without sound: no information is given by sound alone.
 
-export type Sound =
-  | "select"
-  | "correct"
-  | "wrong"
-  | "complete"
-  | "levelup"
-  | "toy-grab"
-  | "toy-poke"
-  | "toy-squeeze"
-  | "toy-throw"
-  | "toy-bump"
-  | "toy-dizzy"
-  | "toy-out"
-  | "toy-in";
-
-const ALL: Sound[] = ["select", "correct", "wrong", "complete", "levelup", "toy-grab", "toy-poke", "toy-squeeze", "toy-throw", "toy-bump", "toy-dizzy", "toy-out", "toy-in"];
-// Loudness of each, 0–1: interface ticks quiet, rewards fuller.
-const VOLUME: Record<Sound, number> = {
+// Each sound and its loudness, 0–1: interface ticks quiet, rewards fuller.
+const VOLUME = {
   select: 0.35,
   correct: 0.5,
   wrong: 0.4,
   complete: 0.55,
   levelup: 0.6,
+  tap: 0.3,
+  back: 0.3,
+  "page-1": 0.45,
+  "page-2": 0.45,
+  "page-3": 0.45,
+  "book-open": 0.45,
+  "book-close": 0.45,
+  open: 0.3,
+  close: 0.3,
+  switch: 0.3,
   "toy-grab": 0.5,
   "toy-poke": 0.5,
   "toy-squeeze": 0.45,
@@ -34,7 +28,11 @@ const VOLUME: Record<Sound, number> = {
   "toy-dizzy": 0.35,
   "toy-out": 0.35,
   "toy-in": 0.4,
-};
+} as const;
+
+export type Sound = keyof typeof VOLUME;
+const ALL = Object.keys(VOLUME) as Sound[];
+export const isSound = (name: string): name is Sound => name in VOLUME;
 
 const KEY = "qa-ascension-sound";
 

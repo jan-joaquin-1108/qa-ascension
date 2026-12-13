@@ -62,6 +62,33 @@ describe("squish toy", () => {
     pointer("pointerup", 0, 0);
   });
 
+  it("while dragged, the hands trail behind and the face shifts against the movement; both settle after", () => {
+    cy.get("main svg.peek").then(($el) => {
+      const r = $el[0]!.getBoundingClientRect();
+      const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+      pointer("pointerdown", x, y, $el[0]);
+      // Drag to the right, quickly.
+      for (let i = 1; i <= 8; i++) {
+        pointer("pointermove", x - 120 + i * 30, y + 200);
+        cy.wait(16);
+      }
+    });
+    cy.get(".toy-figure").should(($f) => {
+      const v = (n: string) => parseFloat(getComputedStyle($f[0]!).getPropertyValue(n));
+      expect(v("--hand-l-x"), "left hand trails left").to.be.lessThan(-3);
+      expect(v("--hand-r-x"), "right hand trails left").to.be.lessThan(-3);
+      expect(v("--face-x"), "face shifts left").to.be.lessThan(-0.5);
+    });
+    // Hold still: everything swings back into place.
+    cy.wait(1500);
+    cy.get(".toy-figure").should(($f) => {
+      const v = (n: string) => Math.abs(parseFloat(getComputedStyle($f[0]!).getPropertyValue(n)));
+      expect(v("--hand-l-x")).to.be.lessThan(1);
+      expect(v("--face-x")).to.be.lessThan(0.5);
+    });
+    pointer("pointerup", 0, 0);
+  });
+
   it("a thrown toy keeps moving after it is let go, and stays on screen", () => {
     cy.get("main svg.peek").then(($el) => {
       const r = $el[0]!.getBoundingClientRect();

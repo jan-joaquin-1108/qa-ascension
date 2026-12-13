@@ -180,10 +180,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
         <ItemView
           item={item}
           response={response}
-          onChange={(r) => {
-            play("select");
-            setResponse(r);
-          }}
+          onChange={setResponse}
           evaluation={evaluation}
         />
         {evaluation && (
@@ -202,7 +199,12 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
         )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           {evaluation ? (
-            <Button onClick={next} disabled={saving}>
+            <Button
+              onClick={next}
+              disabled={saving}
+              // The quest-complete jingle plays instead.
+              data-sound={session.isDone(session.advance(state)) ? "none" : undefined}
+            >
               {session.isDone(session.advance(state))
                 ? "Finish quest"
                 : "Next challenge"}
@@ -211,6 +213,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
             <Button
               onClick={submit}
               disabled={!isAnswerComplete(item, response) || saving}
+              data-sound="none" // the right or wrong sound plays instead
             >
               Check answer
             </Button>

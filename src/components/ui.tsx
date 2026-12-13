@@ -1,5 +1,6 @@
 // Small shared UI building blocks.
 import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { play } from "../app/sound.ts";
 import { motionReduced } from "../app/motion.ts";
 import { href } from "../app/router.ts";
 import type { Block } from "../schemas/content.ts";
@@ -243,12 +244,16 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
     if (!d) return;
     if (open) {
       setShown(true);
-      if (!d.open) d.showModal();
+      if (!d.open) {
+        d.showModal();
+        play("open");
+      }
       d.classList.remove("is-closing");
       requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
       return;
     }
     if (!d.open) return;
+    play("close");
     d.classList.remove("is-open");
     d.classList.add("is-closing");
     const done = () => {

@@ -49,3 +49,12 @@ describe("toy physics", () => {
     expect(isSettled(run(dented, 3).b)).toBe(true);
   });
 });
+
+describe("toy physics while held", () => {
+  it("with open bounds, a fast move near an edge is not a wall hit", () => {
+    const open = { width: Infinity, height: Infinity, halfW: -Infinity, halfH: -Infinity };
+    const r = step({ ...body(299, 400), vx: 3000 }, 1 / 60, open);
+    expect(r.hit).toBe(0);
+    expect(r.body.vsx).toBe(0);
+  });
+});

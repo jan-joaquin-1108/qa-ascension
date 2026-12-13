@@ -22,6 +22,17 @@ const buzz = (ms: number) => navigator.vibrate?.(ms); // Android only; iPhone br
 
 type Mode = "drag" | "squeeze" | "free";
 
+// A part that trails behind the body on a spring: it overshoots and swings back when the body stops.
+type Trail = { x: number; y: number; vx: number; vy: number };
+const trail = (): Trail => ({ x: 0, y: 0, vx: 0, vy: 0 });
+const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
+function follow(t: Trail, tx: number, ty: number, stiffness: number, damping: number, dt: number) {
+  t.vx += ((tx - t.x) * stiffness - t.vx * damping) * dt;
+  t.vy += ((ty - t.y) * stiffness - t.vy * damping) * dt;
+  t.x += t.vx * dt;
+  t.y += t.vy * dt;
+}
+
 export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; children: ReactNode }) {
   const [out, setOut] = useState(false);
   const [returned, setReturned] = useState(0);
@@ -41,6 +52,10 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
     frame: 0,
     lastT: 0,
     leaving: false,
+    dragV: { x: 0, y: 0 }, // pointer speed while held, smoothed
+    handL: trail(),
+    handR: trail(),
+    face: trail(),
   });
 
   const showExpression = useCallback((e: Expression | undefined, ms = 0) => {
@@ -68,8 +83,19 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
   }, []);
 
   const render = useCallback(() => {
-    const b = sim.current.body;
+    const { body: b, handL, handR, face } = sim.current;
     if (wrap.current) wrap.current.style.transform = `translate(${b.x - W / 2}px, ${b.y - H / 2}px) rotate(${b.rot}deg) scale(${b.sx}, ${b.sy})`;
+    const f = figure.current?.style;
+    if (!f) return;
+    const px = (n: number) => `${n.toFixed(2)}px`;
+    f.setProperty("--hand-l-x", px(handL.x));
+    f.setProperty("--hand-l-y", px(handL.y));
+    f.setProperty("--hand-l-r", `${clamp(handL.x * 0.6, 25).toFixed(2)}deg`);
+    f.setProperty("--hand-r-x", px(handR.x));
+    f.setProperty("--hand-r-y", px(handR.y));
+    f.setProperty("--hand-r-r", `${clamp(handR.x * 0.6, 25).toFixed(2)}deg`);
+    f.setProperty("--face-x", px(face.x));
+    f.setProperty("--face-y", px(face.y));
   }, []);
 
   const loop = useCallback(
@@ -88,10 +114,24 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
           play("toy-bump", { rate: vary(), volume: Math.min(1, r.hit / 2000 + 0.4) });
         }
       } else {
-        // Held: springs keep wobbling; the position follows the pointer.
+        // Held: springs keep wobbling and it leans into the drag; the position follows the pointer.
         const { x, y } = s.body;
-        s.body = { ...step({ ...s.body, vx: 0, vy: 0 }, dt, bx, s.mode === "squeeze" ? 1 : 0).body, x, y };
+        const held = s.mode === "drag" ? s.dragV : { x: 0, y: 0 };
+        // No walls while held (the pointer keeps it on screen): a fast drag near an edge is not a hit.
+        const open: Bounds = { width: Infinity, height: Infinity, halfW: -Infinity, halfH: -Infinity };
+        s.body = { ...step({ ...s.body, vx: held.x, vy: held.y }, dt, open, s.mode === "squeeze" ? 1 : 0).body, x, y, vx: 0, vy: 0 };
+        // The pointer stops sending moves when it stops: let the drag speed fade.
+        const fade = Math.exp(-8 * dt);
+        s.dragV = { x: s.dragV.x * fade, y: s.dragV.y * fade };
       }
+      // Hands trail behind the movement and the face shifts against it, each on its own spring.
+      const v = s.mode === "drag" ? s.dragV : { x: s.body.vx, y: s.body.vy };
+      const hx = clamp(-v.x * 0.022, 36);
+      const hy = clamp(-v.y * 0.022, 36);
+      follow(s.handL, hx, hy, 150, 10, dt);
+      follow(s.handR, hx * 0.85, hy * 0.85, 110, 9, dt);
+      follow(s.face, clamp(-v.x * 0.007, 10), clamp(-v.y * 0.007, 10), 220, 15, dt);
+      if (reduced) [s.handL, s.handR, s.face].forEach((t) => Object.assign(t, trail()));
       if (reduced && s.mode !== "squeeze") s.body = { ...s.body, sx: 1, sy: 1, rot: 0, vsx: 0, vsy: 0, vrot: 0 };
       const now = performance.now();
       if (s.exprUntil && now > s.exprUntil) showExpression(undefined);
@@ -99,7 +139,8 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
       setPose(flying ? "cheer" : "idle");
       if (flying && !s.expr) showExpression("fly", 250);
       render();
-      if (s.mode === "free" && isSettled(s.body) && now - s.lastTouch > IDLE_MS) return goHome();
+      const still = [s.handL, s.handR, s.face].every((t) => Math.abs(t.x) + Math.abs(t.y) + Math.abs(t.vx) + Math.abs(t.vy) < 0.5);
+      if (s.mode === "free" && isSettled(s.body) && still && now - s.lastTouch > IDLE_MS) return goHome();
       s.frame = requestAnimationFrame(loop);
     },
     [goHome, render, showExpression],
@@ -110,6 +151,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
     (e: React.PointerEvent | PointerEvent, onPull: ((ev: PointerEvent) => void) | null, onTap: () => void) => {
       const s = sim.current;
       const start = { x: e.clientX, y: e.clientY };
+      s.dragV = { x: 0, y: 0 };
       let pulled = !onPull; // a press on the toy itself is already "out"
       let moved = false;
       let held = false;
@@ -138,6 +180,12 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
           s.mode = "drag";
         }
         if (moved) {
+          const prev = s.samples.at(-1);
+          const t = performance.now();
+          if (prev && t - prev.t > 0) {
+            const k = 1000 / (t - prev.t);
+            s.dragV = { x: s.dragV.x * 0.5 + (ev.clientX - prev.x) * k * 0.5, y: s.dragV.y * 0.5 + (ev.clientY - prev.y) * k * 0.5 };
+          }
           const bx = bounds();
           s.body.x = Math.min(bx.width - bx.halfW, Math.max(bx.halfW, ev.clientX - s.offset.x));
           s.body.y = Math.min(bx.height - bx.halfH, Math.max(bx.halfH, ev.clientY - s.offset.y));
@@ -256,7 +304,7 @@ export function ToyProvider({ avatar, children }: { avatar: AvatarData | null; c
             className="pointer-events-auto absolute left-0 top-0 cursor-grab touch-none select-none active:cursor-grabbing"
             style={{ width: W, height: H }}
           >
-            <div ref={figure} className="size-full drop-shadow-[0_12px_14px_rgb(0_0_0/0.18)]">
+            <div ref={figure} className="toy-figure size-full drop-shadow-[0_12px_14px_rgb(0_0_0/0.18)]">
               <Avatar avatar={avatar} pose={pose} expression={expression} toy={false} className={`h-full ${expression === "dizzy" ? "is-dizzy" : ""}`} />
             </div>
           </div>

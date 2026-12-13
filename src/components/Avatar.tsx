@@ -268,8 +268,13 @@ export function Avatar({ avatar, pose = "idle", hands = true, peek = "still", cl
         </g>
         {hands && (
           <g className="av-hands">
-            <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} mirror />
-            <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} />
+            {/* Each hand can trail behind on its own while the avatar is thrown (src/components/Toy.tsx). */}
+            <g className="av-hand-l">
+              <HandImage color={avatar.color} hand={p.left[0]} x={p.left[1]} y={p.left[2]} mirror />
+            </g>
+            <g className="av-hand-r">
+              <HandImage color={avatar.color} hand={p.right[0]} x={p.right[1]} y={p.right[2]} />
+            </g>
           </g>
         )}
       </g>

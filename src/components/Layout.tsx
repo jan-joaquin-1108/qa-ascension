@@ -83,6 +83,7 @@ export function Layout({
           {back ? (
             <a
               href={href(back.to)}
+              data-sound="back"
               className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-soft hover:text-ink"
             >
               <span aria-hidden="true">←</span> {back.label}
@@ -98,6 +99,8 @@ export function Layout({
           {player && (
             <a
               href={href("profile")}
+              // A tap on the head pokes it (the toy's own sound).
+              data-sound={shown > 0 ? undefined : "none"}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-panel/80 py-1 pl-1 pr-3 ring-1 ring-line hover:ring-ink"
             >
               <span className="sr-only">Profile: </span>

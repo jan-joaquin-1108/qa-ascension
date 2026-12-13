@@ -70,7 +70,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           </p>
         </Panel>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button onClick={() => setStep(1)} className="grow sm:grow-0">
+          <Button onClick={() => setStep(1)} className="grow sm:grow-0" data-sound="book-open">
             Begin the lesson
           </Button>
           <LinkButton to={`challenge/${lesson.id}`} variant="secondary">
@@ -110,7 +110,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           <LinkButton to={`challenge/${lesson.id}`} className="grow animate-glow sm:grow-0">
             Face the challenge
           </LinkButton>
-          <Button variant="secondary" onClick={() => setStep(n)}>
+          <Button variant="secondary" onClick={() => setStep(n)} data-sound="page">
             Back
           </Button>
         </div>
@@ -149,10 +149,10 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
       </Panel>
 
       <div className="mt-6 flex flex-wrap justify-between gap-3">
-        <Button variant="secondary" onClick={() => setStep((s) => s - 1)}>
+        <Button variant="secondary" onClick={() => setStep((s) => s - 1)} data-sound="page">
           Back
         </Button>
-        <Button onClick={() => setStep((s) => s + 1)}>{step === n ? "Finish the lesson" : "Continue"}</Button>
+        <Button onClick={() => setStep((s) => s + 1)} data-sound={step === n ? "book-close" : "page"}>{step === n ? "Finish the lesson" : "Continue"}</Button>
       </div>
     </>
   );
