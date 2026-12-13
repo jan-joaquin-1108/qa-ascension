@@ -32,19 +32,19 @@ interface Props {
 }
 
 const optionBase =
-  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-bright";
+  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink";
 
 function optionTone(selected: boolean, mark: "correct" | "wrong" | "missed" | null) {
-  if (mark === "correct") return "border-cool";
-  if (mark === "wrong") return "border-danger";
-  if (mark === "missed") return "border-cool border-dashed";
-  return selected ? "border-accent" : "border-transparent hover:border-ink-soft/50";
+  if (mark === "correct") return "border-success bg-success/8";
+  if (mark === "wrong") return "border-danger bg-danger/8";
+  if (mark === "missed") return "border-success border-dashed";
+  return selected ? "border-accent bg-accent/8" : "border-line hover:border-ink-muted";
 }
 
 function MarkLabel({ mark }: { mark: "correct" | "wrong" | "missed" | null }) {
   if (!mark) return null;
   const text = { correct: "Correct answer", wrong: "Your answer: incorrect", missed: "Correct answer you missed" }[mark];
-  const tone = mark === "wrong" ? "text-danger" : "text-cool";
+  const tone = mark === "wrong" ? "text-danger" : "text-success";
   return <span className={`mt-1 block text-xs font-semibold uppercase tracking-wide ${tone}`}>{text}</span>;
 }
 
@@ -161,7 +161,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
                     </option>
                   ))}
                 </Select>
-                {mark === "wrong" && <span className="mt-1 block text-sm text-cool">Correct match: {correctText}</span>}
+                {mark === "wrong" && <span className="mt-1 block text-sm text-success">Correct match: {correctText}</span>}
                 <MarkLabel mark={mark === "correct" ? "correct" : null} />
               </div>
             );
@@ -186,12 +186,12 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
               const mark = !locked ? null : item.correct[i] === id ? "correct" : "wrong";
               return (
                 <li key={id} className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${optionTone(false, mark)}`}>
-                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-raised font-semibold text-accent-bright">
+                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-raised font-semibold text-accent-ink">
                     {i + 1}
                   </span>
                   <span className="flex-1">
                     {text(id)}
-                    {mark === "wrong" && <span className="block text-sm text-cool">Belongs at position {item.correct.indexOf(id) + 1}</span>}
+                    {mark === "wrong" && <span className="block text-sm text-success">Belongs at position {item.correct.indexOf(id) + 1}</span>}
                   </span>
                   {!locked && (
                     <span className="flex gap-1">
@@ -228,7 +228,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             disabled={locked}
             onChange={(e) => onChange({ format: "numeric", value: e.target.value === "" ? null : Number(e.target.value) })}
           />
-          {locked && !evaluation?.correct && <p className="mt-2 text-cool">Correct answer: {item.correct}{item.unit ? ` ${item.unit}` : ""}</p>}
+          {locked && !evaluation?.correct && <p className="mt-2 text-success">Correct answer: {item.correct}{item.unit ? ` ${item.unit}` : ""}</p>}
         </div>
       );
     }
@@ -246,7 +246,7 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef, 
   return (
     <Callout role="status" tone={evaluation.correct ? "success" : "warning"} className="mt-5 animate-rise p-5">
       <div className="flex items-end justify-between gap-3">
-        <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-cool" : "text-danger"}`}>
+        <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-success" : "text-danger"}`}>
           {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
         </h3>
         {avatar && <Avatar id={avatar} pose={evaluation.correct ? "cheer0" : "think"} className="-mt-3 -mb-1 h-16" />}

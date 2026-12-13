@@ -4,11 +4,11 @@ import { Badge, Blocks, Button, LinkButton, PageTitle, Panel, ProgressBar } from
 import { findLesson } from "../content/load.ts";
 import type { ContentKind } from "../schemas/content.ts";
 
-const KIND_LABEL: Record<ContentKind, { label: string; tone: "gold" | "emerald" | "muted" | "ember" }> = {
-  "syllabus-concept": { label: "Syllabus concept", tone: "gold" },
+const KIND_LABEL: Record<ContentKind, { label: string; tone: "info" | "muted" }> = {
+  "syllabus-concept": { label: "Syllabus concept", tone: "info" },
   "original-explanation": { label: "Explanation", tone: "muted" },
-  "original-example": { label: "Original example", tone: "emerald" },
-  supplementary: { label: "Beyond the syllabus", tone: "ember" },
+  "original-example": { label: "Original example", tone: "muted" },
+  supplementary: { label: "Beyond the syllabus", tone: "muted" },
 };
 
 const STATUS_LABEL = {
@@ -51,7 +51,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {step === 0 && (
         <Panel className="mb-5">
-          <h2 className="text-lg text-accent-bright">Learning objectives</h2>
+          <h2 className="text-lg text-accent-ink">Learning objectives</h2>
           <ul className="mt-2 space-y-1">
             {los.map((lo) => (
               <li key={lo.id} className="flex gap-2">
@@ -65,7 +65,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
           <p className="mt-3 text-xs text-ink-muted">{STATUS_LABEL[lesson.verification.status]}</p>
           <p className="mt-3 text-sm text-ink-soft">
             Already know this?{" "}
-            <a className="text-accent-bright underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
+            <a className="text-accent-ink underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
               Skip straight to the challenge
             </a>
             .
@@ -113,7 +113,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {last && lesson.glossaryTerms.length > 0 && (
         <Panel className="mt-6">
-          <h2 className="text-lg text-accent-bright">Look up in the ISTQB® Glossary</h2>
+          <h2 className="text-lg text-accent-ink">Look up in the ISTQB® Glossary</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {lesson.glossaryTerms.map((t) => (
               <li key={t}>

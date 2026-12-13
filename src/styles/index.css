@@ -1,30 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colour roles: a dark surround frames bold vermilion panels; content sits in darker rust insets;
-     saffron-gold carries titles, numbers and the main action; sea-green is the one cool accent.
-     Every text colour is checked for WCAG AA contrast against the backgrounds it is used on. */
-  --color-surround: #1c0907; /* page background */
-  --color-inset: #4a130c; /* rows, tiles and answer options inside a panel */
-  --color-raised: #7c2313; /* secondary buttons, chips, tracks */
-  --color-panel: #a3301b; /* main panels */
-  --color-line: #d2663f; /* borders and dividers */
-  --color-ink: #fff2de; /* main text */
-  --color-ink-soft: #fde3c8; /* secondary text */
-  --color-ink-muted: #f6d2b4; /* hints and captions */
-  --color-accent: #ffc94d; /* titles, numbers, primary buttons */
-  --color-accent-bright: #ffdc85; /* emphasis, focus ring */
-  --color-accent-deep: #d9962b; /* pressed / gradient end */
-  --color-cool: #7de3c6; /* correct answers, mastery, success */
-  --color-danger: #ffb09b; /* wrong answers, warnings (use on inset or surround only) */
-  --color-on-accent: #2a0c08; /* text on accent-coloured surfaces */
+  /* Colour roles, chosen for long reading (see docs/decisions/0004-readable-colour-themes.md).
+     Light is the default; dark overrides the same roles below. Calm neutral surfaces carry the
+     text; one blue accent marks what you can act on; gold is kept for rewards; green and red only
+     for right and wrong. Body text is 12-15:1 contrast: strong, but not pure black on white.
+     Every text role meets WCAG AA (4.5:1) on every surface in both themes. */
+  --color-surround: #f3efe7; /* page background (warm paper) */
+  --color-panel: #fffdf9; /* main panels */
+  --color-inset: #f4efe6; /* rows, tiles and answer options inside a panel */
+  --color-raised: #e8e1d4; /* chips, tracks, small buttons */
+  --color-line: #ddd4c3; /* decorative borders and dividers (not for control edges) */
+  --color-ink: #1d2430; /* main text */
+  --color-ink-soft: #3a4454; /* secondary text */
+  --color-ink-muted: #566173; /* captions; also form-field edges */
+  --color-accent: #2c4fae; /* primary buttons, selection, links: things you can act on */
+  --color-accent-edge: #1f3a85; /* pressed / hover / button edge */
+  --color-on-accent: #ffffff;
+  --color-accent-ink: #28479e; /* accent-coloured text, focus ring */
+  --color-reward: #e9b23c; /* XP, levels, achievements (fills) */
+  --color-on-reward: #2b1d00;
+  --color-reward-ink: #82540a; /* reward-coloured text and icons */
+  --color-success: #17694a; /* correct answers, mastery */
+  --color-on-success: #ffffff;
+  --color-danger: #b0281d; /* wrong answers, warnings */
+  --color-on-danger: #ffffff;
   --font-display: "Rokkitt Variable", "Rockwell", "Roboto Slab", Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+:root {
+  --shadow-panel: 0 1px 2px rgb(29 36 48 / 0.06), 0 8px 20px -10px rgb(29 36 48 / 0.2);
+  --glow: rgb(233 178 60 / 0.45);
+  color-scheme: light;
+}
+/* Dark: deep blue-grey, never pure black; text is off-white to avoid halation. */
+:root[data-theme="dark"] {
+  --color-surround: #11151c;
+  --color-panel: #1a202a;
+  --color-inset: #212835;
+  --color-raised: #2b3443;
+  --color-line: #374255;
+  --color-ink: #e6e9ee;
+  --color-ink-soft: #c7cdd8;
+  --color-ink-muted: #a2abba;
+  --color-accent: #8eaefc;
+  --color-accent-edge: #5f80d4;
+  --color-on-accent: #0c1530;
+  --color-accent-ink: #a9c2ff;
+  --color-reward: #f0c24f;
+  --color-on-reward: #2b1d00;
+  --color-reward-ink: #f3cb6b;
+  --color-success: #6fd1a6;
+  --color-on-success: #062417;
+  --color-danger: #ff9d8f;
+  --color-on-danger: #2c0a05;
+  --shadow-panel: 0 8px 24px -10px rgb(0 0 0 / 0.6);
+  --glow: rgb(240 194 79 / 0.35);
+  color-scheme: dark;
+}
+
 @layer base {
   html {
-    color-scheme: dark;
     background: var(--color-surround);
   }
   body {
@@ -36,16 +73,14 @@
     background: var(--color-surround);
     -webkit-tap-highlight-color: transparent;
   }
-  /* Atmosphere on a fixed layer: iOS Safari ignores background-attachment: fixed. */
+  /* A faint wash of the accent at the top, on a fixed layer (iOS Safari ignores background-attachment: fixed). */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse 120% 50% at 50% -10%, rgb(163 48 27 / 0.35), transparent 65%),
-      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(255 201 77 / 0.06), transparent 70%);
+    background: radial-gradient(ellipse 120% 45% at 50% -10%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%);
   }
   /* iOS zooms into form fields with text smaller than 16px; keep them at 16px or more. */
   input,
@@ -69,9 +104,15 @@
     line-height: 1.15;
   }
   :focus-visible {
-    outline: 3px solid var(--color-accent-bright);
+    outline: 3px solid var(--color-accent-ink);
     outline-offset: 2px;
     border-radius: 6px;
+  }
+  /* Headings get focus from script (so screen readers announce feedback); they are not controls. */
+  h1[tabindex="-1"]:focus,
+  h2[tabindex="-1"]:focus,
+  h3[tabindex="-1"]:focus {
+    outline: none;
   }
 }
 
@@ -98,8 +139,8 @@ html[data-motion="reduce"] *::after {
   to { opacity: 1; transform: none; }
 }
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 201 77 / 0); }
-  50% { box-shadow: 0 0 28px 4px rgb(255 201 77 / 0.35); }
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 28px 4px var(--glow); }
 }
 @keyframes twinkle {
   0%, 100% { opacity: 0.35; }

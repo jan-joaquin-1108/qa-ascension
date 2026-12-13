@@ -24,25 +24,25 @@ export function Profile() {
   return (
     <>
       <PageTitle eyebrow="Adventurer" title={player.name}>
-        <span className="text-accent-bright">{player.title}</span>
+        <span className="text-accent-ink">{player.title}</span>
       </PageTitle>
 
       <Panel className="mb-5">
         <div className="flex items-center gap-4">
           <div aria-hidden="true" className="relative shrink-0 rounded-xl bg-inset px-2 pt-2">
             <Avatar id={player.avatar} className="h-28" />
-            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-accent-bright ring-2 ring-accent">
+            <span className="absolute -bottom-2 -left-2 grid size-10 place-items-center rounded-full bg-inset text-accent-ink ring-2 ring-accent">
               <Emblem id={player.crest} className="size-6" />
             </span>
             {equipped && (
-              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-accent-bright ring-2 ring-accent">
+              <span className="absolute -bottom-2 -right-2 grid size-10 place-items-center rounded-full bg-inset text-accent-ink ring-2 ring-accent">
                 <Emblem id={equipped.id} className="size-6" />
               </span>
             )}
           </div>
           <div className="flex-1">
             <p className="font-display text-2xl text-ink">Level {lv.level}</p>
-            <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
+            <ProgressBar tone="reward" value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
             <p className="mt-1 text-sm text-ink-muted">
               {player.xp} XP total · {lv.toNext} XP to level {lv.level + 1}
             </p>
@@ -105,9 +105,9 @@ export function Profile() {
               <li key={a.id}>
                 <Tile tone={earned ? "earned" : "locked"} className="h-full p-4">
                 <p className="flex items-center gap-2 font-display text-lg">
-                  <GameIcon name={earned ? (a.id === "flawless-quest" ? "crown_b" : "flag_triangle") : "lock_closed"} className={`size-7 ${earned ? "text-accent" : "text-ink-soft"}`} />
+                  <GameIcon name={earned ? (a.id === "flawless-quest" ? "crown_b" : "flag_triangle") : "lock_closed"} className={`size-7 ${earned ? "text-reward-ink" : "text-ink-muted"}`} />
                   <span className="flex-1">{a.name}</span>
-                  {earned ? <Badge tone="gold">Earned</Badge> : <Badge>Locked</Badge>}
+                  {earned ? <Badge tone="reward">Earned</Badge> : <Badge>Locked</Badge>}
                 </p>
                 <p className="text-sm text-ink-soft">{a.description}</p>
                 {earned && <p className="mt-1 text-xs text-ink-muted">Earned {new Date(earned).toLocaleDateString()}</p>}
@@ -158,7 +158,7 @@ export function Profile() {
               </table>
             </div>
             <details className="mt-4 text-sm text-ink-soft">
-              <summary className="min-h-11 cursor-pointer py-2 text-accent-bright">How mastery is calculated</summary>
+              <summary className="min-h-11 cursor-pointer py-2 text-accent-ink">How mastery is calculated</summary>
               <p className="mt-2">
                 Each question counts once: by your most recent first answer to it. Second tries and repeats of the same question don't add
                 evidence. <strong>Proficient</strong> needs at least {MASTERY_RULES.proficientMinItems} different questions with

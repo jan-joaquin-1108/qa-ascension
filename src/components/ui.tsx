@@ -6,13 +6,13 @@ import type { Block } from "../schemas/content.ts";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-accent text-on-accent shadow-[0_3px_0_0_var(--color-accent-deep)] hover:bg-accent-bright active:translate-y-px active:shadow-none disabled:bg-raised disabled:text-ink-muted disabled:shadow-none",
-  secondary: "bg-inset text-ink ring-2 ring-accent/70 hover:bg-raised disabled:opacity-50",
+    "bg-accent text-on-accent shadow-[0_2px_0_0_var(--color-accent-edge)] hover:bg-accent-edge active:translate-y-px active:shadow-none disabled:bg-raised disabled:text-ink-muted disabled:shadow-none",
+  secondary: "bg-panel text-accent-ink ring-2 ring-inset ring-accent hover:bg-inset disabled:opacity-50",
   ghost: "text-ink-soft hover:bg-inset hover:text-ink",
-  danger: "bg-danger text-on-accent hover:bg-ink disabled:opacity-50",
+  danger: "bg-danger text-on-danger hover:brightness-110 disabled:opacity-50",
 };
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 font-display text-lg font-bold uppercase tracking-wide transition disabled:cursor-not-allowed";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 font-display text-lg font-bold transition disabled:cursor-not-allowed";
 
 export function Button({ variant = "primary", className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return <button type="button" className={`${BASE} ${VARIANTS[variant]} ${className}`} {...rest} />;
@@ -28,29 +28,32 @@ export function LinkButton({ to, variant = "primary", className = "", children }
 
 export function Panel({ children, className = "", as: Tag = "section" }: { children: ReactNode; className?: string; as?: "section" | "div" | "article" }) {
   return (
-    <Tag className={`rounded-xl border-2 border-accent/80 bg-panel p-5 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] sm:p-6 ${className}`}>
+    <Tag className={`rounded-xl border border-line bg-panel p-5 shadow-[var(--shadow-panel)] sm:p-6 ${className}`}>
       {children}
     </Tag>
   );
 }
 
-export function ProgressBar({ value, max, label, tone = "gold" }: { value: number; max: number; label: string; tone?: "gold" | "emerald" }) {
+/** `reward` is for experience (XP) bars; `accent` for progress through a lesson or quest. */
+export function ProgressBar({ value, max, label, tone = "accent" }: { value: number; max: number; label: string; tone?: "accent" | "reward" }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
-    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="relative h-3.5 w-full overflow-hidden rounded-full bg-inset ring-2 ring-accent/60">
-      <div className={`h-full transition-[width] duration-700 ${tone === "gold" ? "bg-accent" : "bg-cool"}`} style={{ width: `${pct}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="relative h-3.5 w-full overflow-hidden rounded-full bg-raised ring-1 ring-ink-muted/60">
+      <div className={`h-full transition-[width] duration-700 ${tone === "accent" ? "bg-accent" : "bg-reward"}`} style={{ width: `${pct}%` }} />
       {/* Segment marks every 10% make progress easy to read at a glance. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_calc(10%-2px),var(--color-inset)_calc(10%-2px)_10%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_calc(10%-2px),var(--color-raised)_calc(10%-2px)_10%)]" />
     </div>
   );
 }
 
-export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "gold" | "emerald" | "ember" }) {
+/** Solid fills (reward, success, danger) for states; `info` is a quiet tint so it never competes with buttons. */
+export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "info" | "reward" | "success" | "danger" }) {
   const tones = {
-    muted: "bg-inset text-ink-soft",
-    gold: "bg-accent text-on-accent",
-    emerald: "bg-cool text-on-accent",
-    ember: "bg-danger text-on-accent",
+    muted: "bg-raised text-ink-soft",
+    info: "bg-accent/12 text-accent-ink",
+    reward: "bg-reward text-on-reward",
+    success: "bg-success text-on-success",
+    danger: "bg-danger text-on-danger",
   };
   return <span className={`inline-flex items-center rounded-md px-2 py-0.5 font-display text-sm font-bold leading-tight ${tones[tone]}`}>{children}</span>;
 }
@@ -62,7 +65,7 @@ export function RichText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("**") && p.endsWith("**") ? (
-          <strong key={i} className="font-semibold text-accent-bright">
+          <strong key={i} className="font-semibold text-accent-ink">
             {p.slice(2, -2)}
           </strong>
         ) : (
@@ -75,7 +78,7 @@ export function RichText({ text }: { text: string }) {
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="space-y-4 text-[1.05rem] leading-relaxed text-ink">
+    <div className="max-w-prose space-y-4 text-[1.0625rem] leading-relaxed text-ink">
       {blocks.map((b, i) =>
         typeof b === "string" ? (
           <p key={i}>
@@ -109,18 +112,18 @@ export function PageTitle({ eyebrow, title, children }: { eyebrow?: string; titl
 
 /** Small uppercase gold label above a heading or inside a tile ("AREA 1", "QUEST · 12 MIN"). */
 export function Eyebrow({ children, size = "sm", className = "" }: { children: ReactNode; size?: "sm" | "xs"; className?: string }) {
-  return <span className={`block font-display font-bold uppercase tracking-[0.12em] text-accent ${size === "sm" ? "text-base" : "text-sm"} ${className}`}>{children}</span>;
+  return <span className={`block font-display font-bold uppercase tracking-[0.12em] text-accent-ink ${size === "sm" ? "text-base" : "text-sm"} ${className}`}>{children}</span>;
 }
 
 // ---- Tiles and callouts -----------------------------------------------------------------------
 
 type TileTone = "link" | "earned" | "plain" | "locked" | "uncharted";
 const TILE_TONES: Record<TileTone, string> = {
-  link: "border-accent/70 bg-inset transition-colors hover:border-accent-bright hover:bg-raised",
-  earned: "border-accent bg-inset",
+  link: "border-line bg-inset transition-colors hover:border-accent hover:bg-raised",
+  earned: "border-reward-ink/60 bg-inset",
   plain: "border-transparent bg-inset",
   locked: "border-transparent bg-inset/70 text-ink-soft",
-  uncharted: "border-dashed border-ink-soft/50 text-ink-soft",
+  uncharted: "border-dashed border-ink-muted/60 text-ink-soft",
 };
 const TILE_BASE = "block rounded-xl border px-4 py-3";
 
@@ -143,19 +146,19 @@ export function Tile({ to, tone = to ? "link" : "plain", className = "", childre
 /** A radio button shown as a selectable card (the radio itself is visually hidden but keyboard-usable). */
 export function ChoiceTile({ name, value, checked, onChange, children, className = "" }: { name: string; value: string; checked: boolean; onChange: () => void; children: ReactNode; className?: string }) {
   return (
-    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-bright ${checked ? "border-accent" : "border-transparent hover:border-ink-soft/50"} ${className}`}>
+    <label className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 bg-inset p-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink ${checked ? "border-accent bg-accent/8" : "border-line hover:border-ink-muted"} ${className}`}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
       {children}
     </label>
   );
 }
 
-type CalloutTone = "plain" | "gold" | "quote" | "success" | "warning";
+type CalloutTone = "plain" | "accent" | "quote" | "success" | "warning";
 const CALLOUT_TONES: Record<CalloutTone, string> = {
   plain: "rounded-xl bg-inset",
-  gold: "rounded-xl border-2 border-accent bg-inset",
-  quote: "rounded-xl border-l-4 border-accent bg-inset italic text-ink-soft",
-  success: "rounded-xl border-2 border-cool bg-inset",
+  accent: "rounded-xl border-2 border-accent bg-inset",
+  quote: "rounded-xl border-l-4 border-accent bg-inset text-ink",
+  success: "rounded-xl border-2 border-success bg-inset",
   warning: "rounded-xl border-2 border-danger bg-inset",
 };
 
@@ -170,7 +173,7 @@ export function Callout({ tone = "plain", className = "", children, ...attrs }: 
 
 // ---- Form fields ------------------------------------------------------------------------------
 
-const FIELD = "w-full rounded-lg border-2 border-accent/60 bg-surround text-ink placeholder:text-ink-muted disabled:opacity-60";
+const FIELD = "w-full rounded-lg border border-ink-muted bg-panel text-ink placeholder:text-ink-muted disabled:opacity-60";
 const FIELD_SIZE = { md: "min-h-11 px-3", lg: "min-h-12 rounded-xl px-4 text-lg" };
 
 /** A labelled form control. The label wraps the control, so clicking the text focuses it. */
@@ -198,7 +201,7 @@ export function TextArea({ className = "", ...rest }: TextareaHTMLAttributes<HTM
 /** A file picker styled as a secondary button. */
 export function FileButton({ accept, onFile, children }: { accept: string; onFile: (file: File | undefined) => void; children: ReactNode }) {
   return (
-    <label className={`${BASE} ${VARIANTS.secondary} cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-bright`}>
+    <label className={`${BASE} ${VARIANTS.secondary} cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-ink`}>
       {children}
       <input
         type="file"

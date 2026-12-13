@@ -12,8 +12,11 @@ export type ViewportName = keyof typeof VIEWPORTS;
 
 export const useViewport = (name: ViewportName) => cy.viewport(VIEWPORTS[name][0], VIEWPORTS[name][1]);
 
-/** Deletes the app's IndexedDB so each test starts without a player. */
-export function resetStorage() {
+export type Theme = "light" | "dark";
+
+/** Deletes the app's IndexedDB so each test starts without a player, and fixes the colour theme
+ *  (default light) so results do not depend on the machine's dark-mode setting. */
+export function resetStorage(theme: Theme = "light") {
   cy.visit("/");
   cy.window().then(
     (win) =>
@@ -22,7 +25,9 @@ export function resetStorage() {
         req.onsuccess = req.onerror = req.onblocked = () => resolve();
       }),
   );
+  cy.window().then((win) => win.localStorage.setItem("qa-ascension-theme", theme));
   cy.reload();
+  cy.get("html").should("have.attr", "data-theme", theme);
 }
 
 export function createPlayer(name = "Ada") {

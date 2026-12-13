@@ -4,6 +4,7 @@ import { useGame } from "../app/store.tsx";
 import { Button, Callout, Field, FileButton, PageTitle, Panel, Select, TextInput } from "../components/ui.tsx";
 import { parseSave, saveFileName } from "../persistence/save.ts";
 import type { SaveFile } from "../schemas/save.ts";
+import { readThemePreference, setThemePreference, type ThemePreference } from "../app/theme.ts";
 
 function download(name: string, data: unknown) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
@@ -20,6 +21,7 @@ export function Settings() {
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [pendingImport, setPendingImport] = useState<SaveFile | null>(null);
   const [confirmReset, setConfirmReset] = useState("");
+  const [theme, setTheme] = useState(readThemePreference);
 
   const onExport = async () => {
     try {
@@ -44,23 +46,40 @@ export function Settings() {
       <PageTitle eyebrow="The camp" title="Settings & saves" />
 
       {message && (
-        <p role={message.tone === "error" ? "alert" : "status"} className={`mb-5 rounded-xl p-3 ${message.tone === "error" ? "bg-danger/10 text-danger" : "bg-cool/10 text-cool"}`}>
+        <p role={message.tone === "error" ? "alert" : "status"} className={`mb-5 rounded-xl p-3 ${message.tone === "error" ? "bg-danger/10 text-danger" : "bg-success/10 text-success"}`}>
           {message.text}
         </p>
       )}
 
-      {player && (
-        <Panel className="mb-5">
-          <h2 className="text-xl text-ink">Comfort</h2>
-          <Field label="Animations" className="mt-3 max-w-xs">
-            <Select value={player.settings.reducedMotion} onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}>
+      <Panel className="mb-5">
+        <h2 className="text-xl text-ink">Comfort</h2>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          <Field label="Colour theme">
+            <Select
+              value={theme}
+              onChange={(e) => {
+                const pref = e.target.value as ThemePreference;
+                setTheme(pref);
+                setThemePreference(pref);
+              }}
+            >
               <option value="system">Follow my device setting</option>
-              <option value="on">Reduce motion</option>
-              <option value="off">Show animations</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
             </Select>
           </Field>
-        </Panel>
-      )}
+          {player && (
+            <Field label="Animations">
+              <Select value={player.settings.reducedMotion} onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}>
+                <option value="system">Follow my device setting</option>
+                <option value="on">Reduce motion</option>
+                <option value="off">Show animations</option>
+              </Select>
+            </Field>
+          )}
+        </div>
+        <p className="mt-3 text-sm text-ink-muted">The colour theme is saved on this device only.</p>
+      </Panel>
 
       <Panel className="mb-5">
         <h2 className="text-xl text-ink">Your save</h2>
@@ -79,8 +98,8 @@ export function Settings() {
         </div>
 
         {pendingImport && (
-          <Callout tone="gold" role="alertdialog" aria-labelledby="import-title" className="mt-4">
-            <h3 id="import-title" className="text-lg text-accent-bright">
+          <Callout tone="accent" role="alertdialog" aria-labelledby="import-title" className="mt-4">
+            <h3 id="import-title" className="text-lg text-accent-ink">
               Replace current progress?
             </h3>
             <p className="mt-1 text-sm text-ink-soft">

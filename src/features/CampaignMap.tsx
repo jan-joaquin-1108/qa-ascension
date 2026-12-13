@@ -61,11 +61,11 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                             </span>
                           </span>
                           {record ? (
-                            <Badge tone="emerald">
+                            <Badge tone="success">
                               Completed · best {record.bestFirstTryCorrect}/{record.total}
                             </Badge>
                           ) : (
-                            <Badge tone="gold">New</Badge>
+                            <Badge tone="info">New</Badge>
                           )}
                         </span>
                         <span className="mt-2 flex flex-wrap gap-2">

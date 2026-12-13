@@ -17,7 +17,7 @@ export function Campaigns() {
             <>
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-xl text-ink">{c.name}</h2>
-                {pkg ? <Badge tone="gold">Open</Badge> : <span className="flex items-center gap-1"><GameIcon name="lock_closed" className="size-4 text-ink-soft" /><Badge>Not yet built</Badge></span>}
+                {pkg ? <Badge tone="info">Open</Badge> : <span className="flex items-center gap-1"><GameIcon name="lock_closed" className="size-4 text-ink-soft" /><Badge>Not yet built</Badge></span>}
               </div>
               <p className="mt-1 text-sm text-ink-soft">
                 {c.certification} · syllabus {c.version}

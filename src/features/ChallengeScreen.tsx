@@ -103,9 +103,9 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
 
       <Panel as="article" key={`${item.id}-${state.position}`} className="animate-rise">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Badge tone="gold">{FORMAT_LABEL[item.format]}</Badge>
+          <Badge tone="info">{FORMAT_LABEL[item.format]}</Badge>
           <Badge>{item.kLevel}</Badge>
-          {!askedFirst && <Badge tone="ember">Second chance</Badge>}
+          {!askedFirst && <Badge tone="info">Second chance</Badge>}
         </div>
         {item.scenario && (
           <Callout tone="quote" className="mb-4">
@@ -153,21 +153,21 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
         {player && <Avatar id={player.avatar} pose="cheer0" className="mx-auto h-36 animate-rise" />}
-        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-accent-bright">
+        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-accent-ink">
           Quest complete!
         </h1>
         <p className="mt-1 text-ink-soft">{found.lesson.questName}</p>
         <p className="mt-4 text-lg">
           {correct} of {state.total} correct on the first try
         </p>
-        <p className="mt-2 text-2xl font-semibold text-accent-bright">+{questXp} XP</p>
+        <p className="mt-2 text-2xl font-semibold text-reward-ink">+{questXp} XP</p>
         {result.levelAfter > result.levelBefore && (
-          <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-accent px-4 py-1 font-display text-lg font-bold text-on-accent">
+          <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-reward px-4 py-1 font-display text-lg font-bold text-on-reward">
             Level up! You reached level {result.levelAfter}.
           </p>
         )}
         <div className="mx-auto mt-4 max-w-sm">
-          <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
+          <ProgressBar tone="reward" value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
           <p className="mt-1 text-xs text-ink-muted">
             Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
           </p>
@@ -176,7 +176,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
 
       {result.achievements.length > 0 && (
         <Panel className="animate-rise">
-          <h2 className="text-xl text-accent-bright">Achievement{result.achievements.length > 1 ? "s" : ""} unlocked</h2>
+          <h2 className="text-xl text-reward-ink">Achievement{result.achievements.length > 1 ? "s" : ""} unlocked</h2>
           <ul className="mt-3 space-y-3">
             {result.achievements.map((a) => {
               const cosmetic = UNLOCKABLE_COSMETICS.find((c) => c.id === a.rewardCosmetic);
@@ -184,7 +184,7 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
                 <li key={a.id} className="rounded-xl bg-inset/70 p-4">
                   <p className="font-display text-lg text-ink">{a.name}</p>
                   <p className="text-sm text-ink-soft">{a.description}</p>
-                  <p className="mt-2 text-sm text-accent-bright">
+                  <p className="mt-2 text-sm text-accent-ink">
                     {a.rewardTitle && <>New title: “{a.rewardTitle}”. </>}
                     {cosmetic && <>New item: {cosmetic.name}.</>}
                   </p>

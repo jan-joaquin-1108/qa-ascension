@@ -2,7 +2,7 @@
 // on every screen and challenge state, at iPhone 15 portrait/landscape, a small phone, and desktop.
 /// <reference types="cypress" />
 import questions from "../../content/ctfl/v4.0.1/questions/1.1-what-is-testing.json";
-import { auditPage, createPlayer, resetStorage, useViewport, VIEWPORTS, type ViewportName } from "../support/helpers";
+import { auditPage, createPlayer, resetStorage, useViewport, VIEWPORTS, type ViewportName, type Theme } from "../support/helpers";
 
 type Item = Record<string, any>;
 const LESSON = "ctfl-1.1-what-is-testing";
@@ -42,26 +42,33 @@ function answerCorrectly(item: Item) {
   }
 }
 
-for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
-  describe(`accessibility and layout: ${viewport}`, () => {
+// Every viewport in the light theme; the dark theme on a phone and on desktop.
+const RUNS: [ViewportName, Theme][] = [
+  ...(Object.keys(VIEWPORTS) as ViewportName[]).map((v): [ViewportName, Theme] => [v, "light"]),
+  ["iphone-15", "dark"],
+  ["desktop", "dark"],
+];
+
+for (const [viewport, theme] of RUNS) {
+  describe(`accessibility and layout: ${viewport}, ${theme} theme`, () => {
     beforeEach(() => {
       useViewport(viewport);
-      resetStorage();
+      resetStorage(theme);
     });
 
     it("menu, new game, campaigns, map, lesson, profile and settings", () => {
       cy.contains("Begin your journey");
-      auditPage(`${viewport} menu (new player)`);
+      auditPage(`${viewport} ${theme} menu (new player)`);
       cy.visit("/#/new");
-      auditPage(`${viewport} new game`);
+      auditPage(`${viewport} ${theme} new game`);
       createPlayer();
-      auditPage(`${viewport} campaigns`);
+      auditPage(`${viewport} ${theme} campaigns`);
       cy.visit("/#/campaign/ctfl");
       cy.contains("h1", "Realm of Foundations");
-      auditPage(`${viewport} campaign map`);
+      auditPage(`${viewport} ${theme} campaign map`);
       cy.visit(`/#/lesson/${LESSON}`);
       cy.contains("Learning objectives");
-      auditPage(`${viewport} lesson start`);
+      auditPage(`${viewport} ${theme} lesson start`);
       // Last unit shows the glossary links.
       const toEnd = () =>
         cy.get("body").then(($b) => {
@@ -70,18 +77,18 @@ for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
           toEnd();
         });
       toEnd();
-      auditPage(`${viewport} lesson end`);
+      auditPage(`${viewport} ${theme} lesson end`);
       cy.contains("button", "Report a problem").click();
-      auditPage(`${viewport} report form`);
+      auditPage(`${viewport} ${theme} report form`);
       cy.visit("/#/profile");
       cy.contains("Knowledge mastery");
-      auditPage(`${viewport} profile`);
+      auditPage(`${viewport} ${theme} profile`);
       cy.visit("/#/settings");
       cy.contains("Your save");
-      auditPage(`${viewport} settings`);
+      auditPage(`${viewport} ${theme} settings`);
       cy.visit("/#/");
       cy.contains("Continue journey");
-      auditPage(`${viewport} menu (returning player)`);
+      auditPage(`${viewport} ${theme} menu (returning player)`);
     });
 
     // The first question of every quest, at phone sizes, where long answers squeeze the layout most.
@@ -91,7 +98,7 @@ for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
         for (const id of LESSON_IDS) {
           cy.visit(`/#/challenge/${id}`);
           cy.get("article h2");
-          auditPage(`${viewport} ${id} first question`);
+          auditPage(`${viewport} ${theme} ${id} first question`);
         }
       });
 
@@ -105,18 +112,18 @@ for (const viewport of Object.keys(VIEWPORTS) as ViewportName[]) {
             if ($b.find("h1:contains('Quest complete!')").length || n > 12) return;
             cy.get("article h2").invoke("text").then((stem) => {
               const item = (questions.items as Item[]).find((i) => stem.includes(i.stem))!;
-              auditPage(`${viewport} ${item.format} question`);
+              auditPage(`${viewport} ${theme} ${item.format} question`);
               answerCorrectly(item);
               cy.contains("button", "Check answer").click();
               cy.contains("Correct!");
-              auditPage(`${viewport} ${item.format} feedback`);
+              auditPage(`${viewport} ${theme} ${item.format} feedback`);
               cy.contains("button", /Next challenge|Finish quest/).click();
               step(n + 1);
             });
           });
         step(0);
         cy.contains("h1", "Quest complete!");
-        auditPage(`${viewport} quest complete`);
+        auditPage(`${viewport} ${theme} quest complete`);
       });
   });
 }

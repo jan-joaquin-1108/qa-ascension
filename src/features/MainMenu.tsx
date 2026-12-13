@@ -14,12 +14,12 @@ export function MainMenu() {
   return (
     <div className="flex flex-col items-center pt-6 text-center sm:pt-12">
       <div aria-hidden="true" className="relative mb-6">
-        <span className="absolute -left-8 top-2 animate-twinkle text-accent-bright">✦</span>
+        <span className="absolute -left-8 top-2 animate-twinkle text-accent-ink">✦</span>
         <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
         {player ? (
           <Avatar id={player.avatar} pose="cheer0" className="h-32" />
         ) : (
-          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_0_30px_rgb(255_201_77/0.35)]" />
+          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_6px_18px_rgb(0_0_0/0.18)]" />
         )}
       </div>
       <h1 className="animate-rise text-4xl text-ink sm:text-5xl">QA Ascension</h1>
@@ -32,7 +32,7 @@ export function MainMenu() {
           {player ? (
             <>
               <p className="text-ink-soft">
-                Welcome back, <span className="font-semibold text-accent-bright">{player.name}</span>.
+                Welcome back, <span className="font-semibold text-accent-ink">{player.name}</span>.
               </p>
               <LinkButton to={continueTo}>Continue journey</LinkButton>
               <LinkButton to="campaigns" variant="secondary">

@@ -23,7 +23,7 @@ export function FlagButton({ target }: { target: ContentFlag["target"] }) {
   if (already) return <p className="text-xs text-ink-muted">Reported. Thank you, this will be reviewed.</p>;
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-accent-bright">
+      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-accent-ink">
         Report a problem with this content
       </button>
     );

@@ -9,7 +9,7 @@ export const MASTERY_LABEL: Record<MasteryLevel, string> = {
 };
 
 export function MasteryBadge({ id, level }: { id: string; level: MasteryLevel }) {
-  const tone = level === "mastered" ? "gold" : level === "proficient" ? "emerald" : level === "learning" ? "ember" : "muted";
+  const tone = level === "mastered" ? "reward" : level === "proficient" ? "success" : level === "learning" ? "info" : "muted";
   return (
     <Badge tone={tone}>
       {id}: {MASTERY_LABEL[level]}

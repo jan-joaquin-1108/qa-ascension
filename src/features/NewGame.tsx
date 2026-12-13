@@ -75,7 +75,7 @@ export function NewGame() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {CRESTS.map((c) => (
                 <ChoiceTile key={c.id} name="crest" value={c.id} checked={crest === c.id} onChange={() => setCrest(c.id)} className="min-h-24">
-                  <Emblem id={c.id} className="size-8 text-accent-bright" />
+                  <Emblem id={c.id} className="size-8 text-accent-ink" />
                   <span className="font-semibold">{c.name}</span>
                   <span className="text-xs text-ink-muted">{c.description}</span>
                 </ChoiceTile>
