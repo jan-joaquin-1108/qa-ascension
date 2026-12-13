@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { registerSW } from "virtual:pwa-register";
 import { App } from "./app/App.tsx";
 import { GameProvider } from "./app/store.tsx";
+import "@fontsource-variable/rokkitt/wght.css";
 import "./styles/index.css";
 
 registerSW({ immediate: true });

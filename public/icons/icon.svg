@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(20,16,25)"/><stop offset="1" stop-color="rgb(44,30,58)"/></linearGradient></defs>
-<circle cx="50" cy="50" r="50" fill="rgb(70,52,96)"/><circle cx="50" cy="50" r="46" fill="url(#sky)"/>
-<polygon points="18.0,78.0 50.0,26.0 82.0,78.0" fill="rgb(232,182,84)"/><polygon points="50.0,26.0 82.0,78.0 50.0,78.0" fill="rgb(176,124,46)"/>
-<polygon points="50.0,26.0 60.0,42.0 54.0,39.0 50.0,44.0 46.0,39.0 40.0,42.0" fill="rgb(250,236,190)"/><polygon points="50.0,7.5 51.7,13.3 57.5,15.0 51.7,16.7 50.0,22.5 48.3,16.7 42.5,15.0 48.3,13.3" fill="rgb(250,236,190)"/>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(163,48,27)"/><stop offset="1" stop-color="rgb(74,19,12)"/></linearGradient></defs>
+<circle cx="50" cy="50" r="50" fill="rgb(255,201,77)"/><circle cx="50" cy="50" r="46" fill="url(#sky)"/>
+<polygon points="18.0,78.0 50.0,26.0 82.0,78.0" fill="rgb(255,201,77)"/><polygon points="50.0,26.0 82.0,78.0 50.0,78.0" fill="rgb(217,150,43)"/>
+<polygon points="50.0,26.0 60.0,42.0 54.0,39.0 50.0,44.0 46.0,39.0 40.0,42.0" fill="rgb(255,242,222)"/><polygon points="50.0,7.5 51.7,13.3 57.5,15.0 51.7,16.7 50.0,22.5 48.3,16.7 42.5,15.0 48.3,13.3" fill="rgb(255,242,222)"/>
 </svg>

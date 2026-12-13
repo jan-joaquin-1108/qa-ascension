@@ -95,7 +95,7 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
       <PageTitle eyebrow={`Challenge · ${lesson.questName}`} title={lesson.title} />
       <div className="mb-4 flex items-center gap-3">
         <ProgressBar value={answered} max={state.total} label="Challenge progress" />
-        <span className="shrink-0 text-sm text-mist-400">
+        <span className="shrink-0 text-sm text-ink-muted">
           {answered} / {state.total}
         </span>
       </div>
@@ -113,13 +113,13 @@ export function ChallengeScreen({ lessonId }: { lessonId: string }) {
             </p>
           </Callout>
         )}
-        <h2 ref={questionRef} tabIndex={-1} className="mb-5 text-xl text-mist-200 sm:text-2xl">
+        <h2 ref={questionRef} tabIndex={-1} className="mb-5 text-xl text-ink sm:text-2xl">
           <RichText text={item.stem} />
         </h2>
         <ItemView item={item} response={response} onChange={setResponse} evaluation={evaluation} />
         {evaluation && <Feedback item={item} evaluation={evaluation} response={response} sourceLabel={`${pkg.syllabus.shortName} syllabus`} headingRef={feedbackRef} />}
         {evaluation && !evaluation.correct && firstTry && (
-          <p className="mt-3 text-sm text-mist-300">This one will come back once at the end of the quest.</p>
+          <p className="mt-3 text-sm text-ink-soft">This one will come back once at the end of the quest.</p>
         )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           {evaluation ? (
@@ -152,22 +152,22 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
     <div className="space-y-5">
       <Panel className="animate-rise text-center">
         <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="mx-auto size-20 animate-glow rounded-full" />
-        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-gold-300">
+        <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl text-accent-bright">
           Quest complete!
         </h1>
-        <p className="mt-1 text-mist-300">{found.lesson.questName}</p>
+        <p className="mt-1 text-ink-soft">{found.lesson.questName}</p>
         <p className="mt-4 text-lg">
           {correct} of {state.total} correct on the first try
         </p>
-        <p className="mt-2 text-2xl font-semibold text-gold-300">+{questXp} XP</p>
+        <p className="mt-2 text-2xl font-semibold text-accent-bright">+{questXp} XP</p>
         {result.levelAfter > result.levelBefore && (
-          <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-gold-400/15 px-4 py-1 font-semibold text-gold-300 ring-1 ring-gold-400/50">
+          <p className="mx-auto mt-3 w-fit animate-glow rounded-full bg-accent px-4 py-1 font-display text-lg font-bold text-on-accent">
             Level up! You reached level {result.levelAfter}.
           </p>
         )}
         <div className="mx-auto mt-4 max-w-sm">
           <ProgressBar value={lv.intoLevel} max={lv.levelSpan} label={`Experience toward level ${lv.level + 1}`} />
-          <p className="mt-1 text-xs text-mist-400">
+          <p className="mt-1 text-xs text-ink-muted">
             Level {lv.level} · {lv.toNext} XP to level {lv.level + 1}
           </p>
         </div>
@@ -175,15 +175,15 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
 
       {result.achievements.length > 0 && (
         <Panel className="animate-rise">
-          <h2 className="text-xl text-gold-300">Achievement{result.achievements.length > 1 ? "s" : ""} unlocked</h2>
+          <h2 className="text-xl text-accent-bright">Achievement{result.achievements.length > 1 ? "s" : ""} unlocked</h2>
           <ul className="mt-3 space-y-3">
             {result.achievements.map((a) => {
               const cosmetic = UNLOCKABLE_COSMETICS.find((c) => c.id === a.rewardCosmetic);
               return (
-                <li key={a.id} className="rounded-xl bg-night-900/70 p-4">
-                  <p className="font-display text-lg text-mist-200">{a.name}</p>
-                  <p className="text-sm text-mist-300">{a.description}</p>
-                  <p className="mt-2 text-sm text-gold-300">
+                <li key={a.id} className="rounded-xl bg-inset/70 p-4">
+                  <p className="font-display text-lg text-ink">{a.name}</p>
+                  <p className="text-sm text-ink-soft">{a.description}</p>
+                  <p className="mt-2 text-sm text-accent-bright">
                     {a.rewardTitle && <>New title: “{a.rewardTitle}”. </>}
                     {cosmetic && <>New item: {cosmetic.name}.</>}
                   </p>
@@ -191,13 +191,13 @@ function QuestComplete({ lessonId, result, questXp, state, syllabus }: { lessonI
               );
             })}
           </ul>
-          <p className="mt-3 text-sm text-mist-400">Equip titles and items on your profile.</p>
+          <p className="mt-3 text-sm text-ink-muted">Equip titles and items on your profile.</p>
         </Panel>
       )}
 
       <Panel className="animate-rise">
-        <h2 className="text-xl text-mist-200">Knowledge mastery</h2>
-        <p className="mt-1 text-sm text-mist-400">Mastery grows from correct first answers across different questions, and from recall on a later day. Experience points don't count toward it.</p>
+        <h2 className="text-xl text-ink">Knowledge mastery</h2>
+        <p className="mt-1 text-sm text-ink-muted">Mastery grows from correct first answers across different questions, and from recall on a later day. Experience points don't count toward it.</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {los.map((lo) => (
             <li key={lo.id}>

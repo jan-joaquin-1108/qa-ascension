@@ -88,4 +88,4 @@ Content is built from official ISTQB documents pinned in [`references/istqb/mani
 
 ## Licence
 
-The code is under the [MIT License](LICENSE). ISTQB-derived material is excluded and stays under ISTQB's terms, as the licence file explains. This covers syllabus names, section titles, learning objectives and paraphrased syllabus content, mainly under `content/`.
+The code is under the [MIT License](LICENSE). The display font, [Rokkitt](https://github.com/googlefonts/RokkittFont), is under the SIL Open Font License 1.1 and is bundled from the `@fontsource-variable/rokkitt` package. ISTQB-derived material is excluded and stays under ISTQB's terms, as the licence file explains. This covers syllabus names, section titles, learning objectives and paraphrased syllabus content, mainly under `content/`.

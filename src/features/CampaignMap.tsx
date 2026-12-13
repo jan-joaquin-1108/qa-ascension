@@ -11,7 +11,7 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
     return (
       <Panel>
         <h1 className="text-2xl">This realm is not charted yet</h1>
-        <p className="mt-2 text-mist-300">No validated content exists for this syllabus yet.</p>
+        <p className="mt-2 text-ink-soft">No validated content exists for this syllabus yet.</p>
       </Panel>
     );
   const { syllabus: s } = pkg;
@@ -25,8 +25,8 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
           <li key={ch.number}>
             <Panel>
               <Eyebrow>Area {ch.number}</Eyebrow>
-              <h2 className="text-2xl text-mist-200">{ch.areaName}</h2>
-              <p className="text-sm text-mist-400">
+              <h2 className="text-2xl text-ink">{ch.areaName}</h2>
+              <p className="text-sm text-ink-muted">
                 Chapter {ch.number}: {ch.title} · {ch.minutes} min of syllabus study time
               </p>
               <ul className="mt-4 space-y-2">
@@ -54,8 +54,8 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <span>
                             <Eyebrow size="xs">Quest · {lesson.minutes} min</Eyebrow>
-                            <span className="block font-display text-lg text-mist-200">{lesson.questName}</span>
-                            <span className="block text-sm text-mist-300">
+                            <span className="block font-display text-lg text-ink">{lesson.questName}</span>
+                            <span className="block text-sm text-ink-soft">
                               {sec.id} {lessons.length > 1 ? lesson.title : sec.title}
                             </span>
                           </span>
@@ -82,7 +82,7 @@ export function CampaignMap({ syllabus }: { syllabus: string }) {
           </li>
         ))}
       </ol>
-      <p className="mt-8 text-xs leading-relaxed text-mist-400">{s.attribution}</p>
+      <p className="mt-8 text-xs leading-relaxed text-ink-muted">{s.attribution}</p>
     </>
   );
 }

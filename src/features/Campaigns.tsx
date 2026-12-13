@@ -15,13 +15,13 @@ export function Campaigns() {
           const body = (
             <>
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-xl text-mist-200">{c.name}</h2>
+                <h2 className="text-xl text-ink">{c.name}</h2>
                 {pkg ? <Badge tone="gold">Open</Badge> : <Badge>Not yet built</Badge>}
               </div>
-              <p className="mt-1 text-sm text-mist-300">
+              <p className="mt-1 text-sm text-ink-soft">
                 {c.certification} · syllabus {c.version}
               </p>
-              <p className="mt-3 text-sm text-mist-400">
+              <p className="mt-3 text-sm text-ink-muted">
                 {pkg
                   ? `${questCount} quest${questCount === 1 ? "" : "s"} available · ${pkg.syllabus.learningObjectives.length} learning objectives charted`
                   : `Planned for roadmap phase ${c.roadmapPhase}.`}

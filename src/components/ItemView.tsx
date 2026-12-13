@@ -30,19 +30,19 @@ interface Props {
 }
 
 const optionBase =
-  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-gold-300";
+  "flex min-h-12 w-full cursor-pointer items-start gap-3 rounded-xl border-2 bg-inset px-4 py-3 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-bright";
 
 function optionTone(selected: boolean, mark: "correct" | "wrong" | "missed" | null) {
-  if (mark === "correct") return "border-emerald-glow bg-emerald-glow/10";
-  if (mark === "wrong") return "border-ember bg-ember/10";
-  if (mark === "missed") return "border-emerald-glow/70 border-dashed bg-emerald-glow/5";
-  return selected ? "border-gold-400 bg-gold-400/10" : "border-night-600 bg-night-900/60 hover:border-mist-400";
+  if (mark === "correct") return "border-cool";
+  if (mark === "wrong") return "border-danger";
+  if (mark === "missed") return "border-cool border-dashed";
+  return selected ? "border-accent" : "border-transparent hover:border-ink-soft/50";
 }
 
 function MarkLabel({ mark }: { mark: "correct" | "wrong" | "missed" | null }) {
   if (!mark) return null;
   const text = { correct: "Correct answer", wrong: "Your answer: incorrect", missed: "Correct answer you missed" }[mark];
-  const tone = mark === "wrong" ? "text-ember" : "text-emerald-glow";
+  const tone = mark === "wrong" ? "text-danger" : "text-cool";
   return <span className={`mt-1 block text-xs font-semibold uppercase tracking-wide ${tone}`}>{text}</span>;
 }
 
@@ -66,7 +66,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : o.id === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-accent" checked={selected} disabled={locked} onChange={() => onChange({ format: "single-choice", choice: o.id })} />
                 <span>
                   {o.text}
                   <MarkLabel mark={mark} />
@@ -82,7 +82,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
       const limit = item.correct.length;
       return (
         <fieldset className="space-y-3">
-          <legend className="mb-1 text-sm text-mist-400">
+          <legend className="mb-1 text-sm text-ink-muted">
             Select {limit} answers ({r.choices.length}/{limit} selected)
           </legend>
           {shuffledOptions.map((o) => {
@@ -94,7 +94,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
               <label key={o.id} className={`${optionBase} ${optionTone(selected, mark)} ${full && !locked ? "opacity-60" : ""}`}>
                 <input
                   type="checkbox"
-                  className="mt-1 size-5 shrink-0 accent-gold-400"
+                  className="mt-1 size-5 shrink-0 accent-accent"
                   checked={selected}
                   disabled={locked || full}
                   onChange={() =>
@@ -121,7 +121,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             const mark = !locked ? null : v === item.correct ? "correct" : selected ? "wrong" : null;
             return (
               <label key={String(v)} className={`${optionBase} justify-center ${optionTone(selected, mark)}`}>
-                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-gold-400" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
+                <input type="radio" name={name} className="mt-1 size-5 shrink-0 accent-accent" checked={selected} disabled={locked} onChange={() => onChange({ format: "true-false", value: v })} />
                 <span className="font-semibold">
                   {v ? "True" : "False"}
                   <MarkLabel mark={mark} />
@@ -159,7 +159,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
                     </option>
                   ))}
                 </Select>
-                {mark === "wrong" && <span className="mt-1 block text-sm text-emerald-glow">Correct match: {correctText}</span>}
+                {mark === "wrong" && <span className="mt-1 block text-sm text-cool">Correct match: {correctText}</span>}
                 <MarkLabel mark={mark === "correct" ? "correct" : null} />
               </div>
             );
@@ -178,25 +178,25 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
       };
       return (
         <div>
-          <p className="mb-2 text-sm text-mist-400">Use the arrow buttons to reorder, first step at the top.</p>
+          <p className="mb-2 text-sm text-ink-muted">Use the arrow buttons to reorder, first step at the top.</p>
           <ol className="space-y-2">
             {r.order.map((id, i) => {
               const mark = !locked ? null : item.correct[i] === id ? "correct" : "wrong";
               return (
                 <li key={id} className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${optionTone(false, mark)}`}>
-                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-night-700 font-semibold text-gold-300">
+                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-raised font-semibold text-accent-bright">
                     {i + 1}
                   </span>
                   <span className="flex-1">
                     {text(id)}
-                    {mark === "wrong" && <span className="block text-sm text-emerald-glow">Belongs at position {item.correct.indexOf(id) + 1}</span>}
+                    {mark === "wrong" && <span className="block text-sm text-cool">Belongs at position {item.correct.indexOf(id) + 1}</span>}
                   </span>
                   {!locked && (
                     <span className="flex gap-1">
-                      <button type="button" className="grid size-11 place-items-center rounded-lg bg-night-700 hover:bg-night-600 disabled:opacity-30" disabled={i === 0} onClick={() => move(i, i - 1)} aria-label={`Move "${text(id)}" up`}>
+                      <button type="button" className="grid size-11 place-items-center rounded-lg bg-raised hover:bg-line disabled:opacity-30" disabled={i === 0} onClick={() => move(i, i - 1)} aria-label={`Move "${text(id)}" up`}>
                         ↑
                       </button>
-                      <button type="button" className="grid size-11 place-items-center rounded-lg bg-night-700 hover:bg-night-600 disabled:opacity-30" disabled={i === r.order.length - 1} onClick={() => move(i, i + 1)} aria-label={`Move "${text(id)}" down`}>
+                      <button type="button" className="grid size-11 place-items-center rounded-lg bg-raised hover:bg-line disabled:opacity-30" disabled={i === r.order.length - 1} onClick={() => move(i, i + 1)} aria-label={`Move "${text(id)}" down`}>
                         ↓
                       </button>
                     </span>
@@ -212,7 +212,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
       const r = response as Extract<Response, { format: "numeric" }>;
       return (
         <div>
-          <label htmlFor={`${name}-num`} className="mb-2 block text-sm text-mist-400">
+          <label htmlFor={`${name}-num`} className="mb-2 block text-sm text-ink-muted">
             Your answer{item.unit ? ` (${item.unit})` : ""}
           </label>
           <TextInput
@@ -226,7 +226,7 @@ export function ItemView({ item, response, onChange, evaluation, random = Math.r
             disabled={locked}
             onChange={(e) => onChange({ format: "numeric", value: e.target.value === "" ? null : Number(e.target.value) })}
           />
-          {locked && !evaluation?.correct && <p className="mt-2 text-emerald-glow">Correct answer: {item.correct}{item.unit ? ` ${item.unit}` : ""}</p>}
+          {locked && !evaluation?.correct && <p className="mt-2 text-cool">Correct answer: {item.correct}{item.unit ? ` ${item.unit}` : ""}</p>}
         </div>
       );
     }
@@ -243,22 +243,22 @@ export function Feedback({ item, evaluation, response, sourceLabel, headingRef }
   const optionText = (id: string) => ("options" in item ? item.options.find((o) => o.id === id)?.text : id);
   return (
     <Callout role="status" tone={evaluation.correct ? "success" : "warning"} className="mt-5 animate-rise p-5">
-      <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-emerald-glow" : "text-ember"}`}>
+      <h3 ref={headingRef} tabIndex={-1} className={`text-xl ${evaluation.correct ? "text-cool" : "text-danger"}`}>
         {evaluation.correct ? "Correct!" : "Not quite. Here is why."}
       </h3>
-      <p className="mt-2 text-mist-200">
+      <p className="mt-2 text-ink">
         <RichText text={item.explanation} />
       </p>
       {chosenWrong.length > 0 && "distractorExplanations" in item && (
         <ul className="mt-3 space-y-2">
           {chosenWrong.map((id) => (
-            <li key={id} className="rounded-lg bg-night-900/70 px-3 py-2 text-sm">
-              <span className="font-semibold text-ember">“{optionText(id)}”</span>: {item.distractorExplanations[id]}
+            <li key={id} className="rounded-lg bg-inset/70 px-3 py-2 text-sm">
+              <span className="font-semibold text-danger">“{optionText(id)}”</span>: {item.distractorExplanations[id]}
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-xs text-mist-400">
+      <p className="mt-3 text-xs text-ink-muted">
         {item.learningObjectives.join(", ")} · {item.kLevel} · Source: {sourceLabel} {item.sourceRefs.map((s) => `§${s.section}`).join(", ")}
       </p>
     </Callout>

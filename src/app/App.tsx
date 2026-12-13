@@ -28,7 +28,7 @@ export function App() {
 
   if (!ready)
     return (
-      <p role="status" className="p-8 text-center text-mist-300">
+      <p role="status" className="p-8 text-center text-ink-soft">
         Lighting the lanterns…
       </p>
     );
@@ -36,9 +36,9 @@ export function App() {
     return (
       <Layout>
         <Panel>
-          <h1 className="text-2xl text-ember">Your save could not be opened</h1>
-          <p className="mt-2 text-mist-300">The browser's storage returned an error: {loadError}</p>
-          <p className="mt-2 text-sm text-mist-400">Private browsing modes can block storage. Try a normal window.</p>
+          <h1 className="text-2xl text-danger">Your save could not be opened</h1>
+          <p className="mt-2 text-ink-soft">The browser's storage returned an error: {loadError}</p>
+          <p className="mt-2 text-sm text-ink-muted">Private browsing modes can block storage. Try a normal window.</p>
         </Panel>
       </Layout>
     );
@@ -48,7 +48,7 @@ export function App() {
       <Layout>
         <Panel>
           <h1 className="text-2xl">Every journey needs a traveller</h1>
-          <p className="mt-2 text-mist-300">Create your adventurer first. It takes ten seconds.</p>
+          <p className="mt-2 text-ink-soft">Create your adventurer first. It takes ten seconds.</p>
           <LinkButton to="new" className="mt-4">
             Begin your journey
           </LinkButton>

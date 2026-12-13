@@ -15,7 +15,7 @@ export function NewGame() {
     return (
       <Panel>
         <h1 className="text-2xl">You already have an adventurer</h1>
-        <p className="mt-2 text-mist-300">
+        <p className="mt-2 text-ink-soft">
           {player.name}'s journey is saved on this device. To start over, export your save first, then reset progress in Settings.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -60,9 +60,9 @@ export function NewGame() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {CRESTS.map((c) => (
                 <ChoiceTile key={c.id} name="crest" value={c.id} checked={crest === c.id} onChange={() => setCrest(c.id)} className="min-h-24">
-                  <Emblem id={c.id} className="size-8 text-gold-300" />
+                  <Emblem id={c.id} className="size-8 text-accent-bright" />
                   <span className="font-semibold">{c.name}</span>
-                  <span className="text-xs text-mist-400">{c.description}</span>
+                  <span className="text-xs text-ink-muted">{c.description}</span>
                 </ChoiceTile>
               ))}
             </div>

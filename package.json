@@ -25,6 +25,7 @@
     "references:check-updates": "node scripts/istqb-references.mjs check-updates"
   },
   "dependencies": {
+    "@fontsource-variable/rokkitt": "^5.3.1",
     "dexie": "^4.4.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

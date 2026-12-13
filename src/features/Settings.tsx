@@ -44,14 +44,14 @@ export function Settings() {
       <PageTitle eyebrow="The camp" title="Settings & saves" />
 
       {message && (
-        <p role={message.tone === "error" ? "alert" : "status"} className={`mb-5 rounded-xl p-3 ${message.tone === "error" ? "bg-ember/10 text-ember" : "bg-emerald-glow/10 text-emerald-glow"}`}>
+        <p role={message.tone === "error" ? "alert" : "status"} className={`mb-5 rounded-xl p-3 ${message.tone === "error" ? "bg-danger/10 text-danger" : "bg-cool/10 text-cool"}`}>
           {message.text}
         </p>
       )}
 
       {player && (
         <Panel className="mb-5">
-          <h2 className="text-xl text-mist-200">Comfort</h2>
+          <h2 className="text-xl text-ink">Comfort</h2>
           <Field label="Animations" className="mt-3 max-w-xs">
             <Select value={player.settings.reducedMotion} onChange={(e) => game.updateSettings({ reducedMotion: e.target.value as "system" | "on" | "off" })}>
               <option value="system">Follow my device setting</option>
@@ -63,8 +63,8 @@ export function Settings() {
       )}
 
       <Panel className="mb-5">
-        <h2 className="text-xl text-mist-200">Your save</h2>
-        <p className="mt-2 text-sm text-mist-300">
+        <h2 className="text-xl text-ink">Your save</h2>
+        <p className="mt-2 text-sm text-ink-soft">
           Progress saves automatically in this browser, on this device only. Browsers can clear site data (for example when storage runs
           low or you clear browsing data), and nothing syncs between devices. Export a save file now and then to keep a backup or to
           move to another device.
@@ -80,10 +80,10 @@ export function Settings() {
 
         {pendingImport && (
           <Callout tone="gold" role="alertdialog" aria-labelledby="import-title" className="mt-4">
-            <h3 id="import-title" className="text-lg text-gold-300">
+            <h3 id="import-title" className="text-lg text-accent-bright">
               Replace current progress?
             </h3>
-            <p className="mt-1 text-sm text-mist-300">
+            <p className="mt-1 text-sm text-ink-soft">
               This save belongs to <strong>{pendingImport.player.name}</strong> ({pendingImport.player.xp} XP, exported{" "}
               {new Date(pendingImport.exportedAt).toLocaleString()}). Importing replaces everything saved on this device
               {player ? `, including ${player.name}'s progress` : ""}.
@@ -107,16 +107,16 @@ export function Settings() {
       </Panel>
 
       <Panel className="mb-5">
-        <h2 className="text-xl text-mist-200">Content reports</h2>
+        <h2 className="text-xl text-ink">Content reports</h2>
         {flags.length === 0 ? (
-          <p className="mt-2 text-sm text-mist-300">You haven't reported any content. Use “Report a problem” on a lesson or challenge if something looks wrong.</p>
+          <p className="mt-2 text-sm text-ink-soft">You haven't reported any content. Use “Report a problem” on a lesson or challenge if something looks wrong.</p>
         ) : (
           <>
             <ul className="mt-2 space-y-2 text-sm">
               {flags.map((f) => (
-                <li key={f.id} className="rounded-lg bg-night-900/70 px-3 py-2">
-                  <span className="font-mono text-xs text-mist-400">{f.target.id} (rev {f.target.revision})</span> · {f.reason}
-                  {f.note && <span className="block text-mist-300">{f.note}</span>}
+                <li key={f.id} className="rounded-lg bg-inset/70 px-3 py-2">
+                  <span className="font-mono text-xs text-ink-muted">{f.target.id} (rev {f.target.revision})</span> · {f.reason}
+                  {f.note && <span className="block text-ink-soft">{f.note}</span>}
                 </li>
               ))}
             </ul>
@@ -128,9 +128,9 @@ export function Settings() {
       </Panel>
 
       {player && (
-        <Panel className="mb-5 border-ember/40">
-          <h2 className="text-xl text-ember">Reset progress</h2>
-          <p className="mt-2 text-sm text-mist-300">
+        <Panel className="mb-5 border-danger/40">
+          <h2 className="text-xl text-danger">Reset progress</h2>
+          <p className="mt-2 text-sm text-ink-soft">
             Deletes {player.name}'s profile, experience, rewards and answer history from this device. This cannot be undone. Export a save
             first if you might want it back.
           </p>
@@ -156,8 +156,8 @@ export function Settings() {
       )}
 
       <Panel>
-        <h2 className="text-xl text-mist-200">About</h2>
-        <p className="mt-2 text-sm text-mist-300">
+        <h2 className="text-xl text-ink">About</h2>
+        <p className="mt-2 text-sm text-ink-soft">
           QA Ascension is a personal study aid built on the official ISTQB® syllabi. It is not affiliated with or endorsed by ISTQB®.
           Lessons and questions are original and cite the syllabus sections they are based on. Progress in this game is not a
           certification, and passing its challenges does not guarantee passing an ISTQB® exam.

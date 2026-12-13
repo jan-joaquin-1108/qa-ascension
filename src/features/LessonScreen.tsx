@@ -51,21 +51,21 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {step === 0 && (
         <Panel className="mb-5">
-          <h2 className="text-lg text-gold-300">Learning objectives</h2>
+          <h2 className="text-lg text-accent-bright">Learning objectives</h2>
           <ul className="mt-2 space-y-1">
             {los.map((lo) => (
               <li key={lo.id} className="flex gap-2">
-                <span className="shrink-0 font-mono text-sm text-mist-400">
+                <span className="shrink-0 font-mono text-sm text-ink-muted">
                   {lo.id} ({lo.kLevel})
                 </span>
                 <span>{lo.text}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-mist-400">{STATUS_LABEL[lesson.verification.status]}</p>
-          <p className="mt-3 text-sm text-mist-300">
+          <p className="mt-3 text-xs text-ink-muted">{STATUS_LABEL[lesson.verification.status]}</p>
+          <p className="mt-3 text-sm text-ink-soft">
             Already know this?{" "}
-            <a className="text-gold-300 underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
+            <a className="text-accent-bright underline underline-offset-4" href={`#/challenge/${lesson.id}`}>
               Skip straight to the challenge
             </a>
             .
@@ -75,7 +75,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       <div className="mb-3 flex items-center gap-3">
         <ProgressBar value={step + 1} max={lesson.units.length} label="Lesson progress" />
-        <span className="shrink-0 text-sm text-mist-400">
+        <span className="shrink-0 text-sm text-ink-muted">
           {step + 1} / {lesson.units.length}
         </span>
       </div>
@@ -84,16 +84,16 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge tone={kind.tone}>{kind.label}</Badge>
           {unit.sourceRefs.length > 0 && (
-            <span className="text-xs text-mist-400">
+            <span className="text-xs text-ink-muted">
               Source: {pkg.syllabus.shortName} syllabus {unit.sourceRefs.map((r) => `§${r.section}`).join(", ")}
             </span>
           )}
         </div>
-        <h2 ref={headingRef} tabIndex={-1} className="mb-4 text-2xl text-mist-200">
+        <h2 ref={headingRef} tabIndex={-1} className="mb-4 text-2xl text-ink">
           {unit.title}
         </h2>
         <Blocks blocks={unit.body} />
-        <div className="mt-6 border-t border-night-600 pt-3">
+        <div className="mt-6 border-t border-line pt-3">
           <FlagButton target={{ kind: "lesson-unit", id: `${lesson.id}/${unit.id}`, revision: lesson.verification.revision }} />
         </div>
       </Panel>
@@ -113,7 +113,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
 
       {last && lesson.glossaryTerms.length > 0 && (
         <Panel className="mt-6">
-          <h2 className="text-lg text-gold-300">Look up in the ISTQB® Glossary</h2>
+          <h2 className="text-lg text-accent-bright">Look up in the ISTQB® Glossary</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {lesson.glossaryTerms.map((t) => (
               <li key={t}>
@@ -121,7 +121,7 @@ export function LessonScreen({ lessonId }: { lessonId: string }) {
                   href={`https://glossary.istqb.org/en_US/search?term=${encodeURIComponent(t)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full bg-night-700 px-3 text-sm text-mist-200 ring-1 ring-night-600 hover:ring-gold-400"
+                  className="inline-flex min-h-11 items-center rounded-full bg-raised px-3 text-sm text-ink ring-1 ring-line hover:ring-accent"
                 >
                   {t}
                   <span className="sr-only"> (opens the official glossary in a new tab)</span>

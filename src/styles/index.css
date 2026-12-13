@@ -1,35 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night-950: #0d0a12;
-  --color-night-900: #141019;
-  --color-night-800: #1d1726;
-  --color-night-700: #2a2236;
-  --color-night-600: #3a3049;
-  --color-mist-300: #d8d2e3;
-  --color-mist-200: #e9e5f0;
-  --color-mist-400: #b3aac4;
-  --color-gold-300: #f3d38e;
-  --color-gold-400: #e8b654;
-  --color-gold-600: #b07c2e;
-  --color-emerald-glow: #5fd3a0;
-  --color-ember: #f08a6c;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* Colour roles: a dark surround frames bold vermilion panels; content sits in darker rust insets;
+     saffron-gold carries titles, numbers and the main action; sea-green is the one cool accent.
+     Every text colour is checked for WCAG AA contrast against the backgrounds it is used on. */
+  --color-surround: #1c0907; /* page background */
+  --color-inset: #4a130c; /* rows, tiles and answer options inside a panel */
+  --color-raised: #7c2313; /* secondary buttons, chips, tracks */
+  --color-panel: #a3301b; /* main panels */
+  --color-line: #d2663f; /* borders and dividers */
+  --color-ink: #fff2de; /* main text */
+  --color-ink-soft: #fde3c8; /* secondary text */
+  --color-ink-muted: #f6d2b4; /* hints and captions */
+  --color-accent: #ffc94d; /* titles, numbers, primary buttons */
+  --color-accent-bright: #ffdc85; /* emphasis, focus ring */
+  --color-accent-deep: #d9962b; /* pressed / gradient end */
+  --color-cool: #7de3c6; /* correct answers, mastery, success */
+  --color-danger: #ffb09b; /* wrong answers, warnings (use on inset or surround only) */
+  --color-on-accent: #2a0c08; /* text on accent-coloured surfaces */
+  --font-display: "Rokkitt Variable", "Rockwell", "Roboto Slab", Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background: var(--color-night-950);
+    background: var(--color-surround);
   }
   body {
     min-height: 100dvh;
     margin: 0;
-    color: var(--color-mist-200);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.6;
-    background: var(--color-night-950);
+    background: var(--color-surround);
     -webkit-tap-highlight-color: transparent;
   }
   /* Atmosphere on a fixed layer: iOS Safari ignores background-attachment: fixed. */
@@ -40,8 +44,8 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 120% 60% at 50% -10%, rgb(108 76 150 / 0.35), transparent 60%),
-      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(232 182 84 / 0.08), transparent 70%);
+      radial-gradient(ellipse 120% 50% at 50% -10%, rgb(163 48 27 / 0.35), transparent 65%),
+      radial-gradient(ellipse 80% 40% at 50% 110%, rgb(255 201 77 / 0.06), transparent 70%);
   }
   /* iOS zooms into form fields with text smaller than 16px; keep them at 16px or more. */
   input,
@@ -60,11 +64,12 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
-    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    line-height: 1.15;
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold-300);
+    outline: 3px solid var(--color-accent-bright);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -93,8 +98,8 @@ html[data-motion="reduce"] *::after {
   to { opacity: 1; transform: none; }
 }
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(232 182 84 / 0); }
-  50% { box-shadow: 0 0 28px 4px rgb(232 182 84 / 0.35); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 201 77 / 0); }
+  50% { box-shadow: 0 0 28px 4px rgb(255 201 77 / 0.35); }
 }
 @keyframes twinkle {
   0%, 100% { opacity: 0.35; }

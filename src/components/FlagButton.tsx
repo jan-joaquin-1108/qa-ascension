@@ -20,16 +20,16 @@ export function FlagButton({ target }: { target: ContentFlag["target"] }) {
   const [note, setNote] = useState("");
   const already = flags.some((f) => !f.resolved && f.target.id === target.id && f.target.revision === target.revision);
 
-  if (already) return <p className="text-xs text-mist-400">Reported. Thank you, this will be reviewed.</p>;
+  if (already) return <p className="text-xs text-ink-muted">Reported. Thank you, this will be reviewed.</p>;
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-mist-400 underline decoration-dotted underline-offset-4 hover:text-gold-300">
+      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-ink-muted underline decoration-dotted underline-offset-4 hover:text-accent-bright">
         Report a problem with this content
       </button>
     );
   return (
     <form
-      className="mt-2 space-y-3 rounded-xl border border-night-600 bg-night-900/70 p-4" /* same look as Callout tone="plain"; a form needs its own element */
+      className="mt-2 space-y-3 rounded-xl border border-line bg-inset/70 p-4" /* same look as Callout tone="plain"; a form needs its own element */
       onSubmit={async (e) => {
         e.preventDefault();
         await flagContent({ target, reason, note: note.trim() });

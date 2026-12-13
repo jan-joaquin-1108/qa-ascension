@@ -13,12 +13,12 @@ export function MainMenu() {
   return (
     <div className="flex flex-col items-center pt-6 text-center sm:pt-12">
       <div aria-hidden="true" className="relative mb-6">
-        <span className="absolute -left-8 top-2 animate-twinkle text-gold-300">✦</span>
-        <span className="absolute -right-6 top-10 animate-twinkle text-mist-300 [animation-delay:1s]">✧</span>
-        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_0_30px_rgb(232_182_84/0.35)]" />
+        <span className="absolute -left-8 top-2 animate-twinkle text-accent-bright">✦</span>
+        <span className="absolute -right-6 top-10 animate-twinkle text-ink-soft [animation-delay:1s]">✧</span>
+        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="size-28 drop-shadow-[0_0_30px_rgb(255_201_77/0.35)]" />
       </div>
-      <h1 className="animate-rise text-4xl text-mist-200 sm:text-5xl">QA Ascension</h1>
-      <p className="mt-3 max-w-md animate-rise text-mist-300 [animation-delay:80ms]">
+      <h1 className="animate-rise text-4xl text-ink sm:text-5xl">QA Ascension</h1>
+      <p className="mt-3 max-w-md animate-rise text-ink-soft [animation-delay:80ms]">
         A quest through the ISTQB® syllabi. Learn a little, play a little, come back whenever you like.
       </p>
 
@@ -26,8 +26,8 @@ export function MainMenu() {
         <div className="flex flex-col gap-3">
           {player ? (
             <>
-              <p className="text-mist-300">
-                Welcome back, <span className="font-semibold text-gold-300">{player.name}</span>.
+              <p className="text-ink-soft">
+                Welcome back, <span className="font-semibold text-accent-bright">{player.name}</span>.
               </p>
               <LinkButton to={continueTo}>Continue journey</LinkButton>
               <LinkButton to="campaigns" variant="secondary">
@@ -47,11 +47,11 @@ export function MainMenu() {
       </Panel>
 
       {content.problems.length > 0 && (
-        <p role="alert" className="mt-6 max-w-md rounded-xl bg-ember/10 p-3 text-sm text-ember">
+        <p role="alert" className="mt-6 max-w-md rounded-xl bg-danger/10 p-3 text-sm text-danger">
           Some content failed validation and was left out: {content.problems.join("; ")}
         </p>
       )}
-      <p className="mt-10 max-w-md text-xs leading-relaxed text-mist-400">
+      <p className="mt-10 max-w-md text-xs leading-relaxed text-ink-muted">
         Progress is saved in this browser on this device only. QA Ascension is a personal study aid. It is not affiliated
         with or endorsed by ISTQB®, and progress here is not a certification.
       </p>

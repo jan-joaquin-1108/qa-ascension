@@ -10,11 +10,12 @@ import { fileURLToPath } from "node:url";
 
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "icons");
 
-const BG = [20, 16, 25];
-const RING = [70, 52, 96];
-const GOLD = [232, 182, 84];
-const GOLD_DARK = [176, 124, 46];
-const STAR = [250, 236, 190];
+const BG = [163, 48, 27]; // panel vermilion (top of the sky)
+const RING = [255, 201, 77]; // accent saffron
+const GOLD = [255, 201, 77];
+const GOLD_DARK = [217, 150, 43];
+const STAR = [255, 242, 222];
+const SKY_END = [74, 19, 12]; // inset rust (bottom of the sky)
 
 // Shapes in a 0..1 coordinate space.
 const peak = [[0.18, 0.78], [0.5, 0.26], [0.82, 0.78]];
@@ -53,9 +54,9 @@ function colorAt(x, y, opaque = false) {
   if (inPoly(x, y, snow)) return STAR;
   if (inPoly(x, y, peakShadow)) return GOLD_DARK;
   if (inPoly(x, y, peak)) return GOLD;
-  // Night-sky gradient
+  // Sky gradient
   const t = Math.min(1, Math.max(0, y));
-  return BG.map((c, i) => Math.round(c + t * ([44, 30, 58][i] - c)));
+  return BG.map((c, i) => Math.round(c + t * (SKY_END[i] - c)));
 }
 
 // `scale` < 1 shrinks the artwork toward the centre (maskable icons must keep it in the inner 80%).
@@ -129,7 +130,7 @@ const starPts = (() => {
   return p.join(" ");
 })();
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(${BG})"/><stop offset="1" stop-color="rgb(44,30,58)"/></linearGradient></defs>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(${BG})"/><stop offset="1" stop-color="rgb(${SKY_END})"/></linearGradient></defs>
 <circle cx="50" cy="50" r="50" fill="rgb(${RING})"/><circle cx="50" cy="50" r="46" fill="url(#sky)"/>
 <polygon points="${pts(peak)}" fill="rgb(${GOLD})"/><polygon points="${pts(peakShadow)}" fill="rgb(${GOLD_DARK})"/>
 <polygon points="${pts(snow)}" fill="rgb(${STAR})"/><polygon points="${starPts}" fill="rgb(${STAR})"/>

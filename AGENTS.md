@@ -49,6 +49,8 @@ Node 22.18 or later (scripts use Node's built-in TypeScript type stripping).
 - Persisted shapes are versioned. Changing one needs a new Dexie version and a save-file migration (`src/persistence/save.ts`). Never lose player progress.
 - Add dependencies only when native code is clearly worse (see `docs/decisions/0002-minimal-dependencies.md`).
 - Accessibility is required: keyboard use, visible focus, contrast, reduced motion, 44px touch targets, and a usable game without audio, animation or art. `cypress/e2e/accessibility.cy.ts` enforces axe, overflow and touch-target checks on every screen; a new screen or state gets added there.
+- Styling lives in `src/components/ui.tsx` and the colour roles in `src/styles/index.css` (surround, panel, inset, raised, line, ink, accent, cool, danger). Screens use shared components and role colours, never raw hex values. `danger` and `cool` text only on `inset` or `surround`; on a vermilion `panel` only `ink`, `ink-soft`, `ink-muted` and `accent` meet contrast.
+- The look is original. Take general layout ideas from other games if you like, but never their palettes, ornaments, lettering, characters or art.
 - iPhone is a primary target: respect safe areas (`env(safe-area-inset-*)`), keep form text at 16px or more (stops iOS zooming in), and do not rely on hover.
 - Don't weaken or delete tests to get green. Don't claim a test result you didn't run.
 - Never commit secrets or the reference PDFs. Don't push without the owner's approval: every push to main deploys to the public site.
